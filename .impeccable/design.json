@@ -1,0 +1,476 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-03T16:33:03.237947+00:00",
+  "title": "Design System: Alderline Exteriors",
+  "extensions": {
+    "colorMeta": {
+      "blue": {
+        "role": "primary",
+        "displayName": "Alderline Blue",
+        "canonical": "#0b4db8",
+        "tonalRamp": [
+          "#000136",
+          "#001e64",
+          "#063d97",
+          "#215fca",
+          "#5187e4",
+          "#7faefe",
+          "#abd2ff",
+          "#cff0ff"
+        ]
+      },
+      "blue-deep": {
+        "role": "primary",
+        "displayName": "Deep Blue",
+        "canonical": "#093e95",
+        "tonalRamp": [
+          "#00042f",
+          "#01215b",
+          "#15408a",
+          "#2f62bb",
+          "#5b88d6",
+          "#87aff2",
+          "#b1d2ff",
+          "#d4f0ff"
+        ]
+      },
+      "blue-tint": {
+        "role": "primary",
+        "displayName": "Blue Tint",
+        "canonical": "#eef3fc",
+        "tonalRamp": [
+          "#080b11",
+          "#23272d",
+          "#41454c",
+          "#62666e",
+          "#858991",
+          "#a9aeb7",
+          "#ccd1da",
+          "#eaeff8"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "White Ground",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "Soft Gray",
+        "canonical": "#f6f7f9",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#262628",
+          "#444547",
+          "#656668",
+          "#88898b",
+          "#adaeb0",
+          "#d0d1d3",
+          "#edeef0"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#eceef2",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#252629",
+          "#434548",
+          "#646669",
+          "#87898d",
+          "#acaeb2",
+          "#cfd1d5",
+          "#eceef2"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#0f1216",
+        "tonalRamp": [
+          "#090b0f",
+          "#23272b",
+          "#42454a",
+          "#63666c",
+          "#85898f",
+          "#aaaeb4",
+          "#cdd1d7",
+          "#eaeff5"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#4a5260",
+        "tonalRamp": [
+          "#080b11",
+          "#212730",
+          "#3f4551",
+          "#5e6675",
+          "#828a97",
+          "#a8aeba",
+          "#ccd1db",
+          "#eaeff7"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "#6b7280",
+        "tonalRamp": [
+          "#080b11",
+          "#22262f",
+          "#404550",
+          "#5f6674",
+          "#838996",
+          "#a9aeb9",
+          "#cdd1da",
+          "#ebeff6"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e9ebef",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#252629",
+          "#434548",
+          "#646669",
+          "#87898d",
+          "#acaeb2",
+          "#cfd1d5",
+          "#eceef2"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Hairline Strong",
+        "canonical": "#d6dae1",
+        "tonalRamp": [
+          "#090b10",
+          "#24272c",
+          "#42454b",
+          "#63666c",
+          "#868990",
+          "#aaaeb5",
+          "#cdd1d8",
+          "#ebeff6"
+        ]
+      },
+      "pending": {
+        "role": "utility",
+        "displayName": "Pending",
+        "canonical": "#fff4cf",
+        "tonalRamp": [
+          "#0f0b01",
+          "#2c2611",
+          "#4d452a",
+          "#6f6646",
+          "#92896d",
+          "#b5ae96",
+          "#d7d1bd",
+          "#f3efde"
+        ]
+      },
+      "pending-ink": {
+        "role": "utility",
+        "displayName": "Pending Ink",
+        "canonical": "#6b4e00",
+        "tonalRamp": [
+          "#150800",
+          "#352300",
+          "#594102",
+          "#7e611f",
+          "#9f8551",
+          "#c1ab80",
+          "#e1cfab",
+          "#fcedcf"
+        ]
+      },
+      "destructive": {
+        "role": "utility",
+        "displayName": "Destructive",
+        "canonical": "#b42318",
+        "tonalRamp": [
+          "#2a0000",
+          "#560000",
+          "#860301",
+          "#b7291d",
+          "#d65f4f",
+          "#f48d7e",
+          "#ffb7a9",
+          "#ffdace"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Home H1",
+        "purpose": "Home hero only; 2.6rem / sm 3.2rem / lg 3.6rem."
+      },
+      "headline": {
+        "displayName": "Page H1",
+        "purpose": "PageHero H1; 2.4rem / md 3.25rem. Utility pages use 2.4rem / md 3.4rem at 1.02."
+      },
+      "section": {
+        "displayName": "Section H2",
+        "purpose": "SectionHeading and CtaBand; 1.85rem / md 2.4rem."
+      },
+      "card-title": {
+        "displayName": "Card title",
+        "purpose": "Service cards (text-2xl); text-xl for project titles."
+      },
+      "title": {
+        "displayName": "Item title",
+        "purpose": "Point, step and process titles."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Hero intros and section leads, ink-2."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running copy, ink-2, 52 to 64ch."
+      },
+      "ui": {
+        "displayName": "UI",
+        "purpose": "Nav links, footer links, form labels, inline links, call line (15px)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Scope pills and legal line (13px); 11px only for the Placeholder photo caption."
+      }
+    },
+    "shadows": [
+      {
+        "name": "button-lift",
+        "value": "0 1px 2px rgba(11,77,184,0.25)",
+        "purpose": "Primary blue button only."
+      },
+      {
+        "name": "step-chip",
+        "value": "0 1px 2px rgba(15,18,22,0.08)",
+        "purpose": "Numbered StopList disc."
+      },
+      {
+        "name": "card-hover",
+        "value": "0 20px 40px -24px rgba(15,18,22,0.25)",
+        "purpose": "Service cards on hover only."
+      },
+      {
+        "name": "floating-card",
+        "value": "0 12px 32px -16px rgba(15,18,22,0.35)",
+        "purpose": "Service-area card over the hero photo."
+      },
+      {
+        "name": "dropdown",
+        "value": "0 24px 60px -28px rgba(15,18,22,0.22)",
+        "purpose": "Services mega menu."
+      },
+      {
+        "name": "dialog",
+        "value": "0 40px 80px -30px rgba(15,18,22,0.4)",
+        "purpose": "Estimator dialog over an ink/40 blurred backdrop."
+      },
+      {
+        "name": "focus-halo",
+        "value": "0 0 0 3px var(--blue-tint)",
+        "purpose": "Focused inputs."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All transitions and entrances."
+      },
+      {
+        "name": "control-transition",
+        "value": "200ms ease-out-expo",
+        "purpose": "Button, link, input and nav state changes; active press scale 0.98."
+      },
+      {
+        "name": "hero-rise",
+        "value": "translateY(10px) to none, 900ms, stagger 90ms",
+        "purpose": "Hero children; transform only so text is visible at first paint."
+      },
+      {
+        "name": "line-draw",
+        "value": "scaleX/scaleY 0 to 1, 1100ms",
+        "purpose": "Process connectors and map paths, scroll-driven where animation-timeline is supported."
+      },
+      {
+        "name": "photo-zoom",
+        "value": "scale 1.02 to 1.03, 700ms",
+        "purpose": "Photo hover inside clipped cards."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: no-preference gate",
+        "purpose": "All keyframe motion is opt-in; content never depends on it."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Instant Roof Estimate; the one blue action on every page.",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M235.32,73.37,182.63,20.69a16,16,0,0,0-22.63,0L20.68,160a16,16,0,0,0,0,22.63l52.69,52.68a16,16,0,0,0,22.63,0L235.32,96A16,16,0,0,0,235.32,73.37ZM84.68,224,32,171.31l32-32,26.34,26.35a8,8,0,0,0,11.32-11.32L75.31,128,96,107.31l26.34,26.35a8,8,0,0,0,11.32-11.32L107.31,96,128,75.31l26.34,26.35a8,8,0,0,0,11.32-11.32L139.31,64l32-32L224,84.69Z\"/></svg>Instant Roof Estimate</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 24px;border:0;border-radius:8px;background:var(--blue,#0b4db8);color:#fff;font-family: var(--font-satoshi), sans-serif;font-size:16px;font-weight:500;box-shadow:0 1px 2px rgba(11,77,184,.25);cursor:pointer;transition:background-color .2s cubic-bezier(.16,1,.3,1),transform .2s cubic-bezier(.16,1,.3,1)}.ds-btn-primary:hover{background:var(--blue-deep,#093e95)}.ds-btn-primary:active{transform:scale(.98)}.ds-btn-primary:focus-visible{outline:2px solid var(--blue,#0b4db8);outline-offset:3px}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Request an Estimate; paired beside the primary.",
+      "html": "<button class=\"ds-btn-outline\">Request an Estimate<svg width=\"18\" height=\"18\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z\"/></svg></button>",
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 24px;border:1px solid var(--line-strong,#d6dae1);border-radius:8px;background:#fff;color:var(--ink,#0f1216);font-family: var(--font-satoshi), sans-serif;font-size:16px;font-weight:500;cursor:pointer;transition:background-color .2s,border-color .2s,transform .2s}.ds-btn-outline:hover{border-color:var(--ink-3,#6b7280);background:var(--soft,#f6f7f9)}.ds-btn-outline:active{transform:scale(.98)}.ds-btn-outline:focus-visible{outline:2px solid var(--blue,#0b4db8);outline-offset:3px}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Estimate form field: hairline border, blue border plus tint halo on focus.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Your name</span><input class=\"ds-input\" placeholder=\"Full name\"></label>",
+      "css": ".ds-field{display:grid;gap:8px;font-family: var(--font-satoshi), sans-serif;}.ds-field-label{font-size:15px;font-weight:600;color:var(--ink,#0f1216)}.ds-input{height:52px;width:100%;padding:0 16px;border:1px solid var(--line-strong,#d6dae1);border-radius:8px;background:#fff;color:var(--ink,#0f1216);font:inherit;font-size:17px;transition:border-color .2s,box-shadow .2s}.ds-input::placeholder{color:var(--ink-3,#6b7280)}.ds-input:hover{border-color:var(--ink-3,#6b7280)}.ds-input:focus{outline:none;border-color:var(--blue,#0b4db8);box-shadow:0 0 0 3px var(--blue-tint,#eef3fc)}"
+    },
+    {
+      "name": "Header Nav",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "White blurred header; 15px links, active link gets a 2px round blue underline.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" class=\"ds-nav-link\">Services</a><a href=\"#\" class=\"ds-nav-link is-active\" aria-current=\"page\">Projects</a><a href=\"#\" class=\"ds-nav-link\">Service Areas</a><a href=\"#\" class=\"ds-nav-link\">About</a></nav>",
+      "css": ".ds-nav{display:flex;height:72px;align-items:stretch;padding:0 16px;background:rgba(255,255,255,.85);backdrop-filter:blur(24px);border-bottom:1px solid var(--line,#e9ebef);font-family: var(--font-satoshi), sans-serif;}.ds-nav-link{position:relative;display:flex;align-items:center;padding:0 12px;font-size:15px;font-weight:500;color:var(--ink-2,#4a5260);text-decoration:none;transition:color .2s}.ds-nav-link:hover,.ds-nav-link.is-active{color:var(--ink,#0f1216)}.ds-nav-link::after{content:'';position:absolute;left:12px;right:12px;bottom:-1px;height:2px;border-radius:999px;background:var(--blue,#0b4db8);transform:scaleX(.5);opacity:0;transition:transform .3s cubic-bezier(.16,1,.3,1),opacity .3s}.ds-nav-link.is-active::after{transform:scaleX(1);opacity:1}.ds-nav-link:focus-visible{outline:2px solid var(--blue,#0b4db8);outline-offset:-4px}"
+    },
+    {
+      "name": "Scope Pills",
+      "kind": "chip",
+      "refersTo": "scope-pill",
+      "description": "What a page covers, as quiet white pills under the hero intro.",
+      "html": "<ul class=\"ds-pills\"><li>Tear-off</li><li>Deck check</li><li>Underlayment</li><li>Ventilation</li></ul>",
+      "css": ".ds-pills{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none;font-family: var(--font-satoshi), sans-serif;}.ds-pills li{padding:4px 12px;border:1px solid var(--line,#e9ebef);border-radius:999px;background:#fff;font-size:13px;font-weight:500;color:var(--ink-2,#4a5260)}"
+    },
+    {
+      "name": "Service Card",
+      "kind": "card",
+      "refersTo": "photo",
+      "description": "20px white card with hairline ring, flush 16:9 photo, title and blue Learn more; shadow on hover only.",
+      "html": "<a href=\"#\" class=\"ds-card\"><div class=\"ds-card-photo\"><span class=\"ds-ph\">Placeholder photo</span></div><div class=\"ds-card-body\"><h3>Roofing</h3><p>Replacement, repair, asphalt shingles and flat roofing systems.</p><span class=\"ds-card-link\">Learn more &rarr;</span></div></a>",
+      "css": ".ds-card{display:flex;flex-direction:column;max-width:420px;overflow:hidden;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--line,#e9ebef);color:var(--ink,#0f1216);text-decoration:none;font-family: var(--font-satoshi), sans-serif;transition:box-shadow .3s}.ds-card:hover{box-shadow:0 0 0 1px var(--line,#e9ebef),0 20px 40px -24px rgba(15,18,22,.25)}.ds-card:focus-visible{outline:2px solid var(--blue,#0b4db8);outline-offset:3px}.ds-card-photo{position:relative;aspect-ratio:16/9;background:linear-gradient(160deg,#cfd5dd,#8e98a6)}.ds-ph{position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.85);font-size:11px;font-weight:500;color:var(--ink-2,#4a5260)}.ds-card-body{padding:24px}.ds-card-body h3{margin:0;font-size:24px;font-weight:600;letter-spacing:-.03em}.ds-card-body p{margin:8px 0 0;line-height:1.625;color:var(--ink-2,#4a5260)}.ds-card-link{display:inline-block;margin-top:24px;font-size:15px;font-weight:500;color:var(--blue,#0b4db8)}"
+    },
+    {
+      "name": "Process Line",
+      "kind": "custom",
+      "refersTo": "process-line",
+      "description": "Thin numbered stepper; the last step is solid blue.",
+      "html": "<ol class=\"ds-process\"><li><span>1</span><h4>Inspection</h4><p>We inspect and take photos.</p></li><li><span>2</span><h4>Written estimate</h4><p>A line-by-line estimate.</p></li><li class=\"is-last\"><span>3</span><h4>Cleanup</h4><p>We sweep for nails.</p></li></ol>",
+      "css": ".ds-process{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:0;padding:0;list-style:none;font-family: var(--font-satoshi), sans-serif;}.ds-process li{position:relative;padding-top:56px}.ds-process li:not(.is-last)::before{content:'';position:absolute;top:17px;left:44px;width:calc(100% - 20px);height:1px;background:var(--line-strong,#d6dae1)}.ds-process span{position:absolute;top:0;left:0;display:grid;place-items:center;width:36px;height:36px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line-strong,#d6dae1);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}.ds-process .is-last span{background:var(--blue,#0b4db8);color:#fff;box-shadow:none}.ds-process h4{margin:0;font-size:16px;font-weight:600}.ds-process p{margin:6px 0 0;line-height:1.625;color:var(--ink-2,#4a5260)}"
+    },
+    {
+      "name": "CTA Band",
+      "kind": "card",
+      "refersTo": "cta-panel",
+      "description": "Soft gray 28px panel closing every page with the three actions.",
+      "html": "<section class=\"ds-cta\"><div><h2>Ready when you are</h2><p>See a roof price online now, send a short request, or call.</p></div><div class=\"ds-cta-actions\"><button class=\"ds-cta-primary\">Instant Roof Estimate</button><button class=\"ds-cta-outline\">Request an Estimate</button></div></section>",
+      "css": ".ds-cta{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding:56px;border-radius:28px;background:var(--soft,#f6f7f9);font-family: var(--font-satoshi), sans-serif;}.ds-cta h2{margin:0;font-size:2.4rem;line-height:1.12;font-weight:600;letter-spacing:-.03em;color:var(--ink,#0f1216)}.ds-cta p{margin:16px 0 0;font-size:18px;line-height:1.625;color:var(--ink-2,#4a5260)}.ds-cta-actions{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}.ds-cta-primary,.ds-cta-outline{height:52px;padding:0 24px;border-radius:8px;font:inherit;font-weight:500;cursor:pointer}.ds-cta-primary{border:0;background:var(--blue,#0b4db8);color:#fff}.ds-cta-primary:hover{background:var(--blue-deep,#093e95)}.ds-cta-outline{border:1px solid var(--line-strong,#d6dae1);background:#fff;color:var(--ink,#0f1216)}.ds-cta-outline:hover{background:var(--soft,#f6f7f9);border-color:var(--ink-3,#6b7280)}.ds-cta button:focus-visible{outline:2px solid var(--blue,#0b4db8);outline-offset:3px}"
+    },
+    {
+      "name": "Placeholder Mark",
+      "kind": "custom",
+      "refersTo": "pending",
+      "description": "[Bracketed] client placeholder highlighted by Text.",
+      "html": "<p class=\"ds-copy\">Illinois roofing license <mark class=\"ds-pending\" title=\"Waiting on client input\">number pending</mark></p>",
+      "css": ".ds-copy{font-family: var(--font-satoshi), sans-serif;font-size:15px;color:var(--ink-2,#4a5260)}.ds-pending{padding:2px 4px;border-radius:2px;background:var(--pending,#fff4cf);color:var(--pending-ink,#6b4e00);box-decoration-break:clone}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Estimate",
+    "overview": "**Creative North Star: \"The Quiet Estimate\"**\n\nA calm, image-led contractor site that reads like a clear written estimate: white ground, near-black ink, generous space, and one blue that marks the next action. It replaced an earlier \"transit wayfinding\" system (wide extrabold Archivo, 3px route lines, ringed stops, mono labels, dark enamel panels) that the client rejected as too heavy. Of that world only two traces survive, and only where order genuinely matters: the thin numbered process stepper and the schematic service-area map.\n\nHierarchy comes from size, weight and space, never from heavy rules or color. Surfaces alternate between white and a cool soft gray; large rounded photographs carry the warmth. Sections are separated by hairlines or a change of ground, not by bands of dark color. Every page ends with the same three actions: Instant Roof Estimate (primary blue), Request an Estimate (outline), and a call link.",
+    "keyCharacteristics": [
+      "White and soft-gray grounds, near-black ink, one blue (#0b4db8) used sparingly.",
+      "Satoshi everywhere; semibold headings with -0.03em tracking, regular body.",
+      "Generously rounded photos and panels (20px, 28px), 8px controls, full pills.",
+      "Flat surfaces with hairline borders; soft diffuse shadows only on floating elements.",
+      "Transform-only motion: text is visible at first paint, motion is an enhancement."
+    ],
+    "rules": [
+      {
+        "name": "The One Blue Rule",
+        "body": "Blue is for the primary action and small accents (icons, links, the active marker, the last step). It never fills a full-width band and never colors body text. Tint is the only large blue surface, and only inside a rounded panel.",
+        "section": "colors"
+      },
+      {
+        "name": "The Light Ground Rule",
+        "body": "No dark full-width bands. The footer is soft gray, the mobile CTA bar is white. Ink appears as text, as the secondary button, and as the active filter chip, never as a section background.",
+        "section": "colors"
+      },
+      {
+        "name": "The Weight-Not-Width Rule",
+        "body": "Headings are Satoshi semibold (600) at -0.03em. No extrabold, no wide axes, no uppercase.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Kicker Rule",
+        "body": "A heading stands alone. No eyebrow, kicker, mono label or uppercase tag above it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-At-Rest Rule",
+        "body": "Cards and panels have no shadow at rest; shadow is a response to hover or to genuinely floating UI.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** reserve Alderline Blue (#0b4db8) for the primary action and small accents: icons, inline links, the active marker, the last process step.",
+      "**Do** set headings in Satoshi semibold (600) with -0.03em tracking and balanced wrapping, using the literal ramp above.",
+      "**Do** separate sections with hairlines (#e9ebef) or a switch to Soft Gray (#f6f7f9).",
+      "**Do** round controls 8px, small panels 12 to 16px, photos and cards 20px, large panels 28px, and pills fully.",
+      "**Do** end pages with the RouteCta trio: Instant Roof Estimate, Request an Estimate, call link.",
+      "**Do** render `[bracketed]` client placeholders through `Text` so they show as pending highlights, and keep them out of meta titles, descriptions and JSON-LD schema.",
+      "**Do** caption every stock image with the \"Placeholder photo\" pill.",
+      "**Do** animate with transform only (rise, scale, line draw), gated behind prefers-reduced-motion: no-preference, with content visible from first paint."
+    ],
+    "donts": [
+      "**Don't** add heavy rules, 3px route lines or ringed-stop decoration outside the process line and the area map.",
+      "**Don't** use mono or uppercase tracked labels.",
+      "**Don't** put an eyebrow or kicker above a heading.",
+      "**Don't** use side-stripe (border-left accent) callouts.",
+      "**Don't** stack an icon tile above a heading.",
+      "**Don't** add dark full-width bands; the footer and mobile bar stay light.",
+      "**Don't** introduce a second accent color or use blue as a section background.",
+      "**Don't** add shadows to resting cards."
+    ]
+  }
+}

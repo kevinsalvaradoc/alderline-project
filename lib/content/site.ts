@@ -1,0 +1,95 @@
+/**
+ * siteSettings singleton (brief section 6). Everything here becomes editable in
+ * Sanity. `null` means the client has not supplied it yet.
+ */
+export const site = {
+  name: "Alderline Exteriors",
+  legalName: "Alderline Exteriors LLC",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://alderlineexteriors.com",
+  phone: {
+    display: "(773) 453-4770",
+    href: "tel:+17734534770",
+    e164: "+17734534770",
+  },
+  email: "support@alderlineexteriors.com",
+  address: {
+    street: "2842 N Milwaukee Ave",
+    city: "Chicago",
+    region: "IL",
+    postalCode: "60618",
+    /** Pending client confirmation (brief 12.1). Until true, the site is a service-area business. */
+    public: false,
+  },
+  /** Pending (brief 13) */
+  hours: null as string | null,
+  /** Required on every page by 225 ILCS 335/5. Pending; the site does not go live without it. */
+  licenseNumber: null as string | null,
+  serviceAreaText:
+    "Chicago's north and northwest side and the nearby suburbs, including Park Ridge, Des Plaines, Skokie and Norridge.",
+  baseLocation: "Northwest side, Chicago",
+  warrantyText:
+    "[Warranty terms pending: years, coverage, and workmanship vs manufacturer.]",
+  mission:
+    "Alderline was created with the goal of building an exterior company that homeowners can rely on for clear communication, quality workmanship, transparency, and a professional experience from the initial inspection through completion.",
+  social: [] as { label: string; href: string }[],
+  /** Reviews page switch (brief section 3, item 11) */
+  reviewsEnabled: false,
+  /** Roofr Instant Estimator embed URL. Set NEXT_PUBLIC_ROOFR_ESTIMATOR_URL once the client's pricing is configured. */
+  roofrEstimatorUrl: process.env.NEXT_PUBLIC_ROOFR_ESTIMATOR_URL ?? null,
+} as const
+
+/** The client's brand values (brief 12.5). Same wording on Home, About and service pages. */
+export const values = [
+  {
+    title: "Clear, responsive communication",
+    text: "You always know what is happening on your project, and you get a quick answer when you ask.",
+  },
+  {
+    title: "Honest recommendations",
+    text: "What your home needs, not what costs the most. If a repair will do, we say so.",
+  },
+  {
+    title: "Estimates and documentation",
+    text: "Clear findings, photos and a written estimate you can read line by line.",
+  },
+  {
+    title: "Workmanship and detail",
+    text: "Flashing, edges and transitions get the same attention as the parts everyone sees.",
+  },
+  {
+    title: "Clean job sites",
+    text: "Materials staged neatly and debris cleared, so your home and yard are left the way we found them.",
+  },
+  {
+    title: "Follow-up throughout",
+    text: "We check in during the project and after it is done.",
+  },
+] as const
+
+export const coreServices = [
+  {
+    id: "roofing",
+    name: "Roofing",
+    href: "/roofing",
+    summary: "Replacement, repair, asphalt shingles and flat roofing systems.",
+  },
+  {
+    id: "siding",
+    name: "Siding",
+    href: "/siding",
+    summary: "Siding replacement and new installation, matched to your home.",
+  },
+  {
+    id: "gutters",
+    name: "Gutters",
+    href: "/gutters",
+    summary:
+      "Seamless gutter replacement and installation, sized for your roof.",
+  },
+  {
+    id: "storm-damage-restoration",
+    name: "Storm Damage & Restoration",
+    href: "/storm-damage-restoration",
+    summary: "Inspection, photo documentation and repair after hail and wind.",
+  },
+] as const

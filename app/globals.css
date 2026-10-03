@@ -2,131 +2,475 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Alderline design tokens. Quiet, cool neutrals on white with one blue taken
+ * from the logo. Satoshi for everything; hierarchy comes from size, weight and
+ * space rather than heavy rules or color.
+ */
 
 @theme inline {
-    --font-heading: var(--font-sans);
-    --font-sans: var(--font-sans);
-    --color-sidebar-ring: var(--sidebar-ring);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar: var(--sidebar);
-    --color-chart-5: var(--chart-5);
-    --color-chart-4: var(--chart-4);
-    --color-chart-3: var(--chart-3);
-    --color-chart-2: var(--chart-2);
-    --color-chart-1: var(--chart-1);
-    --color-ring: var(--ring);
-    --color-input: var(--input);
-    --color-border: var(--border);
-    --color-destructive: var(--destructive);
-    --color-accent-foreground: var(--accent-foreground);
-    --color-accent: var(--accent);
-    --color-muted-foreground: var(--muted-foreground);
-    --color-muted: var(--muted);
-    --color-secondary-foreground: var(--secondary-foreground);
-    --color-secondary: var(--secondary);
-    --color-primary-foreground: var(--primary-foreground);
-    --color-primary: var(--primary);
-    --color-popover-foreground: var(--popover-foreground);
-    --color-popover: var(--popover);
-    --color-card-foreground: var(--card-foreground);
-    --color-card: var(--card);
-    --color-foreground: var(--foreground);
-    --color-background: var(--background);
-    --radius-sm: calc(var(--radius) * 0.6);
-    --radius-md: calc(var(--radius) * 0.8);
-    --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.4);
-    --radius-2xl: calc(var(--radius) * 1.8);
-    --radius-3xl: calc(var(--radius) * 2.2);
-    --radius-4xl: calc(var(--radius) * 2.6);
+  --font-sans: var(--font-satoshi);
+  --font-heading: var(--font-satoshi);
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-soft: var(--soft);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-blue: var(--blue);
+  --color-link: var(--link);
+  --color-blue-deep: var(--blue-deep);
+  --color-blue-tint: var(--blue-tint);
+  --color-blue-bright: var(--blue-bright);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-panel-line: var(--panel-line);
+  --color-on-panel: var(--on-panel);
+  --color-on-panel-2: var(--on-panel-2);
+  --color-pending: var(--pending);
+  --color-pending-ink: var(--pending-ink);
+
+  /* shadcn bridge */
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 28px;
+  --radius-4xl: 32px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+  --ground: #ffffff;
+  --surface: #ffffff;
+  --soft: #f6f7f9;
+  --ink: #0f1216;
+  --ink-2: #4a5260;
+  --ink-3: #6b7280;
+  --line: #e9ebef;
+  --line-strong: #d6dae1;
+  --blue: #0b4db8;
+  --blue-deep: #093e95;
+  --blue-tint: #eef3fc;
+  --blue-bright: #6aa5ff;
+  --link: #0b4db8;
+  --scrim: rgba(15, 18, 22, 0.4);
+  --panel: #14171c;
+  --panel-2: #1c2027;
+  --panel-line: #2c323c;
+  --on-panel: #f3f5f8;
+  --on-panel-2: #a9b1be;
+  --pending: #fff4cf;
+  --pending-ink: #6b4e00;
+
+  --background: var(--ground);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--blue);
+  --primary-foreground: #ffffff;
+  --secondary: var(--surface);
+  --secondary-foreground: var(--ink);
+  --muted: #eceef2;
+  --muted-foreground: var(--ink-3);
+  --accent: var(--blue-tint);
+  --accent-foreground: var(--blue-deep);
+  --destructive: #b42318;
+  --border: var(--line);
+  --input: var(--line-strong);
+  --ring: var(--blue);
+  --radius: 8px;
 }
 
+/* Dark theme: same system, inverted ground. Buttons keep a deeper blue for
+   white text; links and accents use a lighter blue for contrast. */
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+  --ground: #0c0e12;
+  --surface: #14171c;
+  --soft: #191c22;
+  --ink: #f2f4f7;
+  --ink-2: #b3bac5;
+  --ink-3: #8f98a5;
+  --line: #24282f;
+  --line-strong: #353b45;
+  --blue: #2f6ae0;
+  --blue-deep: #2559c4;
+  --blue-tint: #15223a;
+  --link: #6aa5ff;
+  --scrim: rgba(0, 0, 0, 0.6);
+  --pending: #3b3214;
+  --pending-ink: #f5d982;
+  --background: var(--ground);
+  --card: var(--surface);
+  --popover: var(--surface);
+  --muted: #1c2027;
+  --border: var(--line);
+  --input: var(--line-strong);
+  --ring: var(--link);
+  color-scheme: dark;
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Display voice: Satoshi, medium-heavy with tight tracking */
+@utility font-display {
+  font-family: var(--font-satoshi);
+  letter-spacing: -0.03em;
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
-    }
-  body {
-    @apply bg-background text-foreground;
-    }
-  button:not(:disabled), [role="button"]:not(:disabled) {
-    cursor: pointer;
-    }
+    @apply border-border;
+  }
   html {
     @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+    color-scheme: light;
+  }
+  body {
+    @apply bg-ground text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--blue);
+    color: #ffffff;
+  }
+  input,
+  textarea,
+  select {
+    caret-color: var(--link);
+  }
+  :focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  html {
+    scrollbar-color: var(--line-strong) var(--ground);
+  }
+}
+
+/* ---------- Motion ----------
+ * One authored moment (the hero unveil), quiet one-time reveals on scroll,
+ * continuity between pages, and small feedback on controls. Content is visible
+ * by default: reveals only arm once JavaScript adds `.reveal-ready` to <html>.
+ * Everything spatial is skipped under prefers-reduced-motion.
+ */
+
+:root {
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --reveal-distance: 18px;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(18px);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes unveil {
+  from {
+    clip-path: inset(14% 6% 0 6% round 20px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 20px);
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes path-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes stop-in {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes header-lift {
+  to {
+    box-shadow: 0 8px 24px -16px rgba(15, 18, 22, 0.25);
+    border-bottom-color: transparent;
+  }
+}
+
+/* Page navigation: the page content cross-fades with a small rise while the
+   header and mobile bar hold still (root snapshot does not animate). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-old(.page) {
+  animation: vt-out 180ms var(--ease-in-out) both;
+}
+::view-transition-new(.page) {
+  animation: vt-in 420ms var(--ease-out-expo) 80ms both;
+}
+/* Theme switch cross-fades the whole document */
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+html:active-view-transition-type(theme)::view-transition-old(root) {
+  animation: vt-fade-out 360ms var(--ease-in-out) both;
+}
+html:active-view-transition-type(theme)::view-transition-new(root) {
+  animation: vt-fade-in 360ms var(--ease-in-out) both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+    interpolate-size: allow-keywords;
+  }
+
+  /* Hero: headline lines rise, the photo unveils and settles (focal moment) */
+  .hero-rise > * {
+    animation: rise 1000ms var(--ease-out-expo) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 40ms);
+  }
+  .hero-photo {
+    animation: unveil 1300ms var(--ease-out-expo) 120ms both;
+  }
+  .hero-photo img {
+    animation: settle 1800ms var(--ease-out-expo) 120ms both;
+  }
+  .hero-card {
+    animation: fade-rise 700ms var(--ease-out-expo) 750ms both;
+  }
+
+  /* Scroll reveals, armed only when JS is running */
+  .reveal-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(var(--reveal-distance));
+    transition:
+      opacity 800ms var(--ease-out-quart),
+      transform 900ms var(--ease-out-expo);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal-ready [data-reveal-stagger] > * {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 700ms var(--ease-out-quart),
+      transform 800ms var(--ease-out-expo);
+  }
+  .reveal-ready [data-reveal].is-revealed,
+  .reveal-ready [data-reveal-stagger].is-revealed > * {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-ready [data-reveal-stagger] > :nth-child(2) {
+    transition-delay: 70ms;
+  }
+  .reveal-ready [data-reveal-stagger] > :nth-child(3) {
+    transition-delay: 140ms;
+  }
+  .reveal-ready [data-reveal-stagger] > :nth-child(4) {
+    transition-delay: 210ms;
+  }
+  .reveal-ready [data-reveal-stagger] > :nth-child(5) {
+    transition-delay: 280ms;
+  }
+  .reveal-ready [data-reveal-stagger] > :nth-child(6) {
+    transition-delay: 350ms;
+  }
+  .reveal-ready [data-reveal-stagger] > :nth-child(n + 7) {
+    transition-delay: 400ms;
+  }
+
+  /* Service-area map: routes draw once, then the stops appear in order */
+  .reveal-ready .map-path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  .reveal-ready .map-stop {
+    transform: scale(0);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .reveal-ready .is-revealed .map-path {
+    animation: path-draw 1500ms var(--ease-in-out) 200ms forwards;
+  }
+  .reveal-ready .is-revealed .map-stop {
+    animation: stop-in 500ms var(--ease-out-expo) forwards;
+    animation-delay: calc(var(--i, 0) * 140ms + 700ms);
+  }
+
+  /* Mobile menu: links settle in as the sheet opens */
+  [data-open="true"] .menu-stagger > * {
+    animation: fade-rise 500ms var(--ease-out-expo) both;
+  }
+  [data-open="true"] .menu-stagger > :nth-child(2) {
+    animation-delay: 40ms;
+  }
+  [data-open="true"] .menu-stagger > :nth-child(3) {
+    animation-delay: 80ms;
+  }
+  [data-open="true"] .menu-stagger > :nth-child(4) {
+    animation-delay: 120ms;
+  }
+  [data-open="true"] .menu-stagger > :nth-child(5) {
+    animation-delay: 160ms;
+  }
+
+  /* Header gains a soft shadow once the page scrolls */
+  @supports (animation-timeline: scroll()) {
+    .site-header {
+      animation: header-lift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 120px;
     }
+  }
+
+  /* FAQ answers expand and collapse smoothly */
+  details.faq::details-content {
+    block-size: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      block-size 420ms var(--ease-out-expo),
+      opacity 300ms var(--ease-out-quart),
+      content-visibility 420ms allow-discrete;
+  }
+  details.faq[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+
+  /* Dialog enter and exit */
+  dialog.estimator,
+  dialog.estimator::backdrop {
+    transition:
+      opacity 260ms var(--ease-out-quart),
+      transform 360ms var(--ease-out-expo),
+      overlay 360ms allow-discrete,
+      display 360ms allow-discrete;
+  }
+  dialog.estimator {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  dialog.estimator[open] {
+    opacity: 1;
+    transform: none;
+  }
+  dialog.estimator::backdrop {
+    opacity: 0;
+  }
+  dialog.estimator[open]::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    dialog.estimator[open] {
+      opacity: 0;
+      transform: translateY(12px) scale(0.98);
+    }
+    dialog.estimator[open]::backdrop {
+      opacity: 0;
+    }
+  }
 }
