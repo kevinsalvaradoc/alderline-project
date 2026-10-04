@@ -119,6 +119,8 @@ export type Project = {
   summary: string
   description: string[]
   photos: ImageAsset[]
+  /** Example project for the preview only. Never shown on production. */
+  sample?: boolean
 }
 
 export type Review = {

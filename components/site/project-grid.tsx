@@ -32,7 +32,7 @@ export function ProjectGrid({
             {p.photos[0] ? (
               <div
                 className={cn(
-                  "relative overflow-hidden rounded-lg bg-muted",
+                  "relative overflow-hidden rounded-2xl bg-soft",
                   i % 3 === 0 ? "aspect-[4/5]" : "aspect-[4/3]"
                 )}
               >

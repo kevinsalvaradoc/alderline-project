@@ -1,7 +1,7 @@
 import { Camera } from "@phosphor-icons/react/dist/ssr"
 
 import { coreServices } from "@/lib/content/site"
-import { projects } from "@/lib/content/projects"
+import { galleryProjects } from "@/lib/content/projects"
 import { towns } from "@/lib/content/towns"
 import { pageMetadata } from "@/lib/seo"
 import { CtaBand, PageHero } from "@/components/site/blocks"
@@ -45,7 +45,7 @@ export default function ProjectsPage() {
       />
       <section className="shell py-16 md:py-24">
         <ProjectsBrowser
-          projects={projects}
+          projects={galleryProjects}
           services={coreServices.map((s) => ({ value: s.id, label: s.name }))}
           towns={towns.map((t) => ({ value: t.slug, label: t.name }))}
           empty={<EmptyProjects />}
