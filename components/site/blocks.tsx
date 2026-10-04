@@ -36,11 +36,6 @@ export function Photo({
         priority={priority}
         className="object-cover"
       />
-      {img.placeholder ? (
-        <figcaption className="absolute top-3 left-3 rounded-full bg-surface/85 px-2.5 py-1 text-[11px] font-medium text-ink-2 backdrop-blur-sm">
-          Placeholder photo
-        </figcaption>
-      ) : null}
     </figure>
   )
 }

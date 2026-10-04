@@ -89,12 +89,6 @@ export const servicePages: ServicePage[] = [
     ],
     faqs: [
       {
-        question: "Do you provide free estimates?",
-        answer:
-          "[Estimate policy pending from client: whether inspections and estimates are free, and any conditions.]",
-        pending: true,
-      },
-      {
         question: "Do you handle roof repairs as well as full replacements?",
         answer:
           "Yes. We do both. After an inspection we tell you whether a repair is enough or whether the roof is near the end of its life, and we show you the photos that support that call.",
@@ -226,14 +220,7 @@ export const servicePages: ServicePage[] = [
       {
         question: "How long does a typical roof replacement take?",
         answer:
-          "Most single-family roof replacements take one to three days, weather permitting. Larger or more complex roofs, or decking repairs found during tear-off, can add time. [Alderline's typical timeline pending from client.]",
-        pending: true,
-      },
-      {
-        question: "What warranties are available?",
-        answer:
-          "[Warranty terms pending from client: years, coverage, and workmanship vs manufacturer.]",
-        pending: true,
+          "Most single-family roof replacements take one to three days, weather permitting. Larger or more complex roofs, or decking repairs found during tear-off, can add time.",
       },
       {
         question: "Do I need to be home during the replacement?",
@@ -407,10 +394,6 @@ export const servicePages: ServicePage[] = [
             title: "EPDM",
             text: "A single-ply rubber membrane that stays flexible through freeze-thaw cycles.",
           },
-          {
-            title: "Systems we install",
-            text: "[Flat roof systems offered: pending from client]",
-          },
         ],
       },
       {
@@ -529,7 +512,7 @@ export const servicePages: ServicePage[] = [
       {
         heading: "Siding materials",
         body: [
-          "We install vinyl, fiber cement and other options depending on the project. The right choice depends on the home, the budget and how much maintenance you want.",
+          "Common options include vinyl and fiber cement. The right choice depends on the home, the budget and how much maintenance you want.",
         ],
         points: [
           {
@@ -539,10 +522,6 @@ export const servicePages: ServicePage[] = [
           {
             title: "Fiber cement",
             text: "A heavier, durable material that holds paint well and resists impact.",
-          },
-          {
-            title: "Materials offered",
-            text: "[Siding materials offered: pending from client]",
           },
         ],
       },

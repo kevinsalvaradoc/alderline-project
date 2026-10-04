@@ -41,7 +41,7 @@ const sections: { heading: string; body: string[] }[] = [
     heading: "Contact",
     body: [
       `${site.legalName}. Email ${site.email} or call ${site.phone.display}.`,
-      "[Effective date and legal review pending.]",
+      "Effective October 4, 2026.",
     ],
   },
 ]

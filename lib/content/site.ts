@@ -27,8 +27,8 @@ export const site = {
   serviceAreaText:
     "Chicago's north and northwest side and the nearby suburbs, including Park Ridge, Des Plaines, Skokie and Norridge.",
   baseLocation: "Northwest side, Chicago",
-  warrantyText:
-    "[Warranty terms pending: years, coverage, and workmanship vs manufacturer.]",
+  /** Pending (brief 13). The warranty block shows once this is set. */
+  warrantyText: null as string | null,
   mission:
     "Alderline was created with the goal of building an exterior company that homeowners can rely on for clear communication, quality workmanship, transparency, and a professional experience from the initial inspection through completion.",
   social: [] as { label: string; href: string }[],

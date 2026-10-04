@@ -22,11 +22,6 @@ export const contact = {
       answer:
         "Chicago's north and northwest side and nearby suburbs, including Park Ridge, Des Plaines, Skokie and Norridge. If you are close by and not sure, call and ask.",
     },
-    {
-      question: "Do you provide free estimates?",
-      answer: "[Answer pending from client.]",
-      pending: true,
-    },
   ] satisfies Faq[],
 }
 
@@ -38,9 +33,10 @@ export const about = {
   },
   heading: "Built to be the exterior company you can rely on",
   intro:
-    "[Owner name] started Alderline Exteriors with one goal: to be the exterior company homeowners can rely on, from the first inspection to the final walkthrough.",
+    "Alderline Exteriors was started on Chicago's northwest side with one goal: to be the exterior company homeowners can rely on, from the first inspection to the final walkthrough.",
   story: [
-    "After [X years] in [background], [owner] saw [the problem that sparked Alderline]. Alderline was built to do it differently.",
+    "We built Alderline around what homeowners care about most on an exterior project: knowing what is happening, understanding what they are paying for, and having one team responsible for the roof, siding, gutters and storm repairs.",
+    "Every job starts with an inspection and photos, and ends with a walkthrough. In between, you get straight answers, a written estimate you can read line by line, and a clean site at the end of each day.",
   ],
   oneCompany: {
     heading: "One company",
@@ -72,5 +68,6 @@ export const about = {
       text: "Throughout the project and after it is done.",
     },
   ] satisfies Point[],
-  close: "Based on Chicago's northwest side, serving [service area].",
+  close:
+    "Based on Chicago's northwest side, serving the city's north and northwest neighborhoods, Park Ridge, Des Plaines, Skokie and Norridge.",
 }

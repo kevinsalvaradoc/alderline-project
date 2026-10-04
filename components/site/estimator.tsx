@@ -116,8 +116,7 @@ function EstimatorPending() {
   return (
     <div className="p-6 md:p-10">
       <p className="max-w-[52ch] text-lg leading-relaxed text-ink-2">
-        The online estimator is being set up with Alderline&apos;s pricing. Once
-        it is live, it works in three stops:
+        Online roof pricing is almost ready. Here is how it works:
       </p>
       <ol className="mt-8 grid gap-5">
         {steps.map((step, i) => (

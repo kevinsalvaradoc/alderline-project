@@ -4,7 +4,6 @@ import { coreServices, site } from "@/lib/content/site"
 import { roofingLinks } from "@/lib/nav"
 import { towns } from "@/lib/content/towns"
 import { Logo } from "./logo"
-import { Text } from "./rich-text"
 
 const company = [
   { name: "About", href: "/about" },
@@ -73,12 +72,12 @@ export function SiteFooter() {
                 </a>
               </dd>
             </div>
-            <div>
-              <dt className="sr-only">Hours</dt>
-              <dd className="text-ink-2">
-                <Text>{site.hours ?? "[Business hours pending]"}</Text>
-              </dd>
-            </div>
+            {site.hours ? (
+              <div>
+                <dt className="sr-only">Hours</dt>
+                <dd className="text-ink-2">{site.hours}</dd>
+              </div>
+            ) : null}
           </dl>
         </div>
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
@@ -101,14 +100,13 @@ export function SiteFooter() {
         <div className="shell flex flex-col gap-3 py-6 text-[13px] text-ink-3 md:flex-row md:items-center md:justify-between">
           <p>
             &copy; {year} {site.legalName}.{" "}
-            <span className="whitespace-nowrap">
-              Illinois roofing license{" "}
-              {site.licenseNumber ? (
+            {/* Required by 225 ILCS 335/5; shows as soon as the number is set */}
+            {site.licenseNumber ? (
+              <span className="whitespace-nowrap">
+                Illinois roofing license{" "}
                 <span className="text-ink tabular">#{site.licenseNumber}</span>
-              ) : (
-                <Text>[number pending]</Text>
-              )}
-            </span>
+              </span>
+            ) : null}
           </p>
           <Link href="/privacy-policy" className="hover:text-ink">
             Privacy Policy

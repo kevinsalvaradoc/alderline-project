@@ -40,7 +40,8 @@ export const home = {
   },
   warranty: {
     heading: "Warranty in writing",
-    text: "[Warranty terms pending from client: years, coverage, and workmanship vs manufacturer.]",
+    /** Hidden until site.warrantyText is supplied by the client */
+    text: null as string | null,
   },
   areas: {
     heading: "Where we work",

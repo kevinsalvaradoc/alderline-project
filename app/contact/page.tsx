@@ -12,7 +12,6 @@ import { pageMetadata } from "@/lib/seo"
 import { Breadcrumbs, FaqList, Photo } from "@/components/site/blocks"
 import { CallLink, EstimatorTrigger } from "@/components/site/cta"
 import { EstimateForm } from "@/components/site/estimate-form"
-import { Text } from "@/components/site/rich-text"
 
 export const metadata = pageMetadata({ ...contact.seo, path: "/contact" })
 
@@ -39,11 +38,9 @@ export default function ContactPage() {
         </a>
       ),
     },
-    {
-      icon: Clock,
-      label: "Hours",
-      value: <Text>{site.hours ?? "[Business hours pending]"}</Text>,
-    },
+    ...(site.hours
+      ? [{ icon: Clock, label: "Hours", value: <>{site.hours}</> }]
+      : []),
     {
       icon: MapPin,
       label: "Service area",

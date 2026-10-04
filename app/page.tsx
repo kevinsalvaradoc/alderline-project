@@ -17,7 +17,6 @@ import {
 } from "@/components/site/blocks"
 import { EstimatorTrigger } from "@/components/site/cta"
 import { ProjectGrid } from "@/components/site/project-grid"
-import { Text } from "@/components/site/rich-text"
 import { RouteCta } from "@/components/site/route-cta"
 
 export const metadata = pageMetadata({ ...home.seo, path: "/" })
@@ -189,19 +188,24 @@ export default function HomePage() {
             <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-ink-2">
               {home.why.quote}
             </p>
-            <div data-reveal className="mt-8 flex gap-3 rounded-xl bg-soft p-5">
-              <ShieldCheck
-                weight="fill"
-                className="mt-0.5 size-5 shrink-0 text-link"
-                aria-hidden
-              />
-              <div className="text-[15px]">
-                <p className="font-semibold">{home.warranty.heading}</p>
-                <p className="mt-1 leading-relaxed text-ink-2">
-                  <Text>{home.warranty.text}</Text>
-                </p>
+            {home.warranty.text ? (
+              <div
+                data-reveal
+                className="mt-8 flex gap-3 rounded-xl bg-soft p-5"
+              >
+                <ShieldCheck
+                  weight="fill"
+                  className="mt-0.5 size-5 shrink-0 text-link"
+                  aria-hidden
+                />
+                <div className="text-[15px]">
+                  <p className="font-semibold">{home.warranty.heading}</p>
+                  <p className="mt-1 leading-relaxed text-ink-2">
+                    {home.warranty.text}
+                  </p>
+                </div>
               </div>
-            </div>
+            ) : null}
           </div>
           <PointList items={[...values]} columns />
         </div>
