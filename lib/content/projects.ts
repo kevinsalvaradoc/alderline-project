@@ -9,10 +9,10 @@ import type { Project } from "./types"
 export const projects: Project[] = []
 
 /**
- * EXAMPLE projects so the gallery layout can be reviewed on the preview link
- * before the client's photos arrive. Licensed stock photos, excluded from the sitemap, noindex, and switched off
- * automatically on production (VERCEL_ENV=production). Delete this list once
- * real projects exist.
+ * EXAMPLE projects so the gallery can be reviewed before the client's photos
+ * arrive. Licensed stock photos, excluded from the sitemap and noindex. They
+ * disappear as soon as one real project is added, or when
+ * HIDE_SAMPLE_PROJECTS=true. Delete this list once real projects exist.
  */
 const sampleProjects: Project[] = [
   {
@@ -103,9 +103,9 @@ const sampleProjects: Project[] = [
 ]
 
 const showSamples =
-  process.env.VERCEL_ENV !== "production" && projects.length === 0
+  process.env.HIDE_SAMPLE_PROJECTS !== "true" && projects.length === 0
 
-/** Projects shown in the /projects gallery: real ones, or examples on preview */
+/** Projects shown in the /projects gallery: real ones, or examples until the first one exists */
 export const galleryProjects: Project[] = showSamples
   ? sampleProjects
   : projects
