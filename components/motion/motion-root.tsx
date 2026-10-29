@@ -190,21 +190,19 @@ function buildScene(doc: Document) {
 
   // Long quotes light up word by word as they scroll through the viewport
   doc.querySelectorAll<HTMLElement>("[data-scrub-text]").forEach((el) => {
+    // Each word tweens a 0-1 "--lit" value; CSS mixes the theme's muted and
+    // full text colors from it, so the effect follows light/dark switches
     SplitText.create(el, {
       type: "words",
+      wordsClass: "scrub-word",
       autoSplit: true,
       onSplit(self) {
         gsap.set(el, { visibility: "visible" })
-        // Start from a muted tone that still passes AA, so the quote is
-        // readable at every scroll position
-        const to = getComputedStyle(el).color
-        const from =
-          el.closest(".on-night") || el.closest(".dark") ? "#8693ab" : "#5f6878"
         return gsap.fromTo(
           self.words,
-          { color: from },
+          { "--lit": 0 },
           {
-            color: to,
+            "--lit": 1,
             ease: "none",
             stagger: 0.1,
             scrollTrigger: {

@@ -504,6 +504,25 @@ html.intro-on .intro {
   }
 }
 
+/* Scroll-lit quotes: words mix from a muted tone (AA or better) to full
+   text color by --lit (0 to 1, tweened by MotionRoot). Theme-aware. */
+[data-scrub-text] {
+  --scrub-from: var(--ink-3);
+  --scrub-to: var(--ink);
+}
+.on-night [data-scrub-text],
+.on-night[data-scrub-text] {
+  --scrub-from: #8693ab;
+  --scrub-to: var(--on-night);
+}
+.scrub-word {
+  color: color-mix(
+    in oklab,
+    var(--scrub-to) calc(var(--lit, 1) * 100%),
+    var(--scrub-from)
+  );
+}
+
 /* Masked line: text rises out of its own line box */
 .mask-line {
   display: block;
