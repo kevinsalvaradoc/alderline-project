@@ -1,80 +1,102 @@
 import type { ImageAsset, ImageKey } from "./types"
 
 /**
- * TEMPORARY placeholder photography (Unsplash, see
- * public/images/placeholder/SOURCES.md). No people or crews, per brief
- * section 9. Replace every `placeholder: true` entry with the client's own
- * project photos as they arrive.
+ * Licensed stock photography (Unsplash License, see
+ * public/images/photos/SOURCES.md). No people or crews, per brief section 9.
+ * Every `placeholder: true` entry is replaced with the client's own project
+ * photos as they arrive. The flag is for editors only; nothing is shown to
+ * visitors.
  */
 export const images: Record<ImageKey, ImageAsset> = {
   hero: {
-    src: "/images/placeholder/hero.jpg",
-    alt: "Two-story house with a gray asphalt shingle roof, dormers and brick chimneys behind a lawn and mature trees",
-    width: 2000,
-    height: 1502,
+    src: "/images/photos/home-exterior-at-dusk-shingle-roof.jpg",
+    alt: "Two-story home at dusk with warm lit windows, a dark shingle roof and stone path through the front garden",
+    width: 2400,
+    height: 1600,
     placeholder: true,
   },
   roofing: {
-    src: "/images/placeholder/roofing.jpg",
-    alt: "Close-up of dark gray architectural asphalt shingles in low sunlight",
-    width: 2000,
-    height: 1333,
+    src: "/images/photos/asphalt-shingle-roof-gable-detail.jpg",
+    alt: "Charcoal architectural asphalt shingle roof with a trimmed gable vent at the peak",
+    width: 2400,
+    height: 1600,
     placeholder: true,
   },
   roofReplacement: {
-    src: "/images/placeholder/roof-replacement.jpg",
-    alt: "Rooflines of homes with new charcoal and brown asphalt shingles against a pale sky",
-    width: 2000,
-    height: 1180,
+    src: "/images/photos/cape-cod-home-new-dark-shingle-roof.jpg",
+    alt: "Cape Cod style home with three dormers, a dark shingle roof and a front porch",
+    width: 2400,
+    height: 1607,
     placeholder: true,
   },
   roofRepair: {
-    src: "/images/placeholder/roof-repair.jpg",
-    alt: "Weathered shingle roof with two dormers and a brick chimney with flashing",
-    width: 2000,
-    height: 1335,
+    src: "/images/photos/rain-on-shingle-roof-eave.jpg",
+    alt: "Rain running across asphalt shingles toward the roof edge",
+    width: 2400,
+    height: 1600,
     placeholder: true,
   },
   flatRoofing: {
-    src: "/images/placeholder/flat-roofing.jpg",
+    src: "/images/photos/flat-membrane-roof-parapet.jpg",
     alt: "White flat membrane roof with a parapet wall and roof drains, brick buildings behind",
     width: 2000,
     height: 1333,
     placeholder: true,
   },
   siding: {
-    src: "/images/placeholder/siding.jpg",
-    alt: "Two-story frame house with gray and charcoal lap siding and white trim",
-    width: 2000,
-    height: 1334,
+    src: "/images/photos/white-colonial-lap-siding-black-shutters.jpg",
+    alt: "White colonial home with lap siding, black shutters and dormers on the roof",
+    width: 2400,
+    height: 1600,
     placeholder: true,
   },
   gutters: {
-    src: "/images/placeholder/gutters.jpg",
-    alt: "Rain running off a shingle roof into a white gutter and downspout",
-    width: 2000,
-    height: 1500,
+    src: "/images/photos/seamless-metal-gutter-detail.jpg",
+    alt: "Close-up of a seamless metal gutter running along a roof edge",
+    width: 2400,
+    height: 1600,
     placeholder: true,
   },
   storm: {
-    src: "/images/placeholder/storm.jpg",
+    src: "/images/photos/storm-clouds-over-house.jpg",
     alt: "Dark storm clouds moving over a white house on open ground",
     width: 2000,
     height: 1364,
     placeholder: true,
   },
   about: {
-    src: "/images/placeholder/about.jpg",
-    alt: "Tree-lined residential street of older frame homes with porches and gabled roofs",
-    width: 2000,
-    height: 1333,
+    src: "/images/photos/red-brick-home-chicago-style.jpg",
+    alt: "Large red brick home with white trim, a green front door and mature trees",
+    width: 2400,
+    height: 1596,
     placeholder: true,
   },
   contact: {
-    src: "/images/placeholder/contact.jpg",
-    alt: "Red brick house with a front-gabled covered porch and black gutters",
-    width: 2000,
-    height: 1324,
+    src: "/images/photos/victorian-home-mansard-roof.jpg",
+    alt: "Gray Victorian home with a mansard roof, dormers and a wraparound porch",
+    width: 2400,
+    height: 1800,
+    placeholder: true,
+  },
+  evening: {
+    src: "/images/photos/brick-home-lit-at-night.jpg",
+    alt: "Brick home at night with warm light in every window",
+    width: 2400,
+    height: 1600,
+    placeholder: true,
+  },
+  dormer: {
+    src: "/images/photos/dormer-and-chimney-shingle-roof.jpg",
+    alt: "Shingle roof with a dormer window and chimney seen through autumn leaves",
+    width: 2400,
+    height: 1600,
+    placeholder: true,
+  },
+  estate: {
+    src: "/images/photos/victorian-home-mansard-roof.jpg",
+    alt: "Gray Victorian home with a mansard roof, dormers and a wraparound porch",
+    width: 2400,
+    height: 1800,
     placeholder: true,
   },
 }

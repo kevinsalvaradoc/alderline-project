@@ -59,11 +59,16 @@ const stops: Stop[] = [
   },
 ]
 
+/**
+ * Service-area plan, drawn for night bands: fine brand routes from the home
+ * base on Chicago's northwest side out to each town. The routes draw
+ * themselves when scrolled into view (data-map-path, see MotionRoot).
+ */
 export function AreaMap({ current }: { current?: TownSlug }) {
   return (
     <div data-reveal>
-      {/* Desktop and tablet: schematic map */}
-      <div className="relative hidden overflow-hidden rounded-2xl border border-line bg-surface md:block">
+      {/* Desktop and tablet: schematic plan */}
+      <div className="relative hidden overflow-hidden rounded-xs border border-night-line bg-night-2/60 md:block">
         <svg
           viewBox="0 0 800 420"
           role="group"
@@ -73,58 +78,53 @@ export function AreaMap({ current }: { current?: TownSlug }) {
         >
           <defs>
             <pattern
-              id="grid"
-              width="40"
-              height="40"
+              id="plan-grid"
+              width="20"
+              height="20"
               patternUnits="userSpaceOnUse"
             >
-              <path
-                d="M40 0H0V40"
-                fill="none"
-                className="stroke-line"
-                opacity="0.7"
-                strokeWidth="1"
-              />
+              <circle cx="1" cy="1" r="1" className="fill-night-line" />
             </pattern>
           </defs>
-          <rect width="800" height="420" fill="url(#grid)" />
+          <rect width="800" height="420" fill="url(#plan-grid)" />
           {/* Lake Michigan as a geographic anchor */}
           <path
             d="M800 0 H736 C720 120 744 260 712 420 H800 Z"
-            className="fill-blue-tint"
+            className="fill-night-line/40"
           />
           <text
             x="772"
             y="210"
             transform="rotate(90 772 210)"
             textAnchor="middle"
-            className="fill-link text-[12px] font-medium tracking-[0.08em]"
+            className="fill-on-night-2 text-[11px] tracking-[0.24em] uppercase"
           >
             Lake Michigan
           </text>
 
-          {/* Main line: Chicago → Norridge → Park Ridge → Des Plaines */}
           <path
-            className="map-path stroke-blue"
+            data-map-path
             pathLength={1}
             d="M600 330 H400 L320 250 V190 L220 90"
             fill="none"
-            strokeWidth="5"
+            className="stroke-brand-light"
+            strokeWidth="1.5"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          {/* Branch: Chicago → Skokie */}
           <path
-            className="map-path stroke-ink"
+            data-map-path
             pathLength={1}
             d="M600 330 V190 L520 110"
             fill="none"
-            strokeWidth="5"
+            className="stroke-brand-light"
+            strokeWidth="1.5"
             strokeLinecap="round"
             strokeLinejoin="round"
+            strokeDasharray="0.012 0.012"
           />
 
-          {stops.map((s, i) => {
+          {stops.map((s) => {
             const base = s.slug === "chicago-il"
             const active = current === s.slug
             return (
@@ -135,32 +135,30 @@ export function AreaMap({ current }: { current?: TownSlug }) {
                 className="group outline-none"
               >
                 <circle cx={s.x} cy={s.y} r="30" fill="transparent" />
+                <circle
+                  cx={s.x}
+                  cy={s.y}
+                  r={base ? 14 : 9}
+                  className={cn(
+                    "stroke-brand-light transition-[fill] duration-300 group-hover:fill-brand-light group-focus-visible:fill-brand-light",
+                    active ? "fill-brand-light" : "fill-night"
+                  )}
+                  strokeWidth="1.5"
+                />
                 {base ? (
-                  <rect
-                    className="map-stop fill-surface stroke-ink"
-                    style={{ "--i": i } as React.CSSProperties}
-                    x={s.x - 18}
-                    y={s.y - 11}
-                    width="36"
-                    height="22"
-                    rx="11"
-                    strokeWidth="3.5"
-                  />
-                ) : (
                   <circle
-                    className={`map-stop stroke-ink transition-[fill] duration-200 group-hover:fill-blue group-focus-visible:fill-blue ${active ? "fill-blue" : "fill-surface"}`}
-                    style={{ "--i": i } as React.CSSProperties}
                     cx={s.x}
                     cy={s.y}
-                    r="9"
-                    strokeWidth="3.5"
+                    r="4"
+                    className="fill-brand-light"
                   />
-                )}
+                ) : null}
                 <text
                   x={s.x + s.label.dx}
                   y={s.y + s.label.dy}
                   textAnchor={s.label.anchor}
-                  className="fill-ink text-[21px] font-semibold transition-[fill] group-hover:fill-link group-focus-visible:fill-link"
+                  className="fill-on-night text-[22px] transition-[fill] group-hover:fill-brand-light group-focus-visible:fill-brand-light"
+                  style={{ fontFamily: "var(--font-gambetta)" }}
                 >
                   {s.name}
                 </text>
@@ -168,7 +166,7 @@ export function AreaMap({ current }: { current?: TownSlug }) {
                   x={s.x + s.label.dx}
                   y={s.y + s.label.dy + 22}
                   textAnchor={s.label.anchor}
-                  className="fill-ink-3 text-[14px]"
+                  className="fill-on-night-2 text-[13px]"
                 >
                   {s.note}
                 </text>
@@ -177,44 +175,43 @@ export function AreaMap({ current }: { current?: TownSlug }) {
                   y={s.y - 34}
                   width="68"
                   height="68"
-                  rx="10"
+                  rx="4"
                   fill="none"
-                  className="stroke-link opacity-0 group-focus-visible:opacity-100"
-                  strokeWidth="2"
+                  className="stroke-brand-light opacity-0 group-focus-visible:opacity-100"
+                  strokeWidth="1.5"
                 />
               </a>
             )
           })}
         </svg>
-        <p className="absolute top-4 left-5 text-xs text-ink-3">
-          Schematic map, not to scale
+        <p className="eyebrow absolute top-5 left-6 text-[10px] text-on-night-2">
+          Schematic, not to scale
         </p>
       </div>
 
-      {/* Mobile: strip map */}
+      {/* Mobile: strip plan */}
       <ol className="relative md:hidden">
         <span
           aria-hidden
-          className="absolute top-6 bottom-6 left-[8px] w-0.5 rounded-full bg-blue/40"
+          className="absolute top-6 bottom-6 left-[8px] w-px bg-brand-light/50"
         />
         {stops.map((s) => (
           <li key={s.slug} className="relative">
             <Link
               href={`/service-areas/${s.slug}`}
               aria-current={current === s.slug ? "page" : undefined}
-              className="flex min-h-16 items-center gap-5 border-b border-line py-3 pl-10"
+              className="flex min-h-16 items-center gap-5 border-b border-night-line py-3 pl-10"
             >
               <span
                 aria-hidden
                 className={cn(
-                  "absolute left-0 rounded-full border-[3px] border-ink",
-                  s.slug === "chicago-il" ? "h-5 w-[18px]" : "size-[18px]",
-                  current === s.slug ? "bg-blue" : "bg-surface"
+                  "absolute left-0 size-[17px] rounded-full border border-brand-light",
+                  current === s.slug ? "bg-brand-light" : "bg-night"
                 )}
               />
               <span>
-                <span className="block text-lg font-semibold">{s.name}</span>
-                <span className="block text-sm text-ink-3">{s.note}</span>
+                <span className="block font-display text-xl">{s.name}</span>
+                <span className="block text-sm text-on-night-2">{s.note}</span>
               </span>
             </Link>
           </li>

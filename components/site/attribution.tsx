@@ -2,6 +2,8 @@
 
 import { useEffect } from "react"
 
+import { track } from "@/lib/analytics"
+
 const KEY = "alderline:attribution"
 
 export type Attribution = {
@@ -29,6 +31,25 @@ export function AttributionCapture() {
     } catch {
       // Storage blocked: the form falls back to the current page
     }
+  }, [])
+
+  // Every phone and email link counts as a conversion, including plain links
+  // in copy. CallLink tracks its own clicks and marks itself data-tracked.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest?.("a")
+      if (!a || a.dataset.tracked) return
+      const href = a.getAttribute("href") ?? ""
+      const position = a.closest("footer")
+        ? "footer"
+        : a.closest("header")
+          ? "header"
+          : "inline"
+      if (href.startsWith("tel:")) track("call_click", { position })
+      else if (href.startsWith("mailto:")) track("email_click", { position })
+    }
+    document.addEventListener("click", onClick)
+    return () => document.removeEventListener("click", onClick)
   }, [])
   return null
 }

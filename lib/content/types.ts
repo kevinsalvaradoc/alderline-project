@@ -23,6 +23,9 @@ export type ImageKey =
   | "storm"
   | "about"
   | "contact"
+  | "evening"
+  | "dormer"
+  | "estate"
 
 export type ImageAsset = {
   src: string
@@ -71,6 +74,16 @@ export type ServicePage = {
   /** 3 to 5 short scope items shown as stops on the page's line */
   stops: string[]
   sections: ContentSection[]
+  /** Options and materials, shown as a numbered spec list */
+  materials?: {
+    heading: string
+    intro: string
+    items: Point[]
+  }
+  /** What the homeowner gets out of it, specific to this service */
+  benefits?: Point[]
+  /** What Alderline does differently on this kind of job */
+  difference?: Point[]
   process?: Point[]
   faqs: Faq[]
 }
@@ -110,24 +123,69 @@ export type TownPage = {
   nearby: TownSlug[]
 }
 
+export type BeforeAfter = {
+  before: ImageAsset
+  after: ImageAsset
+  caption?: string
+}
+
+/**
+ * A completed project. Add one object to `projects` in projects.ts and it
+ * appears on /projects, gets its own page, and is linked from its service and
+ * town pages automatically.
+ */
 export type Project = {
   slug: string
   title: string
   town: TownSlug
   service: ServiceId
+  /** Month and year, e.g. "June 2026" */
   completed: string
   summary: string
   description: string[]
-  photos: ImageAsset[]
-  /** Example project for the preview only. Never shown on production. */
-  sample?: boolean
+  cover: ImageAsset
+  /** What was done, e.g. "Full tear-off", "Ice and water shield" */
+  scope: string[]
+  /** Products used, e.g. "Architectural asphalt shingles" */
+  materials?: string[]
+  beforeAfter?: BeforeAfter[]
+  gallery: ImageAsset[]
+  /** Shown on the home page */
+  featured?: boolean
 }
 
+export type ArticleBlock =
+  | { type: "p"; text: string }
+  | { type: "h2"; text: string }
+  | { type: "h3"; text: string }
+  | { type: "list"; items: string[] }
+  | { type: "callout"; text: string }
+
+export type Article = {
+  slug: string
+  title: string
+  seo: Seo
+  /** One-sentence summary for cards and the article header */
+  excerpt: string
+  image: ImageKey
+  published: string
+  updated?: string
+  readingMinutes: number
+  topic: "Roofing" | "Siding" | "Gutters" | "Storm damage"
+  body: ArticleBlock[]
+  /** Internal links shown after the article */
+  related: { name: string; href: string }[]
+}
+
+/** A real customer review, copied with permission (e.g. from Google). Never invent one. */
 export type Review = {
+  /** First name and last initial, as the customer signs it */
   name: string
   town: TownSlug
   rating: number
   text: string
   date: string
+  service?: ServiceId
+  source?: "Google" | "Direct"
   published: boolean
 }

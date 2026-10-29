@@ -1,3 +1,4 @@
+import { projectProcess } from "./site"
 import type { ServicePage } from "./types"
 
 /**
@@ -32,61 +33,69 @@ export const servicePages: ServicePage[] = [
     stops: ["Inspection", "Repair", "Replacement", "Flat roofs"],
     sections: [
       {
-        heading: "Roofing services",
-        body: [
-          "Most roofs in our area are pitched asphalt shingle roofs, flat roofs, or a mix of both on the same building. We work on all three.",
-        ],
-        points: [
-          {
-            title: "Roof replacement",
-            text: "Full tear-off and a new roof system, with asphalt shingles as the most common choice for pitched roofs.",
-          },
-          {
-            title: "Roof repair",
-            text: "Leaks, missing or damaged shingles, failed flashing and storm damage, fixed without replacing the whole roof when that is the right call.",
-          },
-          {
-            title: "Flat roofing",
-            text: "Low-slope roof systems for two-flats, three-flats, garages, additions and rear porches.",
-          },
-          {
-            title: "Asphalt shingles",
-            text: "The standard for pitched roofs in the Chicago area, installed with the underlayment, flashing and ventilation that make them last.",
-          },
-        ],
-      },
-      {
         heading: "Built for Chicago weather",
         body: [
           "Chicago roofs take freeze-thaw cycles, ice dams, heavy snow, summer thunderstorms, hail and strong wind. Most roof problems start at the edges and transitions: flashing, valleys, vents and the eaves where ice builds up.",
           "We look at those details on every inspection, because that is where water usually gets in first.",
         ],
       },
+    ],
+    materials: {
+      heading: "Roof systems for Chicago homes.",
+      intro:
+        "Most roofs in our area are pitched asphalt shingle roofs, flat roofs, or a mix of both on the same building. We work on all of them, and on the layers underneath that decide how long they last.",
+      items: [
+        {
+          title: "Architectural asphalt shingles",
+          text: "The standard for pitched roofs in the Chicago area: dimensional, durable, and available in a wide range of colors.",
+        },
+        {
+          title: "Flat and low-slope membranes",
+          text: "Modified bitumen, TPO or EPDM for two-flats, garages, additions and porch roofs, chosen for the building and how it drains.",
+        },
+        {
+          title: "Ice and water protection",
+          text: "A self-adhering membrane at the eaves and valleys, where ice dams and heavy runoff hit hardest.",
+        },
+        {
+          title: "Flashing, edges and ventilation",
+          text: "Metal at every wall, chimney and edge, plus balanced intake and exhaust to keep the attic dry.",
+        },
+      ],
+    },
+    benefits: [
       {
-        heading: "How we work",
-        body: [
-          "You get clear findings, photos and a written estimate you can read line by line. If a repair will do, we say so.",
-        ],
-        points: [
-          {
-            title: "Honest recommendations",
-            text: "What your home needs, not what costs the most.",
-          },
-          {
-            title: "Clear, responsive communication",
-            text: "You always know what is happening on your project, and you get a quick answer when you ask.",
-          },
-          {
-            title: "Clean job sites",
-            text: "Materials staged neatly and debris cleared, so your home and yard are left the way we found them.",
-          },
-          {
-            title: "One company for the exterior",
-            text: "Roofing, siding and gutters coordinated by one team, so the pieces fit together.",
-          },
-        ],
+        title: "Fewer leaks where they usually start",
+        text: "Flashing, valleys and edges get the same attention as the open slopes, because that is where water gets in first.",
+      },
+      {
+        title: "An honest repair-or-replace call",
+        text: "You see the photos and the reasoning. If a repair will do, we say so.",
+      },
+      {
+        title: "A roof that works with the rest",
+        text: "Roof edge, gutters and siding are planned together, so water goes where it should.",
       },
     ],
+    difference: [
+      {
+        title: "We trace the cause",
+        text: "A stain on the ceiling rarely sits under the problem. We find the source before recommending anything.",
+      },
+      {
+        title: "Photos with every finding",
+        text: "You see what we saw on the roof, not just a number.",
+      },
+      {
+        title: "Estimates you can read",
+        text: "Every layer and every assumption listed line by line.",
+      },
+      {
+        title: "One team for the exterior",
+        text: "Roofing, siding and gutters coordinated by one company, with no gaps between trades.",
+      },
+    ],
+    process: [...projectProcess],
     faqs: [
       {
         question: "Do you handle roof repairs as well as full replacements?",
@@ -99,9 +108,9 @@ export const servicePages: ServicePage[] = [
           "Yes. Flat and low-slope roofs are common on Chicago two-flats, three-flats, garages and additions, and we repair and replace them.",
       },
       {
-        question: "Can I get a roof price online?",
+        question: "How do I get a roof estimate?",
         answer:
-          "Yes. The Instant Roof Estimate measures your roof from satellite imagery and shows an estimated price range. A final estimate follows an on-site inspection.",
+          "Request an estimate online or call (773) 453-4770. We inspect the roof, photograph what we find, and send written findings with a line-by-line estimate.",
       },
     ],
   },
@@ -155,39 +164,69 @@ export const servicePages: ServicePage[] = [
         ],
       },
       {
-        heading: "Asphalt shingle roof systems",
-        body: [
-          "Asphalt shingles are the most common choice for pitched roofs in the Chicago area. They handle our weather well when the whole system is installed correctly, not just the shingles.",
-          "A new roof includes the layers underneath and the details at the edges. We walk you through each one in the estimate.",
-        ],
-        points: [
-          {
-            title: "Ice and water protection",
-            text: "A self-adhering membrane at the eaves and valleys, where ice dams and runoff hit hardest.",
-          },
-          {
-            title: "Underlayment",
-            text: "A water-resistant layer over the full deck, under the shingles.",
-          },
-          {
-            title: "Flashing",
-            text: "New flashing at chimneys, walls, vents and valleys, where most leaks start.",
-          },
-          {
-            title: "Ventilation",
-            text: "Balanced intake and exhaust to limit attic heat and moisture, which also helps reduce ice dams.",
-          },
-          {
-            title: "Drip edge and trim",
-            text: "Metal edging that directs water into the gutters and protects the deck edge.",
-          },
-        ],
-      },
-      {
         heading: "A clean job site",
         body: [
           "We protect landscaping, stage materials neatly and clear debris each day. At the end we sweep the yard and driveway for nails before the final walkthrough.",
         ],
+      },
+    ],
+    materials: {
+      heading: "A complete roof system, not just shingles.",
+      intro:
+        "A new roof includes the layers underneath and the details at the edges. We walk you through each one in the estimate.",
+      items: [
+        {
+          title: "Ice and water protection",
+          text: "A self-adhering membrane at the eaves and valleys, where ice dams and runoff hit hardest.",
+        },
+        {
+          title: "Underlayment",
+          text: "A water-resistant layer over the full deck, under the shingles.",
+        },
+        {
+          title: "Flashing",
+          text: "New flashing at chimneys, walls, vents and valleys, where most leaks start.",
+        },
+        {
+          title: "Ventilation",
+          text: "Balanced intake and exhaust to limit attic heat and moisture, which also helps reduce ice dams.",
+        },
+        {
+          title: "Drip edge and trim",
+          text: "Metal edging that directs water into the gutters and protects the deck edge.",
+        },
+      ],
+    },
+    benefits: [
+      {
+        title: "Built as one system",
+        text: "Ice protection, underlayment, flashing, ventilation and shingles installed to work together.",
+      },
+      {
+        title: "No hidden decking problems",
+        text: "A full tear-off lets us check every board and replace damaged wood before the new roof goes on.",
+      },
+      {
+        title: "Better winters",
+        text: "Ice and water protection at the eaves and balanced ventilation help limit ice dams.",
+      },
+    ],
+    difference: [
+      {
+        title: "Full tear-off as standard",
+        text: "We generally recommend removing the old roof so the deck can be inspected and every layer replaced.",
+      },
+      {
+        title: "New flashing, not reused metal",
+        text: "Chimneys, walls and vents get new flashing, where most leaks start.",
+      },
+      {
+        title: "Decking approved with photos",
+        text: "If boards need replacing, you see photos before anything is added.",
+      },
+      {
+        title: "A clean site every day",
+        text: "Landscaping protected, debris cleared daily, and the yard swept for nails at the end.",
       },
     ],
     process: [
@@ -284,25 +323,56 @@ export const servicePages: ServicePage[] = [
           "For larger storm damage, see our storm damage and restoration page for how inspections and documentation work.",
         ],
       },
+    ],
+    materials: {
+      heading: "Where we look first.",
+      intro:
+        "Most leaks start at transitions, not in the middle of a slope. Flashing, edges and transitions get the same attention as the parts everyone sees.",
+      items: [
+        {
+          title: "Chimney flashing",
+          text: "Step and counter flashing resealed or replaced where it meets the roof.",
+        },
+        {
+          title: "Wall and dormer flashing",
+          text: "Transitions where a roof meets siding or a vertical wall.",
+        },
+        {
+          title: "Valleys",
+          text: "Where two slopes meet and carry the most water.",
+        },
+      ],
+    },
+    benefits: [
       {
-        heading: "Flashing and detail work",
-        body: [
-          "Most leaks start at transitions, not in the middle of a slope. Flashing, edges and transitions get the same attention as the parts everyone sees.",
-        ],
-        points: [
-          {
-            title: "Chimney flashing",
-            text: "Step and counter flashing resealed or replaced where it meets the roof.",
-          },
-          {
-            title: "Wall and dormer flashing",
-            text: "Transitions where a roof meets siding or a vertical wall.",
-          },
-          {
-            title: "Valleys",
-            text: "Where two slopes meet and carry the most water.",
-          },
-        ],
+        title: "The real source, fixed",
+        text: "We trace water back to where it enters instead of patching the nearest spot.",
+      },
+      {
+        title: "No upselling",
+        text: "Many roofs only need a targeted repair. If that is the case, that is what we quote.",
+      },
+      {
+        title: "Proof in photos",
+        text: "You see the problem and the finished repair.",
+      },
+    ],
+    difference: [
+      {
+        title: "Attic check where possible",
+        text: "Looking from inside often shows where water is really coming from.",
+      },
+      {
+        title: "Matched materials",
+        text: "We match shingles as closely as current products allow, and tell you before work starts if they will not match exactly.",
+      },
+      {
+        title: "Written estimate first",
+        text: "No repair starts without a clear price you have approved.",
+      },
+      {
+        title: "Follow-up",
+        text: "We check in afterward to make sure the problem is solved.",
       },
     ],
     process: [
@@ -377,26 +447,6 @@ export const servicePages: ServicePage[] = [
         ],
       },
       {
-        heading: "Low-slope roof systems",
-        body: [
-          "The right system depends on the building, the existing roof and how the roof drains. These are systems we may recommend depending on the roof.",
-        ],
-        points: [
-          {
-            title: "Modified bitumen",
-            text: "A layered asphalt-based membrane, common on Chicago flat roofs and well suited to roofs with foot traffic.",
-          },
-          {
-            title: "TPO",
-            text: "A single-ply membrane with heat-welded seams and a light-colored surface that reflects sunlight.",
-          },
-          {
-            title: "EPDM",
-            text: "A single-ply rubber membrane that stays flexible through freeze-thaw cycles.",
-          },
-        ],
-      },
-      {
         heading: "Drainage and details",
         body: [
           "A flat roof needs to move water off quickly. We check slope, drains, scuppers and gutters, and look for low spots where water sits after rain or snowmelt.",
@@ -419,6 +469,57 @@ export const servicePages: ServicePage[] = [
             text: "Where a flat section meets a pitched roof or an addition.",
           },
         ],
+      },
+    ],
+    materials: {
+      heading: "Low-slope systems, chosen for the building.",
+      intro:
+        "The right system depends on the building, the existing roof and how the roof drains. These are systems we may recommend depending on the roof.",
+      items: [
+        {
+          title: "Modified bitumen",
+          text: "A layered asphalt-based membrane, common on Chicago flat roofs and well suited to roofs with foot traffic.",
+        },
+        {
+          title: "TPO",
+          text: "A single-ply membrane with heat-welded seams and a light-colored surface that reflects sunlight.",
+        },
+        {
+          title: "EPDM",
+          text: "A single-ply rubber membrane that stays flexible through freeze-thaw cycles.",
+        },
+      ],
+    },
+    benefits: [
+      {
+        title: "Water that drains",
+        text: "Slope, drains and scuppers checked and corrected so water does not sit on the roof.",
+      },
+      {
+        title: "Tight edges and seams",
+        text: "Parapets, seams and transitions are where flat roofs fail, so that is where we focus.",
+      },
+      {
+        title: "The right system for the roof",
+        text: "A recommendation based on the building, drainage and foot traffic, not one product for every job.",
+      },
+    ],
+    difference: [
+      {
+        title: "Drainage first",
+        text: "We look for low spots and blocked drains before talking about membranes.",
+      },
+      {
+        title: "Transitions handled together",
+        text: "Where a flat section meets a pitched roof or a wall, the flashing is planned for both.",
+      },
+      {
+        title: "Repair when it makes sense",
+        text: "Seam and flashing problems can often be repaired. If the membrane is failing everywhere, we say so.",
+      },
+      {
+        title: "Clear written scope",
+        text: "Membrane, insulation, drainage and flashing work listed line by line.",
       },
     ],
     process: [
@@ -510,26 +611,57 @@ export const servicePages: ServicePage[] = [
         ],
       },
       {
-        heading: "Siding materials",
-        body: [
-          "Common options include vinyl and fiber cement. The right choice depends on the home, the budget and how much maintenance you want.",
-        ],
-        points: [
-          {
-            title: "Vinyl",
-            text: "Low maintenance and available in a wide range of colors and profiles.",
-          },
-          {
-            title: "Fiber cement",
-            text: "A heavier, durable material that holds paint well and resists impact.",
-          },
-        ],
-      },
-      {
         heading: "Coordinated with the rest of the exterior",
         body: [
           "Siding meets the roof, the gutters and the trim. One company coordinating all exterior components means flashing and transitions are planned together, not left between two crews.",
         ],
+      },
+    ],
+    materials: {
+      heading: "Siding options for Chicago homes.",
+      intro:
+        "Common options include vinyl and fiber cement. The right choice depends on the home, the budget and how much maintenance you want.",
+      items: [
+        {
+          title: "Vinyl",
+          text: "Low maintenance and available in a wide range of colors and profiles.",
+        },
+        {
+          title: "Fiber cement",
+          text: "A heavier, durable material that holds paint well and resists impact.",
+        },
+      ],
+    },
+    benefits: [
+      {
+        title: "A drier wall",
+        text: "Weather barrier, flashing and trim installed so water stays out of the sheathing and framing.",
+      },
+      {
+        title: "Curb appeal that lasts",
+        text: "Clean lines at corners, windows and the roofline, in a color and profile chosen with you.",
+      },
+      {
+        title: "Less maintenance",
+        text: "Modern siding materials need far less upkeep than worn or painted wood.",
+      },
+    ],
+    difference: [
+      {
+        title: "Damage shown before it is fixed",
+        text: "If we find rot or damaged sheathing, we stop and show you photos first.",
+      },
+      {
+        title: "Flashing at every opening",
+        text: "Windows, doors and the roofline are flashed, not just caulked.",
+      },
+      {
+        title: "Coordinated with roof and gutters",
+        text: "Siding, roof edge and gutters planned together by one company.",
+      },
+      {
+        title: "Honest about matching",
+        text: "If new siding will not match the old on a partial job, we tell you up front.",
       },
     ],
     process: [
@@ -621,30 +753,61 @@ export const servicePages: ServicePage[] = [
         ],
       },
       {
-        heading: "Gutter types",
-        body: [
-          "Seamless gutters are formed on site from a continuous length of aluminum, so the only joints are at corners and downspouts. Fewer joints means fewer places to leak.",
-        ],
-        points: [
-          {
-            title: "5-inch gutters",
-            text: "The common size for many single-family homes.",
-          },
-          {
-            title: "6-inch gutters",
-            text: "More capacity for larger or steeper roofs, or roofs that send a lot of water to one run.",
-          },
-          {
-            title: "Downspouts",
-            text: "Placed and sized so water moves off the roof quickly and away from the house.",
-          },
-        ],
-      },
-      {
         heading: "Gutter guards",
         body: [
           "Guards cut down on how often gutters need cleaning, especially under mature trees. They are not maintenance-free, and we will tell you honestly whether they make sense for your home.",
         ],
+      },
+    ],
+    materials: {
+      heading: "Seamless gutters, sized for your roof.",
+      intro:
+        "Seamless gutters are formed on site from a continuous length of aluminum, so the only joints are at corners and downspouts. Fewer joints means fewer places to leak.",
+      items: [
+        {
+          title: "5-inch gutters",
+          text: "The common size for many single-family homes.",
+        },
+        {
+          title: "6-inch gutters",
+          text: "More capacity for larger or steeper roofs, or roofs that send a lot of water to one run.",
+        },
+        {
+          title: "Downspouts",
+          text: "Placed and sized so water moves off the roof quickly and away from the house.",
+        },
+      ],
+    },
+    benefits: [
+      {
+        title: "A drier basement",
+        text: "Water carried away from the foundation instead of spilling beside it.",
+      },
+      {
+        title: "Fewer leaks",
+        text: "Seamless runs mean joints only at corners and downspouts.",
+      },
+      {
+        title: "Protected siding and walkways",
+        text: "No overflow down the walls or onto paths where it freezes.",
+      },
+    ],
+    difference: [
+      {
+        title: "Sized, not guessed",
+        text: "Gutter size and downspout placement based on roof area and pitch.",
+      },
+      {
+        title: "Fascia checked",
+        text: "We check the boards behind the gutters before hanging new ones.",
+      },
+      {
+        title: "Pitched to drain",
+        text: "Proper slope so water moves to the downspouts and nothing sits in the trough.",
+      },
+      {
+        title: "Water tested",
+        text: "We check that water flows where it should before we leave.",
       },
     ],
     process: [
@@ -719,43 +882,74 @@ export const servicePages: ServicePage[] = [
         ],
       },
       {
-        heading: "What we restore",
-        body: [
-          "Storm restoration covers the exterior and the damage that follows from it. One company coordinates all of it.",
-        ],
-        points: [
-          {
-            title: "Roofing",
-            text: "Hail and wind damage to shingles, flat roofs, flashing and vents.",
-          },
-          {
-            title: "Siding",
-            text: "Cracked, dented or torn-off siding and trim.",
-          },
-          {
-            title: "Gutters",
-            text: "Dented, bent or detached gutters and downspouts.",
-          },
-          {
-            title: "Storm-related windows",
-            text: "Windows damaged by hail, wind or debris during a storm.",
-          },
-          {
-            title: "Tuckpointing",
-            text: "Masonry joint repair where applicable, such as chimneys and brick walls affected by the storm.",
-          },
-          {
-            title: "Interior repairs",
-            text: "Ceilings, drywall and finishes damaged by water from storm or exterior damage.",
-          },
-        ],
-      },
-      {
         heading: "Inspections and documentation",
         body: [
           "We document damage with dated photos and a written report, and we explain the findings in plain language. If the damage is minor or not storm-related, we tell you that too.",
           "Whether to contact your insurance carrier is your decision. The claim is between you and your carrier. We do not file, manage or negotiate claims, decide coverage, or pay, waive or rebate deductibles.",
         ],
+      },
+    ],
+    materials: {
+      heading: "What we restore.",
+      intro:
+        "Storm restoration covers the exterior and the damage that follows from it. One company coordinates all of it.",
+      items: [
+        {
+          title: "Roofing",
+          text: "Hail and wind damage to shingles, flat roofs, flashing and vents.",
+        },
+        {
+          title: "Siding",
+          text: "Cracked, dented or torn-off siding and trim.",
+        },
+        {
+          title: "Gutters",
+          text: "Dented, bent or detached gutters and downspouts.",
+        },
+        {
+          title: "Storm-related windows",
+          text: "Windows damaged by hail, wind or debris during a storm.",
+        },
+        {
+          title: "Tuckpointing",
+          text: "Masonry joint repair where applicable, such as chimneys and brick walls affected by the storm.",
+        },
+        {
+          title: "Interior repairs",
+          text: "Ceilings, drywall and finishes damaged by water from storm or exterior damage.",
+        },
+      ],
+    },
+    benefits: [
+      {
+        title: "Know what was damaged",
+        text: "A clear answer on what the storm did and did not do to your home.",
+      },
+      {
+        title: "Documentation you can keep",
+        text: "Dated photos and a written report of the damage we found.",
+      },
+      {
+        title: "One company for the repairs",
+        text: "Roof, siding, gutters and related storm repairs coordinated by one team.",
+      },
+    ],
+    difference: [
+      {
+        title: "Honest findings",
+        text: "If the damage is minor or not storm-related, we tell you that too.",
+      },
+      {
+        title: "Clear limits",
+        text: "We inspect, document and repair. The claim is between you and your carrier.",
+      },
+      {
+        title: "On site for the adjuster",
+        text: "If you open a claim, we can be there to show the damage we documented and provide our estimate.",
+      },
+      {
+        title: "Final walkthrough",
+        text: "We walk the finished restoration with you and confirm completion.",
       },
     ],
     process: [

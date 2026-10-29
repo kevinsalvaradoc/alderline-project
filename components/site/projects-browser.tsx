@@ -1,10 +1,12 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useLayoutEffect, useRef, useState } from "react"
+import gsap from "gsap"
+import { Flip } from "gsap/Flip"
 
 import { cn } from "@/lib/utils"
 import type { Project } from "@/lib/content/types"
-import { ProjectGrid } from "./project-grid"
+import { ProjectCard } from "./project-grid"
 
 type Option = { value: string; label: string }
 
@@ -21,7 +23,7 @@ function FilterRow({
 }) {
   return (
     <fieldset className="flex flex-wrap items-center gap-2">
-      <legend className="mb-2 w-full text-sm font-medium text-ink-3">
+      <legend className="eyebrow mb-3 w-full text-[11px] text-ink-3">
         {label}
       </legend>
       {[{ value: "all", label: "All" }, ...options].map((o) => (
@@ -31,10 +33,10 @@ function FilterRow({
           aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}
           className={cn(
-            "h-10 rounded-md border px-3.5 text-sm font-medium transition-colors",
+            "h-10 rounded-xs border px-4 text-sm font-medium transition-colors duration-300",
             value === o.value
-              ? "border-ink bg-ink text-ground"
-              : "border-line-strong bg-surface text-ink-2 hover:border-ink hover:text-ink"
+              ? "border-night bg-night text-on-night dark:border-action dark:bg-action dark:text-on-action"
+              : "border-line-strong text-ink-2 hover:border-ink hover:text-ink"
           )}
         >
           {o.label}
@@ -44,71 +46,108 @@ function FilterRow({
   )
 }
 
-/** Filter projects by service and town (brief section 3, item 10) */
+/**
+ * Filter projects by service and town (brief section 3, item 10). Cards stay
+ * mounted and are hidden instead of removed, so GSAP Flip can animate the
+ * grid rearranging: survivors glide to their new cells, others fade out.
+ */
 export function ProjectsBrowser({
   projects,
   services,
   towns,
-  empty,
 }: {
   projects: Project[]
   services: Option[]
   towns: Option[]
-  empty: React.ReactNode
 }) {
   const [service, setService] = useState("all")
   const [town, setTown] = useState("all")
+  const grid = useRef<HTMLUListElement>(null)
+  const flipState = useRef<Flip.FlipState | null>(null)
 
-  const shown = useMemo(
-    () =>
-      projects.filter(
-        (p) =>
-          (service === "all" || p.service === service) &&
-          (town === "all" || p.town === town)
-      ),
-    [projects, service, town]
-  )
+  const visible = (p: Project) =>
+    (service === "all" || p.service === service) &&
+    (town === "all" || p.town === town)
+  const count = projects.filter(visible).length
 
-  if (projects.length === 0) return <>{empty}</>
+  const change = (apply: () => void) => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    if (grid.current && !reduce) {
+      gsap.registerPlugin(Flip)
+      flipState.current = Flip.getState(grid.current.children)
+    }
+    apply()
+  }
+
+  useLayoutEffect(() => {
+    const state = flipState.current
+    if (!state || !grid.current) return
+    flipState.current = null
+    Flip.from(state, {
+      targets: grid.current.children,
+      duration: 0.9,
+      ease: "expo.out",
+      absolute: true,
+      scale: true,
+      onEnter: (els) =>
+        gsap.fromTo(
+          els,
+          { opacity: 0, scale: 0.92 },
+          { opacity: 1, scale: 1, duration: 0.7, ease: "expo.out" }
+        ),
+      onLeave: (els) =>
+        gsap.to(els, { opacity: 0, scale: 0.92, duration: 0.4 }),
+    })
+  }, [service, town])
 
   return (
     <div>
-      <div className="grid gap-6 border-y border-line py-6 md:grid-cols-2">
+      <div className="grid gap-8 border-y border-line py-8 md:grid-cols-2">
         <FilterRow
           label="Service"
           options={services}
           value={service}
-          onChange={setService}
+          onChange={(v) => change(() => setService(v))}
         />
         <FilterRow
           label="Town"
           options={towns}
           value={town}
-          onChange={setTown}
+          onChange={(v) => change(() => setTown(v))}
         />
       </div>
       <p className="mt-6 text-sm text-ink-3" aria-live="polite">
-        {shown.length} {shown.length === 1 ? "project" : "projects"}
+        {count} {count === 1 ? "project" : "projects"}
       </p>
-      {shown.length > 0 ? (
-        <ProjectGrid projects={shown} className="mt-8" />
-      ) : (
-        <div className="mt-8 rounded-lg border border-dashed border-line-strong p-10 text-center">
-          <p className="text-lg font-semibold">
+      <ul
+        ref={grid}
+        className="mt-10 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3"
+      >
+        {projects.map((p) => (
+          <li key={p.slug} hidden={!visible(p)}>
+            <ProjectCard project={p} />
+          </li>
+        ))}
+      </ul>
+      {count === 0 ? (
+        <div className="mt-4 border border-dashed border-line-strong p-12 text-center">
+          <p className="font-display text-2xl">
             No projects match those filters yet.
           </p>
           <button
             type="button"
-            onClick={() => {
-              setService("all")
-              setTown("all")
-            }}
-            className="mt-3 text-link underline"
+            onClick={() =>
+              change(() => {
+                setService("all")
+                setTown("all")
+              })
+            }
+            className="mt-4 text-[15px] font-medium underline decoration-brand underline-offset-4"
           >
             Clear filters
           </button>
         </div>
-      )}
+      ) : null}
     </div>
   )
 }

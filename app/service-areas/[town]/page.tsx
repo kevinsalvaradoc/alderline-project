@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr"
+import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr"
 
 import { coreServices, site } from "@/lib/content/site"
 import { getTown, towns } from "@/lib/content/towns"
@@ -12,14 +12,16 @@ import { pageMetadata } from "@/lib/seo"
 import { AreaMap } from "@/components/site/area-map"
 import {
   CtaBand,
+  Eyebrow,
   FaqList,
+  NumberedPoints,
   PageHero,
   SectionHeading,
-  PointList,
 } from "@/components/site/blocks"
 import { JsonLd } from "@/components/site/json-ld"
 import { ProjectGrid } from "@/components/site/project-grid"
 import { Paragraphs } from "@/components/site/rich-text"
+import { Testimonials } from "@/components/site/testimonials"
 
 export const dynamicParams = false
 
@@ -59,33 +61,27 @@ export default async function TownPage({
           { name: "Service Areas", path: "/service-areas" },
           { name: `${town.name}, IL`, path: `/service-areas/${town.slug}` },
         ]}
+        eyebrow={`${town.name}, Illinois`}
         heading={town.heading}
         intro={town.intro[0]}
         position={`town_${town.slug}`}
         aside={<AreaMap current={town.slug} />}
       />
 
-      {/* Intro and neighborhoods */}
-      <section className="shell grid gap-10 py-20 md:py-28 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
-        <SectionHeading title={town.housing.heading} />
-        <div
-          data-reveal
-          style={{ "--reveal-delay": "90ms" } as React.CSSProperties}
-        >
-          <Paragraphs
-            items={[...town.intro.slice(1), ...town.housing.body]}
-            className="max-w-[64ch] text-lg leading-relaxed text-ink-2"
-          />
+      {/* Housing and neighborhoods */}
+      <section className="shell grid gap-12 py-24 md:py-32 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
+        <div className="lg:sticky lg:top-36 lg:self-start">
+          <SectionHeading eyebrow="The homes here" title={town.housing.heading} />
           {town.neighborhoods?.length ? (
-            <div className="mt-10">
-              <h3 className="text-sm font-medium text-ink-3">
+            <div data-reveal className="mt-10">
+              <p className="eyebrow text-[11px] text-ink-3">
                 Neighborhoods we cover
-              </h3>
+              </p>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {town.neighborhoods.map((n) => (
                   <li
                     key={n}
-                    className="rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm font-medium text-ink-2"
+                    className="rounded-xs border border-line-strong px-3 py-1.5 text-sm text-ink-2"
                   >
                     {n}
                   </li>
@@ -93,21 +89,45 @@ export default async function TownPage({
               </ul>
             </div>
           ) : null}
-          <PointList items={town.housing.issues} className="mt-12" />
+        </div>
+        <div data-reveal>
+          <Paragraphs
+            items={[...town.intro.slice(1), ...town.housing.body]}
+            className="max-w-[62ch] text-lg leading-relaxed text-ink-2 [&>p:first-child]:font-display [&>p:first-child]:text-[1.4rem] [&>p:first-child]:leading-snug [&>p:first-child]:text-ink"
+          />
+        </div>
+      </section>
+
+      <section className="bg-surface">
+        <div className="shell py-24 md:py-32">
+          <SectionHeading
+            eyebrow="What we look for"
+            title={`Common issues on ${town.name} homes.`}
+          />
+          <NumberedPoints items={town.housing.issues} columns={2} className="mt-14" />
         </div>
       </section>
 
       {/* Weather and permits */}
-      <section className="bg-soft">
-        <div className="shell grid gap-14 py-20 md:grid-cols-2 md:gap-16 md:py-28">
-          {[town.weather, town.permits].map((block) => (
-            <div key={block.heading} data-reveal>
-              <h2 className="font-display text-[1.85rem] leading-tight font-semibold md:text-[2.4rem]">
+      <section className="on-night bg-night text-on-night">
+        <div className="shell grid gap-16 py-24 md:grid-cols-2 md:gap-20 md:py-32">
+          {[
+            { eyebrow: "Weather", ...town.weather },
+            { eyebrow: "Permits", ...town.permits },
+          ].map((block) => (
+            <div key={block.heading}>
+              <div data-reveal>
+                <Eyebrow onNight>{block.eyebrow}</Eyebrow>
+              </div>
+              <h2
+                data-split
+                className="mt-5 font-display text-[1.9rem] leading-[1.12] md:text-[2.5rem]"
+              >
                 {block.heading}
               </h2>
               <Paragraphs
                 items={block.body}
-                className="mt-5 max-w-[60ch] leading-relaxed text-ink-2"
+                className="mt-6 max-w-[60ch] leading-relaxed text-on-night-2"
               />
             </div>
           ))}
@@ -115,31 +135,27 @@ export default async function TownPage({
       </section>
 
       {/* Services in this town */}
-      <section className="shell py-20 md:py-28">
-        <SectionHeading title={`Our services in ${town.name}`} />
-        <ul data-reveal-stagger className="mt-10 border-t border-line">
+      <section className="shell py-24 md:py-32">
+        <SectionHeading
+          eyebrow="Services"
+          title={`Our services in ${town.name}.`}
+        />
+        <ul data-reveal-stagger className="mt-12 border-t border-line-strong">
           {coreServices.map((s) => (
-            <li key={s.id} className="border-b border-line">
+            <li key={s.id} className="border-b border-line-strong">
               <Link
                 href={s.href}
-                className="group grid gap-2 py-7 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)_auto] md:items-center md:gap-10"
+                className="group grid gap-3 py-8 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)_auto] md:items-center md:gap-12"
               >
-                <span className="flex items-center gap-4">
-                  <span
-                    aria-hidden
-                    className="size-2 shrink-0 rounded-full bg-line-strong transition-colors group-hover:bg-blue"
-                  />
-                  <span className="font-display text-xl font-semibold group-hover:text-link md:text-2xl">
-                    {s.name}
-                  </span>
+                <span className="font-display text-[1.75rem] leading-tight transition-colors group-hover:text-brand-ink">
+                  {s.name}
                 </span>
-                <span className="pl-6 leading-relaxed text-ink-2 md:pl-0">
+                <span className="leading-relaxed text-ink-2">
                   {town.serviceNotes[s.id]}
                 </span>
-                <ArrowRight
-                  weight="bold"
+                <ArrowUpRight
                   aria-hidden
-                  className="hidden size-6 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-link md:block"
+                  className="hidden size-6 text-brand-ink transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1 md:block"
                 />
               </Link>
             </li>
@@ -149,41 +165,36 @@ export default async function TownPage({
 
       {townProjects.length > 0 ? (
         <section className="border-t border-line">
-          <div className="shell py-20 md:py-28">
-            <SectionHeading title={`Projects in ${town.name}`} />
+          <div className="shell py-24 md:py-32">
+            <SectionHeading eyebrow="Local work" title={`Projects in ${town.name}.`} />
             <ProjectGrid projects={townProjects} className="mt-12" />
           </div>
         </section>
       ) : null}
 
       {townReviews.length > 0 ? (
-        <section className="shell py-20 md:py-28">
-          <SectionHeading title={`Reviews from ${town.name}`} />
-          <ul data-reveal-stagger className="mt-10 grid gap-8 md:grid-cols-2">
-            {townReviews.map((r) => (
-              <li key={r.name + r.date} className="border-t border-line pt-6">
-                <p className="text-lg leading-relaxed">
-                  &ldquo;{r.text}&rdquo;
-                </p>
-                <p className="mt-4 font-medium">{r.name}</p>
-              </li>
-            ))}
-          </ul>
+        <section className="border-t border-line">
+          <div className="shell py-24 md:py-32">
+            <SectionHeading eyebrow="Reviews" title={`From homeowners in ${town.name}.`} />
+            <Testimonials reviews={townReviews} className="mt-12" />
+          </div>
         </section>
       ) : null}
 
-      <FaqList faqs={town.faqs} title={`${town.name} questions`} />
+      <div className="border-t border-line">
+        <FaqList faqs={town.faqs} title={`${town.name} questions`} />
+      </div>
 
       {nearby.length > 0 ? (
-        <section className="border-t border-line">
-          <div className="shell flex flex-col gap-4 py-10 md:flex-row md:items-center md:gap-8">
-            <h2 className="text-sm font-medium text-ink-3">Nearby</h2>
-            <ul className="flex flex-wrap gap-x-6 gap-y-2">
+        <section className="border-t border-line bg-surface">
+          <div className="shell flex flex-col gap-6 py-12 md:flex-row md:items-center md:gap-12">
+            <Eyebrow>Nearby</Eyebrow>
+            <ul className="flex flex-wrap gap-x-8 gap-y-3">
               {nearby.map((t) => (
                 <li key={t.slug}>
                   <Link
                     href={`/service-areas/${t.slug}`}
-                    className="font-medium underline decoration-line-strong underline-offset-4 hover:text-link hover:decoration-link"
+                    className="font-display text-[1.4rem] underline decoration-line-strong underline-offset-[6px] transition-colors hover:text-brand-ink hover:decoration-brand"
                   >
                     {t.name}, IL
                   </Link>

@@ -4,12 +4,13 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useState, useSyncExternalStore } from "react"
 import { createPortal } from "react-dom"
-import { List, Phone, X } from "@phosphor-icons/react"
+import { Phone } from "@phosphor-icons/react"
 
 import { cn } from "@/lib/utils"
 import { track } from "@/lib/analytics"
 import { site } from "@/lib/content/site"
 import { primaryNav, serviceMenu } from "@/lib/nav"
+import { EstimateLink } from "./cta"
 import { ThemeToggle } from "./theme-toggle"
 
 export function MobileMenu() {
@@ -32,25 +33,39 @@ export function MobileMenu() {
 
   useEffect(() => {
     if (!open) return
+    const root = document.documentElement
+    root.dataset.menu = "open"
+    window.dispatchEvent(new CustomEvent("alderline:menu", { detail: true }))
+    window.__lenis?.stop()
     const prev = document.body.style.overflow
     document.body.style.overflow = "hidden"
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false)
     document.addEventListener("keydown", onKey)
     return () => {
+      delete root.dataset.menu
+      window.dispatchEvent(new CustomEvent("alderline:menu", { detail: false }))
+      window.__lenis?.start()
       document.body.style.overflow = prev
       document.removeEventListener("keydown", onKey)
     }
   }, [open])
 
+  const iconBtn =
+    "grid size-11 place-items-center rounded-xs text-ink transition-colors hover:bg-soft group-data-[solid=false]/header:text-on-night group-data-[solid=false]/header:hover:bg-on-night/10"
+
   return (
-    <div className="ml-auto flex items-center gap-1 lg:hidden">
-      <ThemeToggle className="size-11" />
+    <div
+      data-menu-open={open}
+      className="relative z-50 ml-auto flex items-center gap-1 lg:hidden"
+    >
+      <ThemeToggle className={cn("size-11", open && "text-on-night")} />
       <a
         href={site.phone.href}
+        data-tracked
         onClick={() => track("call_click", { position: "mobile_header" })}
-        className="grid size-11 place-items-center rounded-md text-ink transition-colors hover:bg-muted"
+        className={cn(iconBtn, open && "text-on-night")}
       >
-        <Phone weight="bold" className="size-[22px]" aria-hidden />
+        <Phone weight="regular" className="size-[22px]" aria-hidden />
         <span className="sr-only">Call {site.phone.display}</span>
       </a>
       <button
@@ -58,13 +73,22 @@ export function MobileMenu() {
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen((v) => !v)}
-        className="grid size-11 place-items-center rounded-md text-ink transition-colors hover:bg-muted"
+        className={cn(iconBtn, open && "text-on-night")}
       >
-        {open ? (
-          <X weight="bold" className="size-6" aria-hidden />
-        ) : (
-          <List weight="bold" className="size-6" aria-hidden />
-        )}
+        <span aria-hidden className="relative block h-3 w-6">
+          <span
+            className={cn(
+              "absolute inset-x-0 top-0 h-px bg-current transition-transform duration-500 ease-[var(--ease-out-expo)]",
+              open && "translate-y-[5.5px] rotate-45"
+            )}
+          />
+          <span
+            className={cn(
+              "absolute inset-x-0 bottom-0 h-px bg-current transition-transform duration-500 ease-[var(--ease-out-expo)]",
+              open && "-translate-y-[5.5px] -rotate-45"
+            )}
+          />
+        </span>
         <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
       </button>
 
@@ -74,30 +98,35 @@ export function MobileMenu() {
               id="mobile-menu"
               data-open={open}
               inert={!open}
+              data-lenis-prevent
               className={cn(
-                "fixed inset-x-0 top-[65px] bottom-0 z-30 overflow-y-auto bg-surface transition-[opacity,transform,visibility] duration-300 ease-[var(--ease-out-expo)] motion-reduce:transition-none lg:hidden",
+                "on-night fixed inset-0 z-30 overflow-y-auto bg-night text-on-night transition-[clip-path,visibility] duration-700 ease-[var(--ease-out-expo)] motion-reduce:transition-none lg:hidden",
                 open
-                  ? "visible translate-y-0 opacity-100"
-                  : "invisible -translate-y-2 opacity-0"
+                  ? "visible [clip-path:inset(0_0_0_0)]"
+                  : "invisible [clip-path:inset(0_0_100%_0)]"
               )}
             >
               <nav
                 aria-label="Mobile"
-                className="menu-stagger shell pt-6 pb-36"
+                className="menu-stagger shell pt-28 pb-[calc(9rem+env(safe-area-inset-bottom))]"
               >
-                <p className="text-sm font-medium text-ink-3">Services</p>
-                <ul className="mt-2">
-                  {serviceMenu.map((s) => (
-                    <li key={s.href}>
+                <p className="eyebrow text-brand-light">Services</p>
+                <ul className="mt-4">
+                  {serviceMenu.map((s, i) => (
+                    <li
+                      key={s.href}
+                      style={{ "--i": i } as React.CSSProperties}
+                      className="border-b border-night-line"
+                    >
                       <Link
                         href={s.href}
                         aria-current={pathname === s.href ? "page" : undefined}
-                        className="block py-2.5 text-[22px] font-semibold aria-[current=page]:text-link"
+                        className="block py-3.5 font-display text-[2rem] leading-tight aria-[current=page]:text-brand-light"
                       >
                         {s.name}
                       </Link>
                       {s.children.length ? (
-                        <ul className="mb-2 ml-1 border-l border-line pl-4">
+                        <ul className="-mt-1 flex flex-wrap gap-x-5 gap-y-1 pb-4">
                           {s.children.map((c) => (
                             <li key={c.href}>
                               <Link
@@ -105,7 +134,7 @@ export function MobileMenu() {
                                 aria-current={
                                   pathname === c.href ? "page" : undefined
                                 }
-                                className="block py-2 text-[17px] text-ink-2 aria-[current=page]:font-semibold aria-[current=page]:text-link"
+                                className="block py-1.5 text-[15px] text-on-night-2 aria-[current=page]:text-brand-light"
                               >
                                 {c.name}
                               </Link>
@@ -116,7 +145,10 @@ export function MobileMenu() {
                     </li>
                   ))}
                 </ul>
-                <ul className="mt-6 divide-y divide-line border-y border-line">
+                <ul
+                  className="mt-8 grid grid-cols-2 gap-x-6"
+                  style={{ "--i": 5 } as React.CSSProperties}
+                >
                   {primaryNav.map((item) => (
                     <li key={item.href}>
                       <Link
@@ -124,22 +156,39 @@ export function MobileMenu() {
                         aria-current={
                           pathname === item.href ? "page" : undefined
                         }
-                        className={cn(
-                          "flex min-h-14 items-center text-lg font-medium aria-[current=page]:text-link"
-                        )}
+                        className="flex min-h-12 items-center text-lg text-on-night-2 aria-[current=page]:text-brand-light"
                       >
                         {item.name}
                       </Link>
                     </li>
                   ))}
                 </ul>
-                <p className="mt-6 text-sm text-ink-3">{site.baseLocation}</p>
-                <a
-                  href={`mailto:${site.email}`}
-                  className="mt-2 inline-block text-ink-2 underline"
+                <div
+                  className="mt-10 grid gap-3"
+                  style={{ "--i": 6 } as React.CSSProperties}
                 >
-                  {site.email}
-                </a>
+                  <EstimateLink position="mobile_menu" size="lg" />
+                  <a
+                    href={site.phone.href}
+                    data-tracked
+                    onClick={() =>
+                      track("call_click", { position: "mobile_menu" })
+                    }
+                    className="flex h-14 items-center justify-center gap-2 rounded-xs border border-on-night/40 text-[15px] font-medium tabular"
+                  >
+                    <Phone aria-hidden className="size-[17px]" />
+                    {site.phone.display}
+                  </a>
+                </div>
+                <p
+                  className="mt-8 text-sm text-on-night-2"
+                  style={{ "--i": 7 } as React.CSSProperties}
+                >
+                  {site.baseLocation} ·{" "}
+                  <a href={`mailto:${site.email}`} className="underline">
+                    {site.email}
+                  </a>
+                </p>
               </nav>
             </div>,
             document.body

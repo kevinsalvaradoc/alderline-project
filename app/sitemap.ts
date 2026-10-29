@@ -4,14 +4,18 @@ import { site } from "@/lib/content/site"
 import { servicePages } from "@/lib/content/services"
 import { towns } from "@/lib/content/towns"
 import { projects } from "@/lib/content/projects"
+import { articles } from "@/lib/content/articles"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "/",
     "/about",
     ...servicePages.map((p) => `/${p.path}`),
-    "/projects",
+    // The gallery joins the sitemap with its first real project
+    ...(projects.length ? ["/projects"] : []),
     ...projects.map((p) => `/projects/${p.slug}`),
+    "/resources",
+    ...articles.map((a) => `/resources/${a.slug}`),
     "/contact",
     "/service-areas",
     ...towns.map((t) => `/service-areas/${t.slug}`),

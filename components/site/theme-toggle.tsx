@@ -37,13 +37,13 @@ export function ThemeToggle({ className }: { className?: string }) {
         }
       }}
       className={cn(
-        "grid size-10 place-items-center rounded-md text-ink-2 transition-[color,background-color,transform] duration-200 hover:bg-soft hover:text-ink active:scale-90",
+        "grid size-10 place-items-center rounded-xs text-ink-2 transition-[color,background-color,transform] duration-200 hover:bg-soft hover:text-ink active:scale-90 group-data-[solid=false]/header:text-on-night/85 group-data-[solid=false]/header:hover:bg-on-night/10 group-data-[solid=false]/header:hover:text-on-night",
         className
       )}
     >
-      <Moon weight="bold" className="size-[19px] dark:hidden" aria-hidden />
+      <Moon weight="regular" className="size-[19px] dark:hidden" aria-hidden />
       <Sun
-        weight="bold"
+        weight="regular"
         className="hidden size-[19px] dark:block"
         aria-hidden
       />

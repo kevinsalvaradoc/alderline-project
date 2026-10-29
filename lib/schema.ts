@@ -1,5 +1,7 @@
 import { site } from "@/lib/content/site"
-import type { Faq, TownPage } from "@/lib/content/types"
+import { publishedReviews } from "@/lib/content/reviews"
+import { towns } from "@/lib/content/towns"
+import type { Article, Faq, Project, TownPage } from "@/lib/content/types"
 import { stripPending } from "@/lib/seo"
 
 const ORG_ID = `${site.url}/#business`
@@ -21,7 +23,7 @@ export function businessSchema() {
     telephone: site.phone.e164,
     email: site.email,
     logo: `${site.url}/brand/alderline-logo.png`,
-    image: `${site.url}/opengraph-image.png`,
+    image: `${site.url}/images/photos/home-exterior-at-dusk-shingle-roof.jpg`,
     ...(site.address.public
       ? {
           address: {
@@ -39,6 +41,66 @@ export function businessSchema() {
       name: `${name}, IL`,
     })),
     knowsAbout: ["Roofing", "Siding", "Gutters", "Storm damage restoration"],
+    ...(site.social.length ? { sameAs: site.social.map((s) => s.href) } : {}),
+    ...reviewRating(),
+  }
+}
+
+/** Only real, published reviews ever produce rating markup */
+function reviewRating() {
+  const reviews = publishedReviews()
+  if (reviews.length === 0) return {}
+  const avg = reviews.reduce((n, r) => n + r.rating, 0) / reviews.length
+  return {
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: Number(avg.toFixed(1)),
+      reviewCount: reviews.length,
+      bestRating: 5,
+    },
+    review: reviews.slice(0, 10).map((r) => ({
+      "@type": "Review",
+      author: { "@type": "Person", name: r.name },
+      datePublished: r.date,
+      reviewBody: r.text,
+      reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5 },
+    })),
+  }
+}
+
+export function articleSchema(a: Article) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: a.title,
+    description: a.seo.description,
+    datePublished: a.published,
+    dateModified: a.updated ?? a.published,
+    url: `${site.url}/resources/${a.slug}`,
+    mainEntityOfPage: `${site.url}/resources/${a.slug}`,
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+  }
+}
+
+export function projectSchema(p: Project) {
+  const photos = [p.cover, ...p.gallery]
+  return {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: p.title,
+    description: p.summary,
+    url: `${site.url}/projects/${p.slug}`,
+    creator: { "@id": ORG_ID },
+    locationCreated: {
+      "@type": "Place",
+      name: `${towns.find((t) => t.slug === p.town)?.name ?? p.town}, IL`,
+    },
+    image: photos.map((ph) => ({
+      "@type": "ImageObject",
+      contentUrl: `${site.url}${ph.src}`,
+      caption: ph.alt,
+    })),
   }
 }
 

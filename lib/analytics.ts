@@ -1,9 +1,13 @@
 /**
- * GA4 events (brief 7.4): call_click, form_submit, estimator_open,
- * estimator_complete, cta_click. Each carries the page and button position.
+ * GA4 events (brief 7.4): call_click, form_start, form_submit,
+ * estimator_open, estimator_complete, cta_click. Each carries the page and
+ * button position. Mark form_submit and call_click as key events (conversions)
+ * in GA4.
  */
 type EventName =
   | "call_click"
+  | "email_click"
+  | "form_start"
   | "form_submit"
   | "estimator_open"
   | "estimator_complete"

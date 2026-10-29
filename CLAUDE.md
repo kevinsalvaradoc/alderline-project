@@ -17,4 +17,6 @@ Where the skills conflict, the client brief (`docs/Alderline_Exteriors_Developer
 - Every page must be statically generated with full text in the HTML source.
 - Content lives in `lib/content/` (typed, shaped like the future Sanity schema). Never hard-code client-editable copy inside components.
 - Compliance (see PRODUCT.md): no "we handle your claim" / deductible language, no fake reviews, review counts, license or insurance badges, no invented owner names or years. Windows, tuckpointing and interior restoration appear only inside Storm Damage & Restoration.
-- Placeholder photos are marked `placeholder: true` in `lib/content/images.ts` and must be replaced with the client's real project photos.
+- Stock photos are marked `placeholder: true` in `lib/content/images.ts` (sources in `public/images/photos/SOURCES.md`) and must be replaced with the client's real project photos. Never show stock as a project.
+- Reviews, credentials, warranty, projects and before/after sections are data-gated: they render only when real, verified data exists. Never fill them with examples.
+- Motion: GSAP + Lenis via `components/motion/motion-root.tsx` and data attributes (`data-reveal`, `data-split`, `data-parallax`...). Hero motion is CSS-only. Everything must stay visible under reduced motion and without JS.

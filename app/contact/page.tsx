@@ -9,8 +9,7 @@ import {
 import { contact } from "@/lib/content/pages"
 import { site } from "@/lib/content/site"
 import { pageMetadata } from "@/lib/seo"
-import { Breadcrumbs, FaqList, Photo } from "@/components/site/blocks"
-import { CallLink, EstimatorTrigger } from "@/components/site/cta"
+import { Eyebrow, FaqList, PageHero } from "@/components/site/blocks"
 import { EstimateForm } from "@/components/site/estimate-form"
 
 export const metadata = pageMetadata({ ...contact.seo, path: "/contact" })
@@ -19,11 +18,11 @@ export default function ContactPage() {
   const details = [
     {
       icon: Phone,
-      label: "Business line",
+      label: "Call",
       value: (
         <a
           href={site.phone.href}
-          className="font-semibold tabular hover:text-link"
+          className="font-display text-[1.6rem] tabular transition-colors hover:text-brand-ink"
         >
           {site.phone.display}
         </a>
@@ -33,7 +32,10 @@ export default function ContactPage() {
       icon: EnvelopeSimple,
       label: "Email",
       value: (
-        <a href={`mailto:${site.email}`} className="break-all hover:text-link">
+        <a
+          href={`mailto:${site.email}`}
+          className="break-all underline decoration-line-strong underline-offset-4 hover:decoration-brand"
+        >
           {site.email}
         </a>
       ),
@@ -52,72 +54,85 @@ export default function ContactPage() {
 
   return (
     <>
-      <section className="bg-surface">
-        <div className="shell grid gap-14 py-10 md:py-14 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
-          <div>
-            <Breadcrumbs items={[{ name: "Contact", path: "/contact" }]} />
-            <h1 className="mt-6 font-display text-[2.4rem] leading-[1.02] font-semibold md:text-[3.25rem]">
-              {contact.heading}
-            </h1>
-            <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-ink-2">
-              {contact.intro}
+      <PageHero
+        crumbs={[{ name: "Contact", path: "/contact" }]}
+        eyebrow="Request an estimate"
+        heading={contact.heading}
+        intro={contact.intro}
+        image="contact"
+        position="contact"
+        actions={false}
+      />
+
+      <section className="relative">
+        <div className="shell grid gap-16 py-20 md:py-28 lg:grid-cols-[1.35fr_1fr] lg:gap-20">
+          <div
+            id="estimate"
+            data-reveal
+            className="scroll-mt-28 rounded-xs border border-line bg-surface p-6 sm:p-10 md:p-12"
+          >
+            <h2 className="font-display text-[2rem] leading-tight md:text-[2.4rem]">
+              Tell us about your home.
+            </h2>
+            <p className="mt-3 max-w-[52ch] leading-relaxed text-ink-2">
+              It takes about a minute. We reply with next steps and a time to
+              inspect.
             </p>
-            <div id="estimate" className="mt-10 scroll-mt-28">
+            <div className="mt-10">
               <Suspense>
                 <EstimateForm />
               </Suspense>
             </div>
           </div>
 
-          <aside className="space-y-6 lg:pt-16">
-            <div
-              id="instant-estimate"
-              className="scroll-mt-28 rounded-2xl bg-blue-tint p-7"
-            >
-              <h2 className="font-display text-2xl font-semibold">
-                Want a number now?
-              </h2>
-              <p className="mt-2 leading-relaxed text-ink-2">
-                The Instant Roof Estimate measures your roof from satellite
-                imagery and shows an estimated price range.
-              </p>
-              <EstimatorTrigger
-                position="contact_aside"
-                size="lg"
-                className="mt-6 w-full"
-              />
-            </div>
-
-            <dl className="divide-y divide-line rounded-2xl border border-line bg-surface">
-              {details.map(({ icon: Icon, label, value }) => (
-                <div key={label} className="flex gap-4 p-5">
-                  <Icon
-                    weight="bold"
-                    className="mt-0.5 size-5 shrink-0 text-link"
-                    aria-hidden
-                  />
-                  <div>
-                    <dt className="text-sm font-medium text-ink-3">{label}</dt>
-                    <dd className="mt-1 leading-relaxed text-ink">{value}</dd>
+          <aside className="space-y-14">
+            <div data-reveal>
+              <Eyebrow>Reach us directly</Eyebrow>
+              <dl className="mt-6 divide-y divide-line border-y border-line">
+                {details.map(({ icon: Icon, label, value }) => (
+                  <div
+                    key={label}
+                    className="grid grid-cols-[24px_1fr] gap-x-5 py-6"
+                  >
+                    <dt className="eyebrow col-start-2 text-[11px] text-ink-3">
+                      <Icon
+                        weight="light"
+                        className="absolute -ml-11 size-6 text-brand-ink"
+                        aria-hidden
+                      />
+                      {label}
+                    </dt>
+                    <dd className="col-start-2 mt-2 leading-relaxed text-ink">
+                      {value}
+                    </dd>
                   </div>
-                </div>
-              ))}
-            </dl>
-
-            <Photo
-              image="contact"
-              sizes="(min-width: 1024px) 36vw, 100vw"
-              className="hidden aspect-[4/3] lg:block"
-            />
-            <CallLink
-              position="contact_aside"
-              size="lg"
-              className="w-full lg:hidden"
-            />
+                ))}
+              </dl>
+            </div>
+            <div data-reveal>
+              <Eyebrow>What happens next</Eyebrow>
+              <ol className="mt-6 space-y-6">
+                {contact.next.map((s, i) => (
+                  <li key={s.title} className="grid grid-cols-[32px_1fr] gap-4">
+                    <span className="font-display text-brand-ink tabular">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <div>
+                      <p className="font-semibold">{s.title}</p>
+                      <p className="mt-1 leading-relaxed text-ink-2">
+                        {s.text}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </aside>
         </div>
       </section>
-      <FaqList faqs={contact.faqs} />
+      <div className="border-t border-line">
+        <FaqList faqs={contact.faqs} />
+      </div>
     </>
   )
 }

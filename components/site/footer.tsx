@@ -1,16 +1,9 @@
 import Link from "next/link"
 
 import { coreServices, site } from "@/lib/content/site"
-import { roofingLinks } from "@/lib/nav"
+import { primaryNav, roofingLinks } from "@/lib/nav"
 import { towns } from "@/lib/content/towns"
 import { Logo } from "./logo"
-
-const company = [
-  { name: "About", href: "/about" },
-  { name: "Projects", href: "/projects" },
-  { name: "Service Areas", href: "/service-areas" },
-  { name: "Contact", href: "/contact" },
-]
 
 function Column({
   title,
@@ -21,13 +14,13 @@ function Column({
 }) {
   return (
     <div>
-      <h2 className="text-sm font-semibold text-ink">{title}</h2>
-      <ul className="mt-4 space-y-2.5">
+      <h2 className="eyebrow text-brand-light">{title}</h2>
+      <ul className="mt-5 space-y-3">
         {links.map((l) => (
           <li key={l.href}>
             <Link
               href={l.href}
-              className="text-[15px] text-ink-2 transition-colors hover:text-ink"
+              className="link-draw text-[15px] text-on-night-2 transition-colors duration-300 hover:text-on-night"
             >
               {l.name}
             </Link>
@@ -41,11 +34,11 @@ function Column({
 export function SiteFooter() {
   const year = new Date().getFullYear()
   return (
-    <footer className="border-t border-line bg-soft text-ink">
-      <div className="shell grid gap-12 pt-16 pb-12 md:pt-20 lg:grid-cols-[1.2fr_2fr]">
+    <footer className="on-night bg-night text-on-night">
+      <div className="shell grid gap-14 pt-20 pb-14 md:pt-24 lg:grid-cols-[1.25fr_2fr]">
         <div className="max-w-sm">
-          <Logo className="h-14" />
-          <p className="mt-6 text-[15px] leading-relaxed text-ink-2">
+          <Logo variant="reverse" className="h-16" />
+          <p className="mt-7 text-[15px] leading-relaxed text-on-night-2">
             Roofing, siding, gutters and storm restoration, coordinated by one
             team on Chicago&apos;s northwest side.
           </p>
@@ -55,7 +48,7 @@ export function SiteFooter() {
               <dd>
                 <a
                   href={site.phone.href}
-                  className="text-xl font-semibold tabular hover:text-link"
+                  className="font-display text-[1.75rem] tabular transition-colors hover:text-brand-light"
                 >
                   {site.phone.display}
                 </a>
@@ -66,7 +59,7 @@ export function SiteFooter() {
               <dd>
                 <a
                   href={`mailto:${site.email}`}
-                  className="text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink"
+                  className="text-on-night-2 underline decoration-night-line underline-offset-4 hover:text-on-night"
                 >
                   {site.email}
                 </a>
@@ -75,7 +68,7 @@ export function SiteFooter() {
             {site.hours ? (
               <div>
                 <dt className="sr-only">Hours</dt>
-                <dd className="text-ink-2">{site.hours}</dd>
+                <dd className="text-on-night-2">{site.hours}</dd>
               </div>
             ) : null}
           </dl>
@@ -93,22 +86,33 @@ export function SiteFooter() {
               href: `/service-areas/${t.slug}`,
             }))}
           />
-          <Column title="Company" links={company} />
+          <Column title="Company" links={primaryNav} />
         </div>
       </div>
-      <div className="border-t border-line">
-        <div className="shell flex flex-col gap-3 py-6 text-[13px] text-ink-3 md:flex-row md:items-center md:justify-between">
+      {/* Wordmark: letters rise as the page ends */}
+      <div aria-hidden className="shell overflow-hidden">
+        <p
+          data-chars-rise
+          className="font-display text-[22vw] leading-[0.82] tracking-[-0.03em] whitespace-nowrap text-night-line select-none lg:text-[19.5vw] 2xl:text-[16rem]"
+        >
+          Alderline
+        </p>
+      </div>
+      <div className="border-t border-night-line">
+        <div className="shell flex flex-col gap-3 py-7 text-[13px] text-on-night-2 md:flex-row md:items-center md:justify-between">
           <p>
             &copy; {year} {site.legalName}.{" "}
             {/* Required by 225 ILCS 335/5; shows as soon as the number is set */}
             {site.licenseNumber ? (
               <span className="whitespace-nowrap">
                 Illinois roofing license{" "}
-                <span className="text-ink tabular">#{site.licenseNumber}</span>
+                <span className="text-on-night tabular">
+                  #{site.licenseNumber}
+                </span>
               </span>
             ) : null}
           </p>
-          <Link href="/privacy-policy" className="hover:text-ink">
+          <Link href="/privacy-policy" className="hover:text-on-night">
             Privacy Policy
           </Link>
         </div>

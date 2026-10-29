@@ -21,9 +21,15 @@ async function createRoofrLead(lead: Lead) {
     body: JSON.stringify({
       name: lead.name,
       phone: lead.phone,
+      email: lead.email || undefined,
       address: lead.address,
       service: lead.service,
-      notes: lead.message,
+      notes: [
+        lead.contactBy ? `Prefers: ${lead.contactBy}` : "",
+        lead.message,
+      ]
+        .filter(Boolean)
+        .join("\n"),
       source: "alderlineexteriors.com",
     }),
     signal: AbortSignal.timeout(8000),
@@ -41,6 +47,8 @@ async function sendAlert(lead: Lead, roofrError: string | null) {
   const rows: [string, string][] = [
     ["Name", lead.name],
     ["Phone", lead.phone],
+    ["Email", lead.email || "(none)"],
+    ["Prefers", lead.contactBy || "(no preference)"],
     ["Address", lead.address],
     ["Service", lead.service],
     ["Message", lead.message || "(none)"],
@@ -71,6 +79,7 @@ async function sendAlert(lead: Lead, roofrError: string | null) {
         process.env.RESEND_FROM ??
         `Alderline Website <leads@${new URL(site.url).hostname}>`,
       to: [process.env.LEAD_ALERT_TO ?? site.email],
+      ...(lead.email ? { reply_to: lead.email } : {}),
       subject: `${roofrError ? "[Roofr failed] " : ""}New estimate request: ${lead.service}, ${lead.name}`,
       html,
     }),

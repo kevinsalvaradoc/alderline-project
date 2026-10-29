@@ -5,35 +5,59 @@ import { cn } from "@/lib/utils"
 import logo from "@/public/brand/alderline-logo.png"
 import logoReverse from "@/public/brand/alderline-logo-reverse.png"
 
+/**
+ * The client's logo, unchanged. The standard version sits on light grounds;
+ * the reverse version (white wordmark, blue mark) sits on night bands, photos
+ * and the dark theme.
+ *
+ * - default: standard in light theme, reverse in dark theme
+ * - reverse: always the reverse version (night bands)
+ * - header: reverse over the transparent hero, standard once the header is
+ *   solid in the light theme
+ */
 export function Logo({
-  reverse = false,
+  variant = "default",
   className,
   priority = false,
 }: {
-  reverse?: boolean
+  variant?: "default" | "reverse" | "header"
   className?: string
   priority?: boolean
 }) {
+  const standardClass = {
+    default: "block dark:hidden",
+    reverse: "hidden",
+    header:
+      "hidden group-data-[solid=true]/header:block dark:group-data-[solid=true]/header:hidden",
+  }[variant]
+  const reverseClass = {
+    default: "hidden dark:block",
+    reverse: "block",
+    header:
+      "block group-data-[solid=true]/header:hidden dark:group-data-[solid=true]/header:block",
+  }[variant]
   return (
     <Link
       href="/"
       aria-label="Alderline Exteriors, home"
-      className={cn("inline-flex shrink-0 rounded-sm", className)}
+      className={cn("inline-flex shrink-0 rounded-xs", className)}
     >
-      <Image
-        src={logo}
-        alt="Alderline Exteriors"
-        priority={priority}
-        sizes="(min-width: 1024px) 104px, 84px"
-        className={cn("h-full w-auto", !reverse && "dark:hidden")}
-        style={reverse ? { display: "none" } : undefined}
-      />
+      {variant !== "reverse" ? (
+        <Image
+          src={logo}
+          alt=""
+          loading={priority ? "eager" : undefined}
+          sizes="120px"
+          className={cn("h-full w-auto", standardClass)}
+        />
+      ) : null}
       <Image
         src={logoReverse}
-        alt={reverse ? "Alderline Exteriors" : ""}
-        aria-hidden={reverse ? undefined : true}
-        sizes="(min-width: 1024px) 104px, 84px"
-        className={cn("h-full w-auto", !reverse && "hidden dark:block")}
+        alt=""
+        loading={priority ? "eager" : undefined}
+        fetchPriority={priority ? "high" : undefined}
+        sizes="120px"
+        className={cn("h-full w-auto", reverseClass)}
       />
     </Link>
   )

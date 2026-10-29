@@ -1,11 +1,13 @@
 "use client"
 
+import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useId, useRef, useState } from "react"
-import { CaretDown } from "@phosphor-icons/react"
+import { ArrowUpRight, CaretDown } from "@phosphor-icons/react"
 
 import { cn } from "@/lib/utils"
+import { images } from "@/lib/content/images"
 import { primaryNav, serviceMenu } from "@/lib/nav"
 
 const servicePrefixes = serviceMenu.map((s) => s.href)
@@ -14,14 +16,14 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`)
 }
 
-/** Quiet underline under the active section */
-function ActiveStop({ on }: { on: boolean }) {
+/** Hairline under the active section */
+function ActiveRule({ on }: { on: boolean }) {
   return (
     <span
       aria-hidden
       className={cn(
-        "absolute inset-x-3 -bottom-px h-[2px] rounded-full bg-blue transition-[transform,opacity] duration-300 ease-[var(--ease-out-expo)]",
-        on ? "scale-x-100 opacity-100" : "scale-x-50 opacity-0"
+        "absolute inset-x-3 bottom-5 h-px origin-left bg-brand transition-transform duration-500 ease-[var(--ease-out-expo)] lg:bottom-6",
+        on ? "scale-x-100" : "scale-x-0 group-hover/link:scale-x-100"
       )}
     />
   )
@@ -33,6 +35,12 @@ export function DesktopNav() {
   const panelId = useId()
   const wrapRef = useRef<HTMLDivElement>(null)
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(null)
+  const [lastPath, setLastPath] = useState(pathname)
+
+  if (pathname !== lastPath) {
+    setLastPath(pathname)
+    setOpen(false)
+  }
 
   useEffect(() => {
     if (!open) return
@@ -53,19 +61,19 @@ export function DesktopNav() {
   const servicesActive = servicePrefixes.some((p) => isActive(pathname, p))
 
   const linkClass =
-    "relative flex h-full items-center px-3 text-[15px] font-medium text-ink-2 transition-colors duration-200 hover:text-ink aria-[current=page]:text-ink"
+    "group/link relative flex h-full items-center px-3 text-[15px] font-medium text-ink-2 transition-colors duration-300 hover:text-ink aria-[current=page]:text-ink group-data-[solid=false]/header:text-on-night/80 group-data-[solid=false]/header:hover:text-on-night group-data-[solid=false]/header:aria-[current=page]:text-on-night"
 
   return (
     <nav aria-label="Main" className="hidden h-full items-stretch lg:flex">
       <div
         ref={wrapRef}
-        className="relative flex"
+        className="flex"
         onMouseEnter={() => {
           if (closeTimer.current) clearTimeout(closeTimer.current)
           setOpen(true)
         }}
         onMouseLeave={() => {
-          closeTimer.current = setTimeout(() => setOpen(false), 140)
+          closeTimer.current = setTimeout(() => setOpen(false), 160)
         }}
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false)
@@ -76,79 +84,95 @@ export function DesktopNav() {
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => setOpen((v) => !v)}
-          className={cn(linkClass, "gap-1.5", servicesActive && "text-ink")}
+          className={cn(linkClass, "gap-1.5")}
+          data-active={servicesActive}
         >
           Services
           <CaretDown
-            weight="bold"
+            weight="regular"
             aria-hidden
             className={cn(
-              "size-3.5 transition-transform duration-200",
+              "size-3.5 transition-transform duration-300",
               open && "rotate-180"
             )}
           />
-          <ActiveStop on={servicesActive} />
+          <ActiveRule on={servicesActive} />
         </button>
 
+        {/* Full-width panel under the header */}
         <div
           id={panelId}
           className={cn(
-            "absolute top-full left-0 w-[620px] pt-px transition-[opacity,transform,visibility] duration-200 ease-[var(--ease-out-expo)]",
+            "absolute inset-x-0 top-full transition-[opacity,transform,visibility] duration-500 ease-[var(--ease-out-expo)]",
             open
               ? "visible translate-y-0 opacity-100"
-              : "invisible -translate-y-1 opacity-0"
+              : "invisible -translate-y-2 opacity-0"
           )}
         >
-          <div className="mt-2 grid grid-cols-2 gap-2 rounded-xl border border-line bg-surface p-3 shadow-[0_24px_60px_-28px_rgba(15,18,22,0.22)]">
-            <div>
-              <Link
-                href="/roofing"
-                onClick={() => setOpen(false)}
-                className="group block rounded-md p-3 transition-colors hover:bg-soft"
-              >
-                <span className="block text-[15px] font-semibold text-ink">
-                  Roofing
-                </span>
-                <span className="mt-0.5 block text-sm leading-snug text-ink-3">
-                  {serviceMenu[0].summary}
-                </span>
-              </Link>
-              <ul className="mt-1 ml-3 border-l border-line pl-3">
-                {serviceMenu[0].children.map((c) => (
-                  <li key={c.href}>
+          <div className="border-y border-line bg-surface text-ink shadow-[0_40px_80px_-50px_rgba(8,19,42,0.6)]">
+            <div className="shell grid grid-cols-[1fr_3fr] gap-12 py-10">
+              <div>
+                <p className="eyebrow text-brand-ink">Our services</p>
+                <p className="mt-4 font-display text-[1.9rem] leading-[1.1]">
+                  Complete exterior solutions.
+                </p>
+                <ul className="mt-6 space-y-1 border-l border-line pl-4">
+                  {serviceMenu[0].children.map((c) => (
+                    <li key={c.href}>
+                      <Link
+                        href={c.href}
+                        onClick={() => setOpen(false)}
+                        aria-current={pathname === c.href ? "page" : undefined}
+                        className="block py-1.5 text-[15px] text-ink-2 transition-colors hover:text-ink aria-[current=page]:text-ink"
+                      >
+                        {c.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <ul className="grid grid-cols-4 gap-5">
+                {serviceMenu.map((s, i) => (
+                  <li
+                    key={s.href}
+                    style={{ transitionDelay: open ? `${i * 50}ms` : "0ms" }}
+                    className={cn(
+                      "transition-[opacity,transform] duration-700 ease-[var(--ease-out-expo)]",
+                      open ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+                    )}
+                  >
                     <Link
-                      href={c.href}
+                      href={s.href}
                       onClick={() => setOpen(false)}
-                      aria-current={pathname === c.href ? "page" : undefined}
-                      className="block rounded-md px-3 py-2 text-sm text-ink-2 transition-colors hover:bg-soft hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink"
+                      aria-current={
+                        isActive(pathname, s.href) ? "page" : undefined
+                      }
+                      className="group/card block"
                     >
-                      {c.name}
+                      <span className="relative block aspect-[4/3] overflow-hidden rounded-xs bg-soft">
+                        <Image
+                          src={images[s.image].src}
+                          alt=""
+                          fill
+                          sizes="260px"
+                          className="object-cover transition-transform duration-[1200ms] ease-[var(--ease-out-expo)] group-hover/card:scale-105"
+                        />
+                      </span>
+                      <span className="mt-3 flex items-center justify-between gap-2 text-[15px] font-semibold">
+                        {s.name}
+                        <ArrowUpRight
+                          aria-hidden
+                          className="size-4 text-brand-ink transition-transform duration-500 group-hover/card:translate-x-0.5 group-hover/card:-translate-y-0.5"
+                        />
+                      </span>
+                      <span className="mt-1 block text-sm leading-snug text-ink-3">
+                        {s.summary}
+                      </span>
                     </Link>
                   </li>
                 ))}
               </ul>
             </div>
-            <ul>
-              {serviceMenu.slice(1).map((s) => (
-                <li key={s.href}>
-                  <Link
-                    href={s.href}
-                    onClick={() => setOpen(false)}
-                    aria-current={
-                      isActive(pathname, s.href) ? "page" : undefined
-                    }
-                    className="group block rounded-md p-3 transition-colors hover:bg-soft"
-                  >
-                    <span className="block text-[15px] font-semibold text-ink">
-                      {s.name}
-                    </span>
-                    <span className="mt-0.5 block text-sm leading-snug text-ink-3">
-                      {s.summary}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </div>
@@ -163,7 +187,7 @@ export function DesktopNav() {
             className={linkClass}
           >
             {item.name}
-            <ActiveStop on={active} />
+            <ActiveRule on={active} />
           </Link>
         )
       })}

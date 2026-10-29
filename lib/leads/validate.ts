@@ -5,9 +5,21 @@ export const SERVICE_OPTIONS = [
   "Storm Damage & Restoration",
 ] as const
 
+/** Maps the ?service= id used by page CTAs to a form option */
+export const SERVICE_BY_ID: Record<string, (typeof SERVICE_OPTIONS)[number]> = {
+  roofing: "Roofing",
+  siding: "Siding",
+  gutters: "Gutters",
+  "storm-damage-restoration": "Storm Damage & Restoration",
+}
+
+export const CONTACT_OPTIONS = ["Call", "Text", "Email"] as const
+
 export type Lead = {
   name: string
   phone: string
+  email: string
+  contactBy: (typeof CONTACT_OPTIONS)[number] | ""
   address: string
   service: (typeof SERVICE_OPTIONS)[number]
   message: string
@@ -19,7 +31,7 @@ export type Lead = {
 }
 
 export type FieldErrors = Partial<
-  Record<"name" | "phone" | "address" | "service" | "message", string>
+  Record<"name" | "phone" | "email" | "address" | "service" | "message", string>
 >
 
 const str = (v: unknown, max = 500) =>
@@ -31,6 +43,8 @@ export function parseLead(
   const lead = {
     name: str(input.name, 120),
     phone: str(input.phone, 40),
+    email: str(input.email, 160),
+    contactBy: str(input.contactBy, 10) as Lead["contactBy"],
     address: str(input.address, 200),
     service: str(input.service, 60) as Lead["service"],
     message: str(input.message, 2000),
@@ -44,7 +58,13 @@ export function parseLead(
   if (lead.name.length < 2) errors.name = "Enter your name."
   const digits = lead.phone.replace(/\D/g, "")
   if (digits.length < 10 || digits.length > 11)
-    errors.phone = "Enter a 10-digit phone number, like (773) 555-0142."
+    errors.phone = "Enter a 10-digit phone number, including the area code."
+  if (lead.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email))
+    errors.email = "Check the email address, or leave it blank."
+  if (lead.contactBy && !CONTACT_OPTIONS.includes(lead.contactBy))
+    lead.contactBy = ""
+  if (lead.contactBy === "Email" && !lead.email)
+    errors.email = "Add an email address so we can reply by email."
   if (lead.address.length < 5)
     errors.address = "Enter the street address of the property."
   if (!SERVICE_OPTIONS.includes(lead.service))

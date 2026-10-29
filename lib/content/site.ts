@@ -32,11 +32,73 @@ export const site = {
   mission:
     "Alderline was created with the goal of building an exterior company that homeowners can rely on for clear communication, quality workmanship, transparency, and a professional experience from the initial inspection through completion.",
   social: [] as { label: string; href: string }[],
+  /** Google Business Profile review link. Shows "Leave us a review" once set. */
+  googleReviewUrl: null as string | null,
   /** Reviews page switch (brief section 3, item 11) */
   reviewsEnabled: false,
+  /**
+   * Verified credentials. Each line renders only once it is filled in and
+   * checked against the source document. Never fill these with guesses.
+   */
+  credentials: {
+    insured: false,
+    insuranceText: null as string | null,
+    certifications: [] as string[],
+    manufacturers: [] as string[],
+  },
+  features: {
+    /** Roofr Instant Estimator. Off until the final phase before launch. */
+    instantEstimator: false,
+  },
   /** Roofr Instant Estimator embed URL. Set NEXT_PUBLIC_ROOFR_ESTIMATOR_URL once the client's pricing is configured. */
   roofrEstimatorUrl: process.env.NEXT_PUBLIC_ROOFR_ESTIMATOR_URL ?? null,
 } as const
+
+/**
+ * Short trust statements under the home hero. True today; "Licensed & Insured"
+ * is added automatically once the license number and insurance are confirmed.
+ */
+export function trustPoints() {
+  const points = [
+    { icon: "craft", label: "Quality craftsmanship" },
+    { icon: "talk", label: "Transparent communication" },
+    { icon: "doc", label: "Photo-documented estimates" },
+  ] as { icon: "craft" | "talk" | "doc" | "shield" | "pin"; label: string }[]
+  if (site.licenseNumber && site.credentials.insured) {
+    points.push({ icon: "shield", label: "Licensed & insured" })
+  } else {
+    points.push({ icon: "pin", label: "Based on Chicago's northwest side" })
+  }
+  return points
+}
+
+/** How every project runs, from first call to final walkthrough (brief 5) */
+export const projectProcess = [
+  {
+    title: "Consultation",
+    text: "A call or visit to understand what you are seeing, what you want, and when.",
+  },
+  {
+    title: "Inspection and photos",
+    text: "We inspect the roof, walls, gutters and edges, and photograph what we find.",
+  },
+  {
+    title: "Written estimate",
+    text: "Clear findings and a line-by-line estimate. If a repair will do, we say so.",
+  },
+  {
+    title: "Installation",
+    text: "Materials staged neatly, property protected, and updates as the work moves.",
+  },
+  {
+    title: "Daily cleanup",
+    text: "Debris cleared every day and the yard swept for nails at the end.",
+  },
+  {
+    title: "Final walkthrough",
+    text: "We walk the finished work with you and follow up after it is done.",
+  },
+] as const
 
 /** The client's brand values (brief 12.5). Same wording on Home, About and service pages. */
 export const values = [

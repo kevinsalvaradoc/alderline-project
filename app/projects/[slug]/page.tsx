@@ -1,17 +1,30 @@
 import type { Metadata } from "next"
 import Image from "next/image"
+import Link from "next/link"
 import { notFound } from "next/navigation"
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr"
 
-import { galleryProjects, getProject } from "@/lib/content/projects"
+import { getProject, projects } from "@/lib/content/projects"
+import { coreServices } from "@/lib/content/site"
 import { pageMetadata } from "@/lib/seo"
-import { CtaBand, PageHero } from "@/components/site/blocks"
+import { projectSchema } from "@/lib/schema"
+import { BeforeAfterSlider } from "@/components/site/before-after"
+import {
+  Breadcrumbs,
+  HeroTitle,
+  CtaBand,
+  Eyebrow,
+  SectionHeading,
+} from "@/components/site/blocks"
+import { Gallery } from "@/components/site/gallery"
+import { JsonLd } from "@/components/site/json-ld"
 import { serviceName, townName } from "@/components/site/project-grid"
 import { Paragraphs } from "@/components/site/rich-text"
 
 export const dynamicParams = false
 
 export function generateStaticParams() {
-  return galleryProjects.map((p) => ({ slug: p.slug }))
+  return projects.map((p) => ({ slug: p.slug }))
 }
 
 export async function generateMetadata({
@@ -21,10 +34,10 @@ export async function generateMetadata({
   const p = getProject(slug)
   return p
     ? pageMetadata({
-        title: `${p.title} | ${townName(p.town)}, IL | Alderline`,
+        title: `${p.title} | ${townName(p.town)}, IL | Alderline Exteriors`,
         description: p.summary,
         path: `/projects/${p.slug}`,
-        noindex: p.sample,
+        image: p.cover.src,
       })
     : {}
 }
@@ -35,45 +48,176 @@ export default async function ProjectPage({
   const { slug } = await params
   const p = getProject(slug)
   if (!p) notFound()
+  const i = projects.indexOf(p)
+  const next = projects[(i + 1) % projects.length]
+  const service = coreServices.find((s) => s.id === p.service)
+
+  const facts = [
+    ["Service", serviceName(p.service)],
+    ["Location", `${townName(p.town)}, IL`],
+    ["Completed", p.completed],
+    ...(p.materials?.length ? [["Materials", p.materials.join(", ")]] : []),
+  ]
+
   return (
     <>
-      <PageHero
-        crumbs={[
-          { name: "Projects", path: "/projects" },
-          { name: p.title, path: `/projects/${p.slug}` },
-        ]}
-        heading={p.title}
-        intro={p.summary}
-        stops={[
-          serviceName(p.service),
-          `${townName(p.town)}, IL`,
-          p.completed,
-        ].filter(Boolean)}
-        position="project"
-      />
-      <section className="shell grid gap-12 py-16 md:py-24 lg:grid-cols-[1fr_1.6fr]">
-        <Paragraphs
-          items={p.description}
-          className="text-lg leading-relaxed text-ink-2"
-        />
-        <ul className="grid gap-4 sm:grid-cols-2">
-          {p.photos.map((ph, i) => (
-            <li
-              key={ph.src}
-              className={`relative overflow-hidden rounded-2xl bg-soft ${i === 0 ? "aspect-[16/10] sm:col-span-2" : "aspect-[4/3]"}`}
-            >
-              <Image
-                src={ph.src}
-                alt={ph.alt}
-                fill
-                sizes="(min-width: 1024px) 55vw, 100vw"
-                className="object-cover"
-              />
-            </li>
-          ))}
-        </ul>
+      {/* Cover hero */}
+      <section className="on-night relative isolate flex min-h-[86svh] flex-col overflow-hidden bg-night text-on-night">
+        <div aria-hidden className="absolute inset-0 -z-10">
+          <div
+            data-parallax="8"
+            className="hero-media absolute inset-x-0 -inset-y-[10%]"
+          >
+            <Image
+              src={p.cover.src}
+              alt=""
+              fill
+              loading="eager"
+              fetchPriority="high"
+              sizes="100vw"
+              quality={50}
+              className="object-cover"
+            />
+          </div>
+          <div className="absolute inset-0 bg-gradient-to-t from-night via-night/50 to-night/30" />
+        </div>
+        <div className="shell flex flex-1 flex-col justify-end pt-36 pb-14">
+          <Breadcrumbs
+            onNight
+            items={[
+              { name: "Projects", path: "/projects" },
+              { name: p.title, path: `/projects/${p.slug}` },
+            ]}
+          />
+          <HeroTitle
+            lines={[p.title]}
+            className="mt-8 max-w-[20ch] font-display text-[2.6rem] leading-[1.04] md:text-[4.4rem]"
+          />
+          <p
+            className="hero-fade mt-6 max-w-[56ch] text-lg leading-relaxed text-on-night-2"
+            style={{ "--i": 2 } as React.CSSProperties}
+          >
+            {p.summary}
+          </p>
+        </div>
       </section>
-      <CtaBand position="project_final" />
+
+      {/* Story and facts */}
+      <section className="shell grid gap-14 py-20 md:py-28 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
+        <div>
+          <Eyebrow>The project</Eyebrow>
+          <Paragraphs
+            items={p.description}
+            className="mt-6 max-w-[62ch] text-lg leading-relaxed text-ink-2 [&>p:first-child]:font-display [&>p:first-child]:text-[1.5rem] [&>p:first-child]:leading-snug [&>p:first-child]:text-ink"
+          />
+          {p.scope.length ? (
+            <ul
+              data-reveal-stagger
+              className="mt-12 grid gap-px sm:grid-cols-2"
+            >
+              {p.scope.map((s, n) => (
+                <li
+                  key={s}
+                  className="flex gap-4 border-t border-line-strong py-5"
+                >
+                  <span className="font-display text-brand-ink tabular">
+                    {String(n + 1).padStart(2, "0")}
+                  </span>
+                  {s}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+        <aside data-reveal className="lg:sticky lg:top-32 lg:self-start">
+          <dl className="divide-y divide-line border-y border-line">
+            {facts.map(([k, v]) => (
+              <div key={k} className="grid grid-cols-[120px_1fr] gap-4 py-5">
+                <dt className="pt-1 eyebrow text-[11px] text-ink-3">{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-8 flex flex-col gap-3">
+            {service ? (
+              <Link
+                href={service.href}
+                className="group flex items-center justify-between border-b border-line py-3 text-[15px] font-medium"
+              >
+                More about {service.name.toLowerCase()}
+                <ArrowRight
+                  aria-hidden
+                  className="size-4 text-brand-ink transition-transform group-hover:translate-x-1"
+                />
+              </Link>
+            ) : null}
+            <Link
+              href={`/service-areas/${p.town}`}
+              className="group flex items-center justify-between border-b border-line py-3 text-[15px] font-medium"
+            >
+              Our work in {townName(p.town)}
+              <ArrowRight
+                aria-hidden
+                className="size-4 text-brand-ink transition-transform group-hover:translate-x-1"
+              />
+            </Link>
+          </div>
+        </aside>
+      </section>
+
+      {p.beforeAfter?.length ? (
+        <section className="on-night bg-night text-on-night">
+          <div className="shell py-20 md:py-28">
+            <SectionHeading
+              onNight
+              eyebrow="Before & after"
+              title="The difference is in the details."
+            />
+            <div className="mt-12 grid gap-12">
+              {p.beforeAfter.map((pair) => (
+                <div key={pair.after.src} data-reveal>
+                  <BeforeAfterSlider
+                    pair={pair}
+                    sizes="(min-width: 1320px) 1240px, 100vw"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {p.gallery.length ? (
+        <section className="shell py-20 md:py-28">
+          <SectionHeading eyebrow="Gallery" title="From start to finish." />
+          <div className="mt-12">
+            <Gallery photos={p.gallery} />
+          </div>
+        </section>
+      ) : null}
+
+      {next && next.slug !== p.slug ? (
+        <section className="border-t border-line">
+          <Link
+            href={`/projects/${next.slug}`}
+            className="group shell flex items-center justify-between gap-8 py-14"
+          >
+            <span>
+              <span className="eyebrow text-ink-3">Next project</span>
+              <span className="mt-3 block font-display text-[2rem] leading-tight transition-colors group-hover:text-brand-ink md:text-[2.8rem]">
+                {next.title}
+              </span>
+            </span>
+            <ArrowRight
+              aria-hidden
+              className="size-8 shrink-0 text-brand-ink transition-transform duration-500 group-hover:translate-x-2"
+            />
+          </Link>
+        </section>
+      ) : null}
+
+      <CtaBand position="project_final" service={p.service} />
+      <JsonLd data={projectSchema(p)} />
     </>
   )
 }

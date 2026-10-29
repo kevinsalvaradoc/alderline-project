@@ -6,6 +6,7 @@ import { ArrowRight, Phone, Ruler } from "@phosphor-icons/react"
 import { cn } from "@/lib/utils"
 import { track } from "@/lib/analytics"
 import { site } from "@/lib/content/site"
+import type { ServiceId } from "@/lib/content/types"
 import { actionStyles, type ActionStyleProps } from "./button-styles"
 
 type CtaProps = ActionStyleProps & {
@@ -13,6 +14,8 @@ type CtaProps = ActionStyleProps & {
   className?: string
   children?: React.ReactNode
   icon?: boolean
+  /** Pull toward the pointer (fine pointers only, see MotionRoot) */
+  magnetic?: boolean
 }
 
 export const OPEN_ESTIMATOR_EVENT = "alderline:open-estimator"
@@ -24,14 +27,17 @@ export function CallLink({
   size,
   children,
   icon = true,
+  magnetic,
 }: CtaProps) {
   return (
     <a
       href={site.phone.href}
+      data-tracked
+      data-magnetic={magnetic || undefined}
       onClick={() => track("call_click", { position })}
       className={cn(actionStyles({ tone, size }), className)}
     >
-      {icon ? <Phone weight="bold" aria-hidden /> : null}
+      {icon ? <Phone weight="regular" aria-hidden /> : null}
       {children ?? (
         <>
           <span className="sr-only">Call </span>
@@ -45,14 +51,17 @@ export function CallLink({
 export function EstimateLink({
   position,
   className,
-  tone = "ink",
+  tone = "action",
   size,
   children,
   icon = true,
-}: CtaProps) {
+  magnetic,
+  service,
+}: CtaProps & { service?: ServiceId }) {
   return (
     <Link
-      href="/contact#estimate"
+      href={service ? `/contact?service=${service}#estimate` : "/contact#estimate"}
+      data-magnetic={magnetic || undefined}
       onClick={() =>
         track("cta_click", { position, label: "request_estimate" })
       }
@@ -61,9 +70,9 @@ export function EstimateLink({
       {children ?? "Request an Estimate"}
       {icon ? (
         <ArrowRight
-          weight="bold"
+          weight="regular"
           aria-hidden
-          className="transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover/btn:translate-x-0.5"
+          className="transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover/btn:translate-x-1"
         />
       ) : null}
     </Link>
@@ -77,7 +86,7 @@ export function EstimateLink({
 export function EstimatorTrigger({
   position,
   className,
-  tone = "blue",
+  tone = "action",
   size,
   children,
   icon = true,

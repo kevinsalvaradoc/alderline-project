@@ -5,14 +5,17 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Alderline design tokens. Quiet, cool neutrals on white with one blue taken
- * from the logo. Satoshi for everything; hierarchy comes from size, weight and
- * space rather than heavy rules or color.
+ * Alderline design tokens, taken from the logo: near-black, deep navy and the
+ * bright logo blue. Cool white grounds alternate with deep navy "night" bands
+ * so the reverse logo sits naturally on them. Logo blue is the one action
+ * color. Gambetta (serif) carries display type; Satoshi carries body and UI.
+ * Every text pair is AA or better.
  */
 
 @theme inline {
   --font-sans: var(--font-satoshi);
-  --font-heading: var(--font-satoshi);
+  --font-heading: var(--font-gambetta);
+  --font-serif: var(--font-gambetta);
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 
   --color-ground: var(--ground);
@@ -23,18 +26,19 @@
   --color-ink-3: var(--ink-3);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+  --color-night-line: var(--night-line);
+  --color-on-night: var(--on-night);
+  --color-on-night-2: var(--on-night-2);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-light: var(--brand-light);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-on-action: var(--on-action);
   --color-blue: var(--blue);
   --color-link: var(--link);
-  --color-blue-deep: var(--blue-deep);
-  --color-blue-tint: var(--blue-tint);
-  --color-blue-bright: var(--blue-bright);
-  --color-panel: var(--panel);
-  --color-panel-2: var(--panel-2);
-  --color-panel-line: var(--panel-line);
-  --color-on-panel: var(--on-panel);
-  --color-on-panel-2: var(--on-panel-2);
-  --color-pending: var(--pending);
-  --color-pending-ink: var(--pending-ink);
 
   /* shadcn bridge */
   --color-ring: var(--ring);
@@ -56,83 +60,94 @@
   --color-foreground: var(--foreground);
   --color-background: var(--background);
 
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-  --radius-2xl: 20px;
-  --radius-3xl: 28px;
-  --radius-4xl: 32px;
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 10px;
+  --radius-3xl: 12px;
+  --radius-4xl: 16px;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root {
-  --ground: #ffffff;
+  --ground: #f4f6f9;
   --surface: #ffffff;
-  --soft: #f6f7f9;
-  --ink: #0f1216;
-  --ink-2: #4a5260;
-  --ink-3: #6b7280;
-  --line: #e9ebef;
-  --line-strong: #d6dae1;
-  --blue: #0b4db8;
-  --blue-deep: #093e95;
-  --blue-tint: #eef3fc;
-  --blue-bright: #6aa5ff;
-  --link: #0b4db8;
-  --scrim: rgba(15, 18, 22, 0.4);
-  --panel: #14171c;
-  --panel-2: #1c2027;
-  --panel-line: #2c323c;
-  --on-panel: #f3f5f8;
-  --on-panel-2: #a9b1be;
-  --pending: #fff4cf;
-  --pending-ink: #6b4e00;
+  --soft: #e9edf3;
+  --ink: #0c0f14;
+  --ink-2: #444d5c;
+  --ink-3: #5f6878;
+  --line: #dfe4eb;
+  --line-strong: #c7cfda;
 
+  /* Night bands: deep navy from the logo */
+  --night: #08132a;
+  --night-2: #0e1d3b;
+  --night-line: #1d3157;
+  --on-night: #eef3fb;
+  --on-night-2: #aab6cc;
+
+  /* Logo blue: actions, accents, rules */
+  --brand: #2880f8;
+  --brand-ink: #0b4fb8;
+  --brand-light: #6fb1ff;
+  --action: #0b57d0;
+  --action-hover: #0846a8;
+  --on-action: #ffffff;
+
+  --blue: #0b57d0;
+  --link: #0b4fb8;
+
+  --scrim: rgba(6, 12, 26, 0.6);
   --background: var(--ground);
   --foreground: var(--ink);
   --card: var(--surface);
   --card-foreground: var(--ink);
   --popover: var(--surface);
   --popover-foreground: var(--ink);
-  --primary: var(--blue);
-  --primary-foreground: #ffffff;
+  --primary: var(--action);
+  --primary-foreground: var(--on-action);
   --secondary: var(--surface);
   --secondary-foreground: var(--ink);
-  --muted: #eceef2;
+  --muted: var(--soft);
   --muted-foreground: var(--ink-3);
-  --accent: var(--blue-tint);
-  --accent-foreground: var(--blue-deep);
+  --accent: var(--soft);
+  --accent-foreground: var(--ink);
   --destructive: #b42318;
   --border: var(--line);
   --input: var(--line-strong);
-  --ring: var(--blue);
-  --radius: 8px;
+  --ring: var(--action);
+  --radius: 4px;
 }
 
-/* Dark theme: same system, inverted ground. Buttons keep a deeper blue for
-   white text; links and accents use a lighter blue for contrast. */
+/* Dark theme: grounds become deep navy-black; night bands lift slightly so the
+   light/dark rhythm survives. Actions switch to the bright logo blue with
+   dark text. */
 .dark {
-  --ground: #0c0e12;
-  --surface: #14171c;
-  --soft: #191c22;
-  --ink: #f2f4f7;
-  --ink-2: #b3bac5;
-  --ink-3: #8f98a5;
-  --line: #24282f;
-  --line-strong: #353b45;
-  --blue: #2f6ae0;
-  --blue-deep: #2559c4;
-  --blue-tint: #15223a;
-  --link: #6aa5ff;
+  --ground: #0b1220;
+  --surface: #101a2c;
+  --soft: #0e1727;
+  --ink: #eef3fb;
+  --ink-2: #b4bfd1;
+  --ink-3: #8b97ab;
+  --line: #1c2a40;
+  --line-strong: #2a3b57;
+  --night: #0f1d38;
+  --night-2: #142646;
+  --night-line: #263d66;
+  --brand-ink: #6fb1ff;
+  --action: #4d9bff;
+  --action-hover: #6fb1ff;
+  --on-action: #08132a;
+  --link: #6fb1ff;
   --scrim: rgba(0, 0, 0, 0.6);
-  --pending: #3b3214;
-  --pending-ink: #f5d982;
   --background: var(--ground);
   --card: var(--surface);
   --popover: var(--surface);
-  --muted: #1c2027;
+  --muted: var(--soft);
+  --accent: var(--soft);
   --border: var(--line);
   --input: var(--line-strong);
   --ring: var(--link);
@@ -141,18 +156,28 @@
 
 @utility shell {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1320px;
   margin-inline: auto;
   padding-inline: 1.25rem;
   @media (width >= 48rem) {
-    padding-inline: 2rem;
+    padding-inline: 2.5rem;
   }
 }
 
-/* Display voice: Satoshi, medium-heavy with tight tracking */
+/* Display voice: Gambetta, regular weight, tight but not cramped */
 @utility font-display {
+  font-family: var(--font-gambetta);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+/* Small uppercase label above section titles */
+@utility eyebrow {
   font-family: var(--font-satoshi);
-  letter-spacing: -0.03em;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
 }
 
 @utility tabular {
@@ -182,18 +207,21 @@
     text-wrap: pretty;
   }
   ::selection {
-    background: var(--blue);
+    background: var(--action);
     color: #ffffff;
   }
   input,
   textarea,
   select {
-    caret-color: var(--link);
+    caret-color: var(--brand);
   }
   :focus-visible {
-    outline: 2px solid var(--link);
+    outline: 2px solid var(--ring);
     outline-offset: 3px;
     border-radius: 2px;
+  }
+  .on-night :focus-visible {
+    outline-color: var(--brand-light);
   }
   a {
     text-underline-offset: 0.22em;
@@ -209,101 +237,138 @@
   }
 }
 
+/* Lenis smooth scroll (https://github.com/darkroomengineering/lenis) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
 /* ---------- Motion ----------
- * One authored moment (the hero unveil), quiet one-time reveals on scroll,
- * continuity between pages, and small feedback on controls. Content is visible
- * by default: reveals only arm once JavaScript adds `.reveal-ready` to <html>.
- * Everything spatial is skipped under prefers-reduced-motion.
+ * GSAP + ScrollTrigger drive scroll choreography (components/motion). Content
+ * is visible by default: pre-reveal states only apply once the inline script
+ * adds `.motion-ready` to <html>, and that class is removed again if the
+ * motion runtime never starts. Under prefers-reduced-motion nothing here
+ * applies and the runtime does not start.
  */
 
 :root {
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --reveal-distance: 18px;
 }
 
-@keyframes rise {
+@keyframes line-rise {
   from {
-    transform: translateY(18px);
+    transform: translateY(108%);
   }
   to {
     transform: none;
   }
 }
+@keyframes word-rise {
+  from {
+    transform: translateY(115%) rotate(5deg);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes scroll-cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
 @keyframes fade-rise {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
     transform: none;
   }
 }
-@keyframes unveil {
+@keyframes rule-grow {
   from {
-    clip-path: inset(14% 6% 0 6% round 20px);
+    transform: scaleX(0);
   }
   to {
-    clip-path: inset(0 0 0 0 round 20px);
-  }
-}
-@keyframes settle {
-  from {
-    transform: scale(1.08);
-  }
-  to {
-    transform: scale(1);
-  }
-}
-@keyframes path-draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes stop-in {
-  from {
-    transform: scale(0);
-  }
-  to {
-    transform: scale(1);
+    transform: scaleX(1);
   }
 }
 @keyframes vt-out {
   to {
     opacity: 0;
-    transform: translateY(-6px);
+    transform: translateY(-8px);
   }
 }
 @keyframes vt-in {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(14px);
   }
 }
-@keyframes header-lift {
+@keyframes marquee {
   to {
-    box-shadow: 0 8px 24px -16px rgba(15, 18, 22, 0.25);
-    border-bottom-color: transparent;
+    transform: translateX(-50%);
   }
 }
 
-/* Page navigation: the page content cross-fades with a small rise while the
-   header and mobile bar hold still (root snapshot does not animate). */
+/* Page navigation: content cross-fades with a small rise while the header
+   holds still. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
 }
+/* New page wipes up over the old one, which settles back slightly */
+@keyframes vt-wipe {
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(40px);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+@keyframes vt-recede {
+  to {
+    opacity: 0.4;
+    transform: translateY(-30px) scale(0.985);
+  }
+}
 ::view-transition-old(.page) {
-  animation: vt-out 180ms var(--ease-in-out) both;
+  animation: vt-recede 700ms var(--ease-in-out) both;
 }
 ::view-transition-new(.page) {
-  animation: vt-in 420ms var(--ease-out-expo) 80ms both;
+  animation: vt-wipe 900ms var(--ease-out-expo) both;
 }
-/* Theme switch cross-fades the whole document */
 @keyframes vt-fade-out {
   to {
     opacity: 0;
@@ -315,115 +380,227 @@
   }
 }
 html:active-view-transition-type(theme)::view-transition-old(root) {
-  animation: vt-fade-out 360ms var(--ease-in-out) both;
+  animation: vt-fade-out 380ms var(--ease-in-out) both;
 }
 html:active-view-transition-type(theme)::view-transition-new(root) {
-  animation: vt-fade-in 360ms var(--ease-in-out) both;
+  animation: vt-fade-in 380ms var(--ease-in-out) both;
+}
+
+/* Hero titles: each word rises out of its own mask */
+.hero-word {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.25em;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  vertical-align: top;
+}
+.hero-word > span {
+  display: inline-block;
+  transform-origin: 0% 100%;
+}
+
+/* Pointer spotlight on cards (position set by MotionRoot) */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in oklab, var(--brand) 14%, transparent),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 500ms var(--ease-out-quart);
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Process step lights up while it sits in the reading line */
+[data-step] .step-dot {
+  transition:
+    background-color 500ms var(--ease-out-expo),
+    color 500ms var(--ease-out-expo),
+    border-color 500ms var(--ease-out-expo),
+    transform 600ms var(--ease-out-expo);
+}
+[data-step].is-active .step-dot {
+  background-color: var(--action);
+  border-color: var(--action);
+  color: var(--on-action);
+  transform: scale(1.08);
+}
+
+/* Text links: underline draws in from the left */
+.link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 600ms var(--ease-out-expo);
+}
+.link-draw:hover,
+.link-draw:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* First-visit intro: armed only by the inline script (never without JS) */
+.intro {
+  display: none;
+}
+html.intro-on .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  background: var(--night);
+  animation: intro-out 1000ms var(--ease-in-out) 1350ms forwards;
+}
+.intro-mark {
+  animation: intro-mark 1100ms var(--ease-out-expo) 100ms both;
+}
+.intro-bar {
+  position: absolute;
+  bottom: 18%;
+  left: 50%;
+  width: 160px;
+  height: 1px;
+  translate: -50% 0;
+  background: color-mix(in oklab, var(--on-night) 15%, transparent);
+  overflow: hidden;
+}
+.intro-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--brand);
+  transform-origin: left;
+  animation: rule-grow 1200ms var(--ease-in-out) 150ms both;
+}
+@keyframes intro-mark {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+@keyframes intro-out {
+  to {
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+  }
+}
+
+/* Masked line: text rises out of its own line box */
+.mask-line {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0.2em;
+  padding-bottom: 0.06em;
+}
+.mask-line > span {
+  display: block;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html {
-    scroll-behavior: smooth;
     interpolate-size: allow-keywords;
   }
 
-  /* Hero: headline lines rise, the photo unveils and settles (focal moment) */
-  .hero-rise > * {
-    animation: rise 1000ms var(--ease-out-expo) both;
-    animation-delay: calc(var(--i, 0) * 90ms + 40ms);
+  /* Hero: CSS-only so it plays at first paint, independent of JS.
+     Transform and clip only, never opacity 0 on the photo (LCP safe). */
+  .hero-line > span {
+    animation: line-rise 1100ms var(--ease-out-expo) both;
+    animation-delay: calc(var(--i, 0) * 110ms + 150ms);
   }
-  .hero-photo {
-    animation: unveil 1300ms var(--ease-out-expo) 120ms both;
+  .hero-word > span {
+    animation: word-rise 1200ms var(--ease-out-expo) both;
+    animation-delay: calc(var(--w, 0) * 55ms + 150ms);
   }
-  .hero-photo img {
-    animation: settle 1800ms var(--ease-out-expo) 120ms both;
+  /* After the intro curtain, hero choreography waits for it to lift */
+  html.intro-on .hero-word > span {
+    animation-delay: calc(var(--w, 0) * 55ms + 1650ms);
   }
-  .hero-card {
-    animation: fade-rise 700ms var(--ease-out-expo) 750ms both;
+  html.intro-on .hero-fade {
+    animation-delay: calc(var(--i, 0) * 90ms + 1900ms);
   }
-
-  /* Scroll reveals, armed only when JS is running */
-  .reveal-ready [data-reveal] {
-    opacity: 0;
-    transform: translateY(var(--reveal-distance));
-    transition:
-      opacity 800ms var(--ease-out-quart),
-      transform 900ms var(--ease-out-expo);
-    transition-delay: var(--reveal-delay, 0ms);
+  html.intro-on .hero-media img {
+    animation-delay: 1350ms;
   }
-  .reveal-ready [data-reveal-stagger] > * {
-    opacity: 0;
-    transform: translateY(14px);
-    transition:
-      opacity 700ms var(--ease-out-quart),
-      transform 800ms var(--ease-out-expo);
+  .hero-media img {
+    animation: settle 2400ms var(--ease-out-expo) both;
   }
-  .reveal-ready [data-reveal].is-revealed,
-  .reveal-ready [data-reveal-stagger].is-revealed > * {
-    opacity: 1;
-    transform: none;
+  .hero-fade {
+    animation: fade-rise 900ms var(--ease-out-expo) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 450ms);
   }
-  .reveal-ready [data-reveal-stagger] > :nth-child(2) {
-    transition-delay: 70ms;
-  }
-  .reveal-ready [data-reveal-stagger] > :nth-child(3) {
-    transition-delay: 140ms;
-  }
-  .reveal-ready [data-reveal-stagger] > :nth-child(4) {
-    transition-delay: 210ms;
-  }
-  .reveal-ready [data-reveal-stagger] > :nth-child(5) {
-    transition-delay: 280ms;
-  }
-  .reveal-ready [data-reveal-stagger] > :nth-child(6) {
-    transition-delay: 350ms;
-  }
-  .reveal-ready [data-reveal-stagger] > :nth-child(n + 7) {
-    transition-delay: 400ms;
+  .hero-rule {
+    transform-origin: left;
+    animation: rule-grow 1200ms var(--ease-out-expo) 300ms both;
   }
 
-  /* Service-area map: routes draw once, then the stops appear in order */
-  .reveal-ready .map-path {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
+  /* Pre-reveal states, armed only while the motion runtime runs */
+  .motion-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
   }
-  .reveal-ready .map-stop {
-    transform: scale(0);
-    transform-box: fill-box;
-    transform-origin: center;
+  .motion-ready [data-reveal-stagger] > * {
+    opacity: 0;
+    transform: translateY(24px);
   }
-  .reveal-ready .is-revealed .map-path {
-    animation: path-draw 1500ms var(--ease-in-out) 200ms forwards;
+  .motion-ready [data-split],
+  .motion-ready [data-scrub-text] {
+    visibility: hidden;
   }
-  .reveal-ready .is-revealed .map-stop {
-    animation: stop-in 500ms var(--ease-out-expo) forwards;
-    animation-delay: calc(var(--i, 0) * 140ms + 700ms);
+  .motion-ready [data-eyebrow-line] {
+    transform: scaleX(0);
+  }
+  .motion-ready [data-eyebrow-text] {
+    opacity: 0;
+  }
+  .scroll-cue::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--brand-light);
+    animation: scroll-cue 2200ms var(--ease-in-out) 2400ms infinite;
+  }
+  .motion-ready [data-image-reveal] {
+    clip-path: inset(18% 0 0 0);
+  }
+
+  .marquee-track {
+    animation: marquee 48s linear infinite;
+    will-change: transform;
+  }
+  /* Scroll-linked layers get their own GPU layer so scrolling never repaints them */
+  .motion-ready [data-parallax] {
+    will-change: transform;
+  }
+  .motion-ready [data-dim] {
+    will-change: opacity;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
   }
 
   /* Mobile menu: links settle in as the sheet opens */
   [data-open="true"] .menu-stagger > * {
-    animation: fade-rise 500ms var(--ease-out-expo) both;
-  }
-  [data-open="true"] .menu-stagger > :nth-child(2) {
-    animation-delay: 40ms;
-  }
-  [data-open="true"] .menu-stagger > :nth-child(3) {
-    animation-delay: 80ms;
-  }
-  [data-open="true"] .menu-stagger > :nth-child(4) {
-    animation-delay: 120ms;
-  }
-  [data-open="true"] .menu-stagger > :nth-child(5) {
-    animation-delay: 160ms;
-  }
-
-  /* Header gains a soft shadow once the page scrolls */
-  @supports (animation-timeline: scroll()) {
-    .site-header {
-      animation: header-lift linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 120px;
-    }
+    animation: fade-rise 600ms var(--ease-out-expo) both;
+    animation-delay: calc(var(--i, 0) * 45ms + 60ms);
   }
 
   /* FAQ answers expand and collapse smoothly */
@@ -432,45 +609,56 @@ html:active-view-transition-type(theme)::view-transition-new(root) {
     overflow: hidden;
     opacity: 0;
     transition:
-      block-size 420ms var(--ease-out-expo),
-      opacity 300ms var(--ease-out-quart),
-      content-visibility 420ms allow-discrete;
+      block-size 480ms var(--ease-out-expo),
+      opacity 320ms var(--ease-out-quart),
+      content-visibility 480ms allow-discrete;
   }
   details.faq[open]::details-content {
     block-size: auto;
     opacity: 1;
   }
 
-  /* Dialog enter and exit */
-  dialog.estimator,
-  dialog.estimator::backdrop {
+  /* Dialogs (lightbox, estimator) enter and exit */
+  dialog.sheet,
+  dialog.sheet::backdrop {
     transition:
-      opacity 260ms var(--ease-out-quart),
-      transform 360ms var(--ease-out-expo),
-      overlay 360ms allow-discrete,
-      display 360ms allow-discrete;
+      opacity 280ms var(--ease-out-quart),
+      transform 420ms var(--ease-out-expo),
+      overlay 420ms allow-discrete,
+      display 420ms allow-discrete;
   }
-  dialog.estimator {
+  dialog.sheet {
     opacity: 0;
-    transform: translateY(12px) scale(0.98);
+    transform: translateY(14px) scale(0.985);
   }
-  dialog.estimator[open] {
+  dialog.sheet[open] {
     opacity: 1;
     transform: none;
   }
-  dialog.estimator::backdrop {
+  dialog.sheet::backdrop {
     opacity: 0;
   }
-  dialog.estimator[open]::backdrop {
+  dialog.sheet[open]::backdrop {
     opacity: 1;
   }
   @starting-style {
-    dialog.estimator[open] {
+    dialog.sheet[open] {
       opacity: 0;
-      transform: translateY(12px) scale(0.98);
+      transform: translateY(14px) scale(0.985);
     }
-    dialog.estimator[open]::backdrop {
+    dialog.sheet[open]::backdrop {
       opacity: 0;
     }
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.intro-on .intro {
+    display: none;
+  }
+}
+
+/* The mobile menu carries its own actions */
+html[data-menu="open"] .mobile-cta-bar {
+  display: none;
 }

@@ -378,7 +378,7 @@ const skokie: TownPage = {
   seo: {
     title: "Roofing, Siding & Gutters in Skokie, IL | Alderline",
     description:
-      "Roofing, siding, gutters and storm damage repair for Skokie's postwar brick homes and older bungalows. Request an estimate or try our instant roof price.",
+      "Roofing, siding, gutters and storm damage repair for Skokie's postwar brick homes and older bungalows. Inspections, photos and written estimates.",
   },
   heading: "Roofing, Siding & Gutters in Skokie, IL",
   intro: [

@@ -2,7 +2,7 @@ import { site } from "@/lib/content/site"
 import { publishedReviews } from "@/lib/content/reviews"
 import { pageMetadata } from "@/lib/seo"
 import { CtaBand, PageHero } from "@/components/site/blocks"
-import { townName } from "@/components/site/project-grid"
+import { Testimonials } from "@/components/site/testimonials"
 
 /* Built but hidden: not linked and noindex until the client switches it on (brief 3.11) */
 export const metadata = pageMetadata({
@@ -18,31 +18,19 @@ export default function ReviewsPage() {
     <>
       <PageHero
         crumbs={[{ name: "Reviews", path: "/reviews" }]}
-        heading="Reviews"
+        eyebrow="What our clients say"
+        heading="Trusted by homeowners across Chicago."
         intro="Real reviews from homeowners we have worked with."
+        image="evening"
         position="reviews"
       />
-      <section className="shell py-16 md:py-24">
+      <section className="shell py-20 md:py-28">
         {reviews.length === 0 ? (
-          <p className="rounded-lg border border-dashed border-line-strong bg-surface p-10 text-lg text-ink-2">
-            No reviews yet. This page stays hidden until real reviews are
-            published.
+          <p className="text-lg text-ink-2">
+            Reviews will appear here as homeowners share them.
           </p>
         ) : (
-          <ul className="grid gap-x-12 gap-y-10 md:grid-cols-2">
-            {reviews.map((r) => (
-              <li key={r.name + r.date} className="border-t border-line pt-6">
-                <p className="sr-only">Rated {r.rating} out of 5</p>
-                <p className="text-lg leading-relaxed">
-                  &ldquo;{r.text}&rdquo;
-                </p>
-                <p className="mt-4 font-semibold">{r.name}</p>
-                <p className="text-sm font-medium text-ink-3">
-                  {townName(r.town)}, IL · {r.date}
-                </p>
-              </li>
-            ))}
-          </ul>
+          <Testimonials reviews={reviews} />
         )}
       </section>
       <CtaBand position="reviews_final" />
