@@ -47,6 +47,7 @@ import type { TownPage, TownSlug } from "./types"
  */
 const chicago: TownPage = {
   slug: "chicago-il",
+  image: "about",
   name: "Chicago",
   seo: {
     title: "Roofing, Siding & Gutters, NW Side Chicago | Alderline",
@@ -165,6 +166,7 @@ const chicago: TownPage = {
  */
 const parkRidge: TownPage = {
   slug: "park-ridge-il",
+  image: "roofReplacement",
   name: "Park Ridge",
   seo: {
     title: "Roofing, Siding & Gutters in Park Ridge, IL | Alderline",
@@ -271,6 +273,7 @@ const parkRidge: TownPage = {
  */
 const desPlaines: TownPage = {
   slug: "des-plaines-il",
+  image: "siding",
   name: "Des Plaines",
   seo: {
     title: "Roofing, Siding & Gutters in Des Plaines, IL | Alderline",
@@ -374,6 +377,7 @@ const desPlaines: TownPage = {
  */
 const skokie: TownPage = {
   slug: "skokie-il",
+  image: "evening",
   name: "Skokie",
   seo: {
     title: "Roofing, Siding & Gutters in Skokie, IL | Alderline",
@@ -476,6 +480,7 @@ const skokie: TownPage = {
  */
 const norridge: TownPage = {
   slug: "norridge-il",
+  image: "roofing",
   name: "Norridge",
   seo: {
     title: "Roofing, Siding & Gutters in Norridge, IL | Alderline",

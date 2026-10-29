@@ -99,6 +99,8 @@ export type TownPage = {
   slug: TownSlug
   name: string
   seo: Seo
+  /** Hero photograph. Swap for a real local project photo when one exists. */
+  image: ImageKey
   /** H1, aimed at "Roofing, Siding & Gutters in [Town], IL" searches */
   heading: string
   intro: string[]

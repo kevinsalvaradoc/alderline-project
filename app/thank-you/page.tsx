@@ -4,7 +4,12 @@ import { ArrowLeft } from "@phosphor-icons/react/dist/ssr"
 import { contact } from "@/lib/content/pages"
 import { site } from "@/lib/content/site"
 import { pageMetadata } from "@/lib/seo"
-import { Eyebrow, HeroTitle, NumberedPoints } from "@/components/site/blocks"
+import {
+  Eyebrow,
+  HeroTitle,
+  NumberedPoints,
+  HeroBackdrop,
+} from "@/components/site/blocks"
 
 export const metadata = pageMetadata({
   title: "Thank You | Alderline Exteriors",
@@ -16,9 +21,13 @@ export const metadata = pageMetadata({
 export default function ThankYouPage() {
   return (
     <>
-      <section className="on-night bg-night text-on-night">
+      <section className="on-night relative isolate overflow-hidden bg-night text-on-night">
+        <HeroBackdrop image="evening" />
         <div className="shell pt-40 pb-20 md:pt-48 md:pb-28">
-          <div className="hero-fade" style={{ "--i": 0 } as React.CSSProperties}>
+          <div
+            className="hero-fade"
+            style={{ "--i": 0 } as React.CSSProperties}
+          >
             <Eyebrow onNight>Request received</Eyebrow>
           </div>
           <HeroTitle

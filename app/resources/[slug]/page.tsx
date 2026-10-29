@@ -13,7 +13,7 @@ import {
   HeroTitle,
   CtaBand,
   Eyebrow,
-  Photo,
+  HeroBackdrop,
   SectionHeading,
 } from "@/components/site/blocks"
 import { JsonLd } from "@/components/site/json-ld"
@@ -41,13 +41,18 @@ function Block({ block }: { block: ArticleBlock }) {
         </h2>
       )
     case "h3":
-      return <h3 className="mt-10 text-xl font-semibold text-ink">{block.text}</h3>
+      return (
+        <h3 className="mt-10 text-xl font-semibold text-ink">{block.text}</h3>
+      )
     case "list":
       return (
         <ul className="mt-6 space-y-3">
           {block.items.map((item) => (
             <li key={item} className="relative pl-7">
-              <span aria-hidden className="absolute top-[0.8em] left-0 h-px w-4 bg-brand" />
+              <span
+                aria-hidden
+                className="absolute top-[0.8em] left-0 h-px w-4 bg-brand"
+              />
               {item}
             </li>
           ))}
@@ -55,7 +60,7 @@ function Block({ block }: { block: ArticleBlock }) {
       )
     case "callout":
       return (
-        <p className="my-10 border-l-0 border-y border-line-strong py-8 font-display text-[1.5rem] leading-snug text-ink">
+        <p className="my-10 border-y border-l-0 border-line-strong py-8 font-display text-[1.5rem] leading-snug text-ink">
           {block.text}
         </p>
       )
@@ -71,14 +76,18 @@ export default async function ArticlePage({
   const a = getArticle(slug)
   if (!a) notFound()
   const more = articles.filter((x) => x.slug !== a.slug).slice(0, 3)
-  const date = new Date(`${a.updated ?? a.published}T12:00:00`).toLocaleDateString(
-    "en-US",
-    { month: "long", day: "numeric", year: "numeric" }
-  )
+  const date = new Date(
+    `${a.updated ?? a.published}T12:00:00`
+  ).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  })
 
   return (
     <>
-      <section className="on-night bg-night text-on-night">
+      <section className="on-night relative isolate overflow-hidden bg-night text-on-night">
+        <HeroBackdrop image={a.image} />
         <div className="shell pt-36 pb-16 md:pt-44 md:pb-20">
           <Breadcrumbs
             onNight
@@ -87,7 +96,10 @@ export default async function ArticlePage({
               { name: a.title, path: `/resources/${a.slug}` },
             ]}
           />
-          <div className="hero-fade mt-10" style={{ "--i": 1 } as React.CSSProperties}>
+          <div
+            className="hero-fade mt-10"
+            style={{ "--i": 1 } as React.CSSProperties}
+          >
             <Eyebrow onNight>
               {a.topic} · {a.readingMinutes} min read
             </Eyebrow>
@@ -106,20 +118,11 @@ export default async function ArticlePage({
             className="hero-fade mt-6 text-sm text-on-night-2"
             style={{ "--i": 3 } as React.CSSProperties}
           >
-            Alderline Exteriors · <time dateTime={a.updated ?? a.published}>{date}</time>
+            Alderline Exteriors ·{" "}
+            <time dateTime={a.updated ?? a.published}>{date}</time>
           </p>
         </div>
       </section>
-
-      <div className="shell -mt-0 pt-12 md:pt-16">
-        <Photo
-          image={a.image}
-          priority
-          sizes="(min-width: 1320px) 1240px, 100vw"
-          className="aspect-[21/9]"
-          reveal
-        />
-      </div>
 
       <article className="shell grid gap-14 py-16 md:py-24 lg:grid-cols-[1fr_minmax(0,680px)_1fr]">
         <div className="text-lg leading-[1.75] text-ink-2 lg:col-start-2">
@@ -127,7 +130,7 @@ export default async function ArticlePage({
             <Block key={i} block={b} />
           ))}
         </div>
-        <aside className="lg:col-start-3 lg:row-start-1 lg:sticky lg:top-32 lg:self-start">
+        <aside className="lg:sticky lg:top-32 lg:col-start-3 lg:row-start-1 lg:self-start">
           <Eyebrow>Related</Eyebrow>
           <ul className="mt-5 border-t border-line">
             {a.related.map((r) => (
@@ -148,7 +151,10 @@ export default async function ArticlePage({
       {more.length ? (
         <section className="border-t border-line bg-surface">
           <div className="shell py-20 md:py-28">
-            <SectionHeading eyebrow="Keep reading" title="More homeowner guides." />
+            <SectionHeading
+              eyebrow="Keep reading"
+              title="More homeowner guides."
+            />
             <ArticleCards articles={more} className="mt-12" />
           </div>
         </section>

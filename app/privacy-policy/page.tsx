@@ -1,6 +1,6 @@
 import { site } from "@/lib/content/site"
 import { pageMetadata } from "@/lib/seo"
-import { Breadcrumbs, HeroTitle } from "@/components/site/blocks"
+import { Breadcrumbs, HeroTitle, HeroBackdrop } from "@/components/site/blocks"
 import { Text } from "@/components/site/rich-text"
 
 export const metadata = pageMetadata({
@@ -49,7 +49,8 @@ const sections: { heading: string; body: string[] }[] = [
 export default function PrivacyPage() {
   return (
     <>
-      <section className="on-night bg-night text-on-night">
+      <section className="on-night relative isolate overflow-hidden bg-night text-on-night">
+        <HeroBackdrop image="about" />
         <div className="shell pt-36 pb-16 md:pt-44 md:pb-20">
           <Breadcrumbs
             onNight

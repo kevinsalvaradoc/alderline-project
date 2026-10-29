@@ -22,6 +22,7 @@ export default function ServiceAreasPage() {
         eyebrow="Where we work"
         heading="Chicago and the suburbs next door."
         intro={site.serviceAreaText}
+        image="estate"
         position="service_areas"
         aside={<AreaMap />}
       />

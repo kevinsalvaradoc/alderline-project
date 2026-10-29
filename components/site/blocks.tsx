@@ -202,6 +202,40 @@ export function ScopeLine({
   )
 }
 
+/* ----------------------------------------------------------- HeroBackdrop */
+
+/**
+ * Full-bleed photograph behind a night hero: parallax, pointer drift, a
+ * directional navy scrim and a dim layer that deepens as the hero scrolls
+ * away. The parent section needs `relative isolate overflow-hidden`.
+ */
+export function HeroBackdrop({ image }: { image: ImageKey }) {
+  return (
+    <div aria-hidden className="absolute inset-0 -z-10">
+      <div
+        data-parallax="8"
+        className="hero-media absolute -inset-x-[3%] -inset-y-[10%]"
+      >
+        <div data-pointer className="absolute inset-0">
+          <Image
+            src={images[image].src}
+            alt=""
+            fill
+            loading="eager"
+            fetchPriority="high"
+            sizes="100vw"
+            quality={50}
+            className="object-cover"
+          />
+        </div>
+      </div>
+      <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(8,19,42,0.94)_0%,rgba(8,19,42,0.8)_42%,rgba(8,19,42,0.4)_100%)]" />
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-night/80 to-transparent" />
+      <div data-dim className="absolute inset-0 bg-night opacity-0" />
+    </div>
+  )
+}
+
 /* --------------------------------------------------------------- PageHero */
 
 /**
@@ -235,28 +269,7 @@ export function PageHero({
 }) {
   return (
     <section className="on-night relative isolate overflow-hidden bg-night text-on-night">
-      {image ? (
-        <div aria-hidden className="absolute inset-0 -z-10">
-          <div
-            data-parallax="8"
-            className="hero-media absolute inset-x-0 -inset-y-[10%]"
-          >
-            <Image
-              src={images[image].src}
-              alt=""
-              fill
-              loading="eager"
-              fetchPriority="high"
-              sizes="100vw"
-              quality={50}
-              className="object-cover"
-            />
-          </div>
-          <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(8,19,42,0.94)_0%,rgba(8,19,42,0.78)_42%,rgba(8,19,42,0.35)_100%)]" />
-          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-night/80 to-transparent" />
-          <div data-dim className="absolute inset-0 bg-night opacity-0" />
-        </div>
-      ) : null}
+      {image ? <HeroBackdrop image={image} /> : null}
       <div
         className={cn(
           "shell grid gap-12 pt-36 pb-16 md:pt-44 md:pb-24",

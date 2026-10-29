@@ -1,11 +1,12 @@
-import { Eyebrow, HeroTitle } from "@/components/site/blocks"
+import { Eyebrow, HeroTitle, HeroBackdrop } from "@/components/site/blocks"
 import { RouteCta } from "@/components/site/route-cta"
 import { ServiceCards } from "@/components/site/service-cards"
 
 export default function NotFound() {
   return (
     <>
-      <section className="on-night bg-night text-on-night">
+      <section className="on-night relative isolate overflow-hidden bg-night text-on-night">
+        <HeroBackdrop image="estate" />
         <div className="shell pt-40 pb-20 md:pt-48 md:pb-28">
           <Eyebrow onNight>Page not found</Eyebrow>
           <HeroTitle

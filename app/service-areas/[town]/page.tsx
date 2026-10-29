@@ -64,6 +64,7 @@ export default async function TownPage({
         eyebrow={`${town.name}, Illinois`}
         heading={town.heading}
         intro={town.intro[0]}
+        image={town.image}
         position={`town_${town.slug}`}
         aside={<AreaMap current={town.slug} />}
       />
