@@ -54,7 +54,7 @@ const chicago: TownPage = {
     description:
       "Roofing, siding, gutters and storm damage repair for bungalows, two-flats and frame homes on Chicago's north and northwest side. Request an estimate.",
   },
-  heading: "Roofing, Siding & Gutters on Chicago's Northwest Side",
+  heading: "Roofing, Siding & Gutters on Chicago's Northwest Side.",
   intro: [
     "We are based on Chicago's northwest side. The homes around us are mostly brick bungalows, two-flats and older frame houses, many close to a century old.",
     "Those buildings need different roofs on the same block. A bungalow has a low-pitched shingle roof. A two-flat next door often has a flat roof behind a parapet. We plan each job around the building in front of us, not a standard package.",
@@ -108,12 +108,12 @@ const chicago: TownPage = {
     heading: "Chicago Department of Buildings rules for roofs and siding",
     body: [
       "The City of Chicago Department of Buildings says a building permit is not required for repair, recover or replacement of a roof with a pitch of at least 2:12 on a residential building up to four stories. A permit is required for any structural repair and for any work on a low-slope roof. Most two-flat flat roofs fall in that second group, and reroofing permits can go through the city's Express Permit Program, which requires a licensed Illinois roofing contractor.",
-      "Chicago's building code also sets a minimum solar reflectance for new coverings on low-slope roofs, so a replacement flat roof usually means a light, reflective surface. Like-for-like siding replacement on a home up to four stories does not need a building permit, but a dumpster in the street or alley needs a separate permit from the Chicago Department of Transportation. Landmark properties can have different rules. Requirements change, so we confirm them for each project.",
+      "Chicago's building code also sets a minimum solar reflectance for new coverings on low-slope roofs, so a replacement flat roof usually means a light, reflective surface. Like-for-like siding replacement on a home up to four stories does not need a building permit, but a dumpster in the street or alley needs a separate permit from the Chicago Department of Transportation. Landmark properties can have different rules. Requirements can change and vary with project scope, so applicable requirements are reviewed before work begins.",
     ],
   },
   serviceNotes: {
     roofing:
-      "We replace shingle roofs on bungalows and frame houses and low-slope roofs on two-flats, built to Chicago's code for each roof type.",
+      "We repair and replace shingle roofs on bungalows and frame houses, and low-slope roofs on two-flats and commercial buildings in TPO or torch-down modified bitumen, built to Chicago's code for each roof type.",
     siding:
       "On frame houses and the rear walls of brick buildings, we replace worn siding and the trim, soffit and fascia around it.",
     gutters:
@@ -126,7 +126,7 @@ const chicago: TownPage = {
       question:
         "Do I need a permit to replace the roof on my Chicago bungalow?",
       answer:
-        "Usually not. The Department of Buildings does not require a permit to replace a roof with a pitch of at least 2:12 on a residential building up to four stories, as long as there is no structural work. The work still has to meet the Chicago building code. We check the pitch and the rules before we start.",
+        "Usually not. The Department of Buildings does not require a permit to replace a roof with a pitch of at least 2:12 on a residential building up to four stories, as long as there is no structural work. The work still has to meet the Chicago building code. Applicable requirements are reviewed before work begins.",
     },
     {
       question: "What about the flat roof on my two-flat?",
@@ -173,8 +173,9 @@ const parkRidge: TownPage = {
     description:
       "Roofing, siding, gutters and storm repair for Park Ridge Tudors, Georgians, Cape Cods and new builds. Estimates from our Chicago northwest side office.",
   },
-  heading: "Roofing, Siding & Gutters in Park Ridge, IL",
+  heading: "Roofing, Siding & Gutters in Park Ridge, IL.",
   intro: [
+    "Alderline Exteriors provides roofing, siding, gutters, and storm restoration services for residential and commercial properties in Park Ridge, Illinois. Whether you're planning a roof replacement, updating siding, or improving drainage, we focus on careful workmanship, clear recommendations, and a professional project experience.",
     "Park Ridge has one of the widest mixes of house styles near Chicago. A 1920s Tudor Revival can sit a few doors from a wartime Georgian, a postwar Cape Cod and a house finished last year.",
     "Each of those roofs fails in its own way. Steep Tudor gables, plain Georgian hip roofs and Cape Cod dormers all need different flashing, ventilation and gutter layouts. We look at the house you have before we recommend anything.",
   ],
@@ -214,14 +215,14 @@ const parkRidge: TownPage = {
     heading: "Park Ridge permits for roofing and siding",
     body: [
       "Permits in Park Ridge go through the City's Department of Community Preservation and Development. The City says a permit is not required for residential roof replacement, but roofing contractors must be licensed with the City. Siding does require a permit.",
-      "Applications are filed online through the City's Civic Access Portal. The City notes reviews take up to two weeks, and that two weeks is standard during its busy season from May through September, so we build that into siding schedules. Requirements change, so we confirm them for each project.",
+      "Applications are filed online through the City's Civic Access Portal. The City notes reviews take up to two weeks, and that two weeks is standard during its busy season from May through September, so we build that into siding schedules. Requirements can change and vary with project scope, so applicable requirements are reviewed before work begins.",
     ],
   },
   serviceNotes: {
     roofing:
-      "We replace and repair roofs on Park Ridge Tudors, Georgians and Cape Cods, with extra attention to valleys, chimneys and dormer flashing.",
+      "We replace and repair roofs on Park Ridge Tudors, Georgians and Cape Cods, with extra attention to valleys, chimneys and dormer flashing. Flat sections on additions, garages and commercial buildings get TPO or torch-down modified bitumen.",
     siding:
-      "Siding work in Park Ridge needs a City permit, and we plan the schedule around the City's review time.",
+      "Siding work in Park Ridge needs a City permit, so schedules account for the City's review time.",
     gutters:
       "For houses under mature trees, we size seamless gutters and downspouts to handle heavy leaf and seed load.",
     "storm-damage-restoration":
@@ -231,7 +232,7 @@ const parkRidge: TownPage = {
     {
       question: "Does Park Ridge require a permit for a new roof?",
       answer:
-        "According to the City of Park Ridge, a permit is not required for a residential roof replacement, but the roofing contractor must be licensed with the City. Structural changes are a different matter. We confirm the current rules before every job.",
+        "According to the City of Park Ridge, a permit is not required for a residential roof replacement, but the roofing contractor must be licensed with the City. Structural changes are a different matter. Applicable requirements are reviewed before work begins.",
     },
     {
       question: "Can you match the look of an older Park Ridge home?",
@@ -241,7 +242,7 @@ const parkRidge: TownPage = {
     {
       question: "How long does a siding permit take in Park Ridge?",
       answer:
-        "The City says permit reviews take up to two weeks, and two weeks is standard from May through September. We file early and plan the start date around it.",
+        "The City says permit reviews take up to two weeks, and two weeks is standard from May through September. Start dates are planned around that review time.",
     },
   ],
   nearby: ["des-plaines-il", "norridge-il", "chicago-il"],
@@ -280,7 +281,7 @@ const desPlaines: TownPage = {
     description:
       "Roofing, siding, gutters and storm repair for Des Plaines ranches and split-levels, built to the City's roofing rules. Request an estimate from Alderline.",
   },
-  heading: "Roofing, Siding & Gutters in Des Plaines, IL",
+  heading: "Roofing, Siding & Gutters in Des Plaines, IL.",
   intro: [
     "Most Des Plaines neighborhoods filled in after World War II. Many homes are ranches, raised ranches and split-levels, with older houses closer to downtown.",
     "Des Plaines is also a river town. Water management matters here more than in most suburbs, and gutters and downspouts are part of that, even though they cannot stop a river flood.",
@@ -321,24 +322,24 @@ const desPlaines: TownPage = {
     heading: "Des Plaines roofing permit rules",
     body: [
       "The City of Des Plaines Community and Economic Development Department handles building permits, and applications are filed online. Its roofing guide says general repairs to 25 percent or less of a roof within 12 months do not need a permit. Work on 25 percent or more does.",
-      "The same guide spells out what the City expects on a permitted roof: self-adhering ice and water shield at the gutter edges and in valleys, removal of existing roofing where there are already two or more layers, and minimum attic ventilation. We build to those rules. For siding and gutter work, requirements change, so we confirm them for each project.",
+      "The same guide spells out what the City expects on a permitted roof: self-adhering ice and water shield at the gutter edges and in valleys, removal of existing roofing where there are already two or more layers, and minimum attic ventilation. Permitted roofing work is planned to meet those requirements. Requirements for siding and gutter work can vary with project scope, so they are reviewed before work begins.",
     ],
   },
   serviceNotes: {
     roofing:
-      "Our Des Plaines roof replacements follow the City's roofing guide, including tear-off where layers have built up and ice and water shield at the eaves and valleys.",
+      "Our Des Plaines shingle replacements are planned to the City's roofing guide, including tear-off where layers have built up and ice and water shield at the eaves and valleys. Flat and low-slope roofs on commercial and mixed-use buildings use TPO or torch-down modified bitumen.",
     siding:
       "We replace worn siding on ranches and split-levels and seal the joints where siding meets brick.",
     gutters:
       "We lay out seamless gutters and downspouts for long ranch eaves so water discharges well away from the foundation.",
     "storm-damage-restoration":
-      "After wind or hail, we inspect the roof, siding and gutters, provide a photo report, and can be on site when your adjuster inspects to point out the damage we documented.",
+      "After wind or hail, we assess the roof, siding and gutters, document visible damage with photos, and provide a written estimate for any repairs.",
   },
   faqs: [
     {
       question: "When do I need a roofing permit in Des Plaines?",
       answer:
-        "The City's roofing guide says repairs covering 25 percent or less of the roof in a 12-month period do not need a permit. Anything at or above 25 percent, including a full replacement, does. We handle the permit for roofing jobs that need one.",
+        "The City's roofing guide says repairs covering 25 percent or less of the roof in a 12-month period do not need a permit. Anything at or above 25 percent, including a full replacement, does. When a permit is required for our work, we typically obtain it, and the written estimate confirms it.",
     },
     {
       question: "Can you put new shingles over my old ones?",
@@ -384,7 +385,7 @@ const skokie: TownPage = {
     description:
       "Roofing, siding, gutters and storm damage repair for Skokie's postwar brick homes and older bungalows. Inspections, photos and written estimates.",
   },
-  heading: "Roofing, Siding & Gutters in Skokie, IL",
+  heading: "Roofing, Siding & Gutters in Skokie, IL.",
   intro: [
     "Skokie was laid out for growth in the 1920s, then built out fast after World War II. Skokie's centennial history counts 124 new homes built in 1945 and 1,554 in 1954 alone.",
     "That means a lot of Skokie houses are close in age, built in a short window, and reaching the same points in their life together. Roofs, gutters and trim installed in the same decade tend to need attention in the same decade.",
@@ -425,18 +426,18 @@ const skokie: TownPage = {
     heading: "Skokie permit rules for roofs, siding and gutters",
     body: [
       "The Village of Skokie says a replacement roof does not require a permit, including tear-offs. It also lists installing siding, gutters or downspouts among work that does not need a permit. A permit is required if the size or structure of the roof changes.",
-      "The Village advises homeowners to verify that the State of Illinois has licensed their roofing contractor. Questions go to the Building & Inspection Services Division in the Community Development Department. Requirements change, so we confirm them for each project.",
+      "The Village advises homeowners to verify that the State of Illinois has licensed their roofing contractor. Questions go to the Building & Inspection Services Division in the Community Development Department. Requirements can change and vary with project scope, so applicable requirements are reviewed before work begins.",
     ],
   },
   serviceNotes: {
     roofing:
-      "We replace and repair roofs on Skokie's brick bungalows, ranches and Georgians, including chimney flashing and vent upgrades.",
+      "We replace and repair roofs on Skokie's brick bungalows, ranches and Georgians, including chimney flashing and vent upgrades, and flat roofs on garages and commercial buildings in TPO or torch-down modified bitumen.",
     siding:
       "On Skokie brick homes, siding work is often limited to gables, dormers and additions, and we price it that way.",
     gutters:
       "We replace older gutters with seamless gutters sized to the roof, and repair or rewrap the fascia behind them.",
     "storm-damage-restoration":
-      "After a hail or wind storm, we inspect the roof, gutters, siding and windows, and give you a photo report so you can decide whether to contact your insurance carrier.",
+      "After a hail or wind storm, we inspect the roof, gutters and siding, and give you a photo report so you can decide whether to contact your insurance carrier.",
   },
   faqs: [
     {
@@ -447,7 +448,7 @@ const skokie: TownPage = {
     {
       question: "Do siding or gutters need a permit in Skokie?",
       answer:
-        "The Village lists installing siding, gutters or downspouts as work that does not need a permit. We still confirm the current rules before each job.",
+        "The Village lists installing siding, gutters or downspouts as work that does not need a permit. Requirements can change, so they are reviewed before work begins.",
     },
     {
       question: "My house is brick. Do I still need siding work?",
@@ -485,9 +486,9 @@ const norridge: TownPage = {
   seo: {
     title: "Roofing, Siding & Gutters in Norridge, IL | Alderline",
     description:
-      "Roofing, siding, gutters and storm repair for Norridge brick ranches and Georgians, with Village roof permits handled. Request an estimate from Alderline.",
+      "Roofing, siding, gutters and storm repair for Norridge brick ranches and Georgians, built to Village requirements. Request an estimate from Alderline.",
   },
-  heading: "Roofing, Siding & Gutters in Norridge, IL",
+  heading: "Roofing, Siding & Gutters in Norridge, IL.",
   intro: [
     "Norridge and Harwood Heights form a small island of suburbs surrounded by Chicago's northwest side. Norridge was incorporated in 1948, and most of its homes were built on former farmland in the late 1940s and 1950s.",
     "With more than 4,900 homes in about two square miles, Norridge is compact and consistent. Many houses share the same basic build, and many are now due for a second or third roof, new gutters and fresh trim.",
@@ -528,24 +529,24 @@ const norridge: TownPage = {
     heading: "Norridge Building Department permits",
     body: [
       "Permits in Norridge are handled by the Village's Building Department. The Village has a dedicated Roof Permit Application, and for contractor work it asks for a copy of the contract with the application.",
-      "Under a Village update dated June 19, 2024, residential siding, soffits and windows are on the list of work that no longer requires a permit. The Village does not list gutters either way, so we check. Requirements change, so we confirm them for each project.",
+      "Under a Village update dated June 19, 2024, residential siding, soffits and windows are on the list of work that no longer requires a permit. The Village does not list gutters either way, so that should be confirmed before work begins. Requirements can change and vary with project scope, so applicable requirements are reviewed before work begins.",
     ],
   },
   serviceNotes: {
     roofing:
-      "We file the Village's roof permit application and replace roofs on Norridge ranches and Georgians, including vent upgrades for shallow attics.",
+      "We replace roofs on Norridge ranches and Georgians, including vent upgrades for shallow attics, and flat roofs on garages and commercial buildings in TPO or torch-down modified bitumen.",
     siding:
       "Most Norridge siding work is on gables, dormers, additions and soffits, and the Village does not require a permit for residential siding or soffits.",
     gutters:
       "We replace old gutters with seamless gutters sized for long ranch eaves and repair the fascia behind them first.",
     "storm-damage-restoration":
-      "After a wind or hail storm, we inspect, document the damage with photos and a written report, and can be on site when your adjuster visits to show what we found.",
+      "After a wind or hail storm, we assess the exterior, document visible damage with photos and written observations, and explain the repair options.",
   },
   faqs: [
     {
       question: "Do I need a permit for a new roof in Norridge?",
       answer:
-        "Norridge has its own Roof Permit Application, and we file it for roofing jobs that need one. We confirm current requirements with the Building Department before work starts.",
+        "Norridge has its own Roof Permit Application for roofing work that needs one. Current requirements should be confirmed with the Village's Building Department before work starts, and when a permit is required for our work, we typically obtain it, as confirmed in the written estimate.",
     },
     {
       question: "Is Norridge part of Chicago?",

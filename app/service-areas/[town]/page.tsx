@@ -5,6 +5,7 @@ import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr"
 
 import { coreServices, site } from "@/lib/content/site"
 import { getTown, towns } from "@/lib/content/towns"
+import { coverage } from "@/lib/content/service-areas"
 import { projectsByTown } from "@/lib/content/projects"
 import { publishedReviews } from "@/lib/content/reviews"
 import { serviceSchema } from "@/lib/schema"
@@ -162,6 +163,42 @@ export default async function TownPage({
             </li>
           ))}
         </ul>
+      </section>
+
+      {/* Residential and commercial coverage */}
+      <section className="border-t border-line bg-surface">
+        <div className="shell grid gap-10 py-16 md:py-20 lg:grid-cols-[0.9fr_1.3fr] lg:gap-20">
+          <SectionHeading
+            eyebrow={`Properties in ${town.name}`}
+            title={coverage.heading}
+          />
+          <div data-reveal className="grid gap-8 sm:grid-cols-2">
+            {(
+              [
+                ["Residential", coverage.residential],
+                ["Commercial", coverage.commercial],
+              ] as const
+            ).map(([label, items]) => (
+              <div key={label}>
+                <p className="eyebrow text-[11px] text-brand-ink">{label}</p>
+                <ul className="mt-4 space-y-2.5">
+                  {items.map((item) => (
+                    <li
+                      key={item}
+                      className="relative pl-5 text-[17px] leading-snug text-ink-2"
+                    >
+                      <span
+                        aria-hidden
+                        className="absolute top-[0.6em] left-0 h-px w-2.5 bg-brand"
+                      />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       {townProjects.length > 0 ? (

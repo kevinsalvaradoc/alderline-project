@@ -26,6 +26,12 @@ export type ImageKey =
   | "evening"
   | "dormer"
   | "estate"
+  | "stormDamage"
+  | "gutterDetail"
+  | "gutterHome"
+  | "sidingVinyl"
+  | "sidingFiberCement"
+  | "flatParapet"
 
 export type ImageAsset = {
   src: string
@@ -57,6 +63,8 @@ export type ContentSection = {
   heading: string
   body: string[]
   points?: Point[]
+  /** Optional photograph shown with the section */
+  image?: ImageKey
 }
 
 export type ServicePage = {
@@ -66,26 +74,85 @@ export type ServicePage = {
   /** Short name used in nav, breadcrumbs and route stops */
   name: string
   seo: Seo
+  /** Short description for service cards (e.g. on the Roofing hub) */
+  cardSummary?: string
   hero: {
     heading: string
     intro: string
     image: ImageKey
   }
-  /** 3 to 5 short scope items shown as stops on the page's line */
+  /** 3 to 5 short scope items shown as tags in the hero */
   stops: string[]
+  /** Visible label before the hero tags, e.g. "Pitched-roof replacement includes:" */
+  stopsLabel?: string
   sections: ContentSection[]
   /** Options and materials, shown as a numbered spec list */
   materials?: {
+    eyebrow?: string
     heading: string
     intro: string
     items: Point[]
   }
   /** What the homeowner gets out of it, specific to this service */
   benefits?: Point[]
+  /**
+   * Side-by-side options with equal emphasis (e.g. siding materials, flat
+   * roof systems): photo, description and key points for each
+   */
+  options?: {
+    eyebrow: string
+    heading: string
+    intro: string
+    items: {
+      title: string
+      text: string
+      image?: ImageKey
+      points?: string[]
+    }[]
+    /** Short closing note under the cards */
+    note?: string
+  }
+  /** Property types served, shown beside the options and materials */
+  applications?: {
+    residential: string[]
+    commercial: string[]
+    note?: string
+    /** Column labels, default ["Residential", "Commercial"] */
+    labels?: [string, string]
+  }
   /** What Alderline does differently on this kind of job */
   difference?: Point[]
   process?: Point[]
   faqs: Faq[]
+  /** FAQ section heading, when it should differ from the default */
+  faqTitle?: string
+  /** Closing band copy, when it should differ from the default */
+  cta?: { title: string; text: string }
+  /** Process section heading, when it should differ from the default */
+  processHeading?: { title: string; lead: string }
+  /** Storm Damage & Restoration only: the extra sections of that page */
+  storm?: StormSections
+}
+
+/** Sections specific to the Storm Damage & Restoration page */
+export type StormSections = {
+  damageTypes: { heading: string; lead: string; items: Point[] }
+  assessment: {
+    heading: string
+    body: string
+    items: Point[]
+    /** Honest limit of a visual assessment */
+    note: string
+  }
+  documentation: {
+    heading: string
+    body: string
+    items: Point[]
+    /** Who decides coverage. Shown apart from Alderline's own services. */
+    decisions: Point
+  }
+  afterStorm: { heading: string; steps: Point[] }
+  repairOrReplace: { heading: string; body: string }
 }
 
 export type TownSlug =
@@ -173,7 +240,13 @@ export type Article = {
   published: string
   updated?: string
   readingMinutes: number
-  topic: "Roofing" | "Siding" | "Gutters" | "Storm damage"
+  topic:
+    | "Roofing"
+    | "Flat Roofing"
+    | "Siding"
+    | "Gutters"
+    | "Storm Damage"
+    | "Exterior Maintenance"
   body: ArticleBlock[]
   /** Internal links shown after the article */
   related: { name: string; href: string }[]

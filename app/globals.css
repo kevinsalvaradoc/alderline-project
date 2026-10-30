@@ -87,7 +87,7 @@
   --night-2: #0e1d3b;
   --night-line: #1d3157;
   --on-night: #eef3fb;
-  --on-night-2: #aab6cc;
+  --on-night-2: #b9c4d8;
 
   /* Logo blue: actions, accents, rules */
   --brand: #2880f8;
@@ -680,4 +680,9 @@ html.intro-on .intro {
 /* The mobile menu carries its own actions */
 html[data-menu="open"] .mobile-cta-bar {
   display: none;
+}
+
+/* Inline content links switch to the light logo blue on navy bands */
+.on-night .content-link {
+  color: var(--brand-light);
 }

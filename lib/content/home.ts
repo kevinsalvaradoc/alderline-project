@@ -3,27 +3,27 @@ export const home = {
   seo: {
     title: "Roofing, Siding & Gutters in Chicago | Alderline Exteriors",
     description:
-      "Roof replacement, roof repair, flat roofing, siding, seamless gutters and storm damage restoration for Chicago and nearby suburbs. Written estimates, clean job sites.",
+      "Roofing, siding and gutters for residential and commercial properties in Chicago and nearby suburbs: shingle and flat roofing (TPO, modified bitumen), siding, seamless gutters and storm restoration.",
   },
   hero: {
     eyebrow: "Chicago & surrounding suburbs",
     /** Each entry is one line of the H1; lines rise in sequence */
     lines: ["Roofing, Siding & Gutters.", "Built to a Higher Standard."],
     intro:
-      "Alderline Exteriors provides roofing, siding, gutters and storm restoration for homes across Chicago and the nearby suburbs. Careful workmanship, attention to detail and clear communication, from the first inspection to the final walkthrough.",
+      "Alderline Exteriors provides roofing, siding, and gutter solutions for residential and commercial properties across Chicago's north and northwest side and nearby suburbs. From shingle and flat roofing systems to siding and drainage, we focus on careful workmanship, clear communication, and the details that matter.",
     image: "hero",
   },
   services: {
     eyebrow: "Our services",
     heading: "Complete exterior solutions.",
-    lead: "Roof replacements and repairs, flat roofs, siding, seamless gutters and storm restoration, planned and built by one team so every edge and transition fits.",
+    lead: "Thoughtful roofing, siding, and gutter solutions for residential and commercial properties, with careful planning and attention to every detail.",
   },
   standard: {
     eyebrow: "The Alderline Standard",
     heading: "A better experience from start to finish.",
     lead: "Good results start long before installation. Every project gets careful planning, clear communication, professional execution and real attention to the details.",
     quote:
-      "Alderline was created with the goal of building an exterior company that homeowners can rely on for clear communication, quality workmanship, transparency, and a professional experience from the initial inspection through completion.",
+      "Alderline Exteriors was founded on a simple belief: property owners deserve clear communication, honest recommendations, careful workmanship, and a professional experience from the first inspection to the final walkthrough.",
   },
   process: {
     eyebrow: "How a project runs",
@@ -32,13 +32,25 @@ export const home = {
   },
   craft: {
     eyebrow: "In the details",
-    heading: "The parts you never see decide how long a roof lasts.",
-    text: "Most leaks start at the edges and transitions, not in the middle of a slope. Ice and water protection at the eaves and valleys, flashing at every wall and chimney, balanced ventilation, and drip edge that sends water into the gutters. We treat those details as the job, not the extras.",
+    heading: "The Details Behind the Finish Make All the Difference.",
+    text: "A well-built exterior is about more than what you see. Proper roof protection, moisture management, siding installation, and drainage all contribute to how a property performs over time. At Alderline, we pay attention to the details that help each system work as intended.",
     points: [
-      "Ice and water protection at eaves and valleys",
-      "New flashing at chimneys, walls and vents",
-      "Balanced intake and exhaust ventilation",
-      "Roof edge, gutters and siding planned together",
+      {
+        title: "Roofing Protection",
+        text: "Proper flashing, underlayment, ventilation, and roof transitions help protect the structure beneath the surface.",
+      },
+      {
+        title: "Siding & Moisture Control",
+        text: "Weather barriers, flashing details, and careful installation help manage moisture and protect exterior walls.",
+      },
+      {
+        title: "Gutter & Drainage Systems",
+        text: "Proper sizing, slope, and downspout placement help manage runoff and direct water away from the building.",
+      },
+      {
+        title: "Connected Exterior Systems",
+        text: "Roofing, siding, and gutters work together. Thoughtful transitions between these systems help create a more complete exterior.",
+      },
     ],
   },
   projects: {
@@ -53,15 +65,19 @@ export const home = {
   },
   reviews: {
     eyebrow: "What our clients say",
-    heading: "Trusted by homeowners across Chicago.",
+    heading: "Trusted by property owners across Chicago.",
   },
   areas: {
     eyebrow: "Where we work",
     heading: "Chicago's north and northwest side, and the suburbs next door.",
-    lead: "Based on Chicago's northwest side, close enough to inspect quickly and to come back when you need us.",
+    lead: "Chicago's north and northwest side, Park Ridge, Norridge, Skokie, Des Plaines and nearby suburbs, close enough to inspect quickly and to come back when you need us.",
   },
   resources: {
-    eyebrow: "Homeowner guides",
-    heading: "Know what you are buying before anyone climbs a ladder.",
+    eyebrow: "Exterior Insights",
+    heading: "Know More. Plan With Confidence.",
+    lead: "Practical guidance on roofing, siding, gutters, and exterior maintenance to help residential and commercial property owners make informed decisions.",
+  },
+  cta: {
+    text: "Whether you're planning a roof replacement, updating your siding, improving drainage, or addressing storm damage, Alderline Exteriors is ready to discuss your project and help you understand the next steps.",
   },
 } as const

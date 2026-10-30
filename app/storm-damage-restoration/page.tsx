@@ -2,7 +2,7 @@ import { notFound } from "next/navigation"
 
 import { getServicePage } from "@/lib/content/services"
 import { pageMetadata } from "@/lib/seo"
-import { ServiceView } from "@/components/site/service-view"
+import { StormView } from "@/components/site/storm-view"
 
 const page = getServicePage("storm-damage-restoration")
 
@@ -12,5 +12,5 @@ export const metadata = page
 
 export default function StormDamageRestorationPage() {
   if (!page) notFound()
-  return <ServiceView page={page} />
+  return <StormView page={page} />
 }

@@ -3,6 +3,23 @@ import "server-only"
 import { site } from "@/lib/content/site"
 import type { Lead } from "./validate"
 
+/** Submission time as Chicago local time, e.g. "Oct 30, 2026, 2:14 PM CDT" */
+const chicagoTime = (iso: string) =>
+  new Date(iso).toLocaleString("en-US", {
+    timeZone: "America/Chicago",
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZoneName: "short",
+  } as Intl.DateTimeFormatOptions)
+
+const serviceLine = (lead: Lead) =>
+  [
+    lead.services.join(", "),
+    lead.roofType ? `(roofing: ${lead.roofType})` : "",
+  ]
+    .filter(Boolean)
+    .join(" ")
+
 /**
  * Creates the lead in Roofr (brief 7.3). The endpoint and payload are
  * confirmed in week 1; if the client's plan has no API access, swap this for
@@ -21,11 +38,13 @@ async function createRoofrLead(lead: Lead) {
     body: JSON.stringify({
       name: lead.name,
       phone: lead.phone,
-      email: lead.email || undefined,
+      email: lead.email,
       address: lead.address,
-      service: lead.service,
+      service: serviceLine(lead),
       notes: [
+        lead.propertyType ? `Property: ${lead.propertyType}` : "",
         lead.contactBy ? `Prefers: ${lead.contactBy}` : "",
+        `Submitted: ${chicagoTime(lead.submittedAt)}`,
         lead.message,
       ]
         .filter(Boolean)
@@ -47,10 +66,12 @@ async function sendAlert(lead: Lead, roofrError: string | null) {
   const rows: [string, string][] = [
     ["Name", lead.name],
     ["Phone", lead.phone],
-    ["Email", lead.email || "(none)"],
+    ["Email", lead.email],
+    ["Property location", lead.address],
+    ["Property type", lead.propertyType || "(not given)"],
+    ["Services", serviceLine(lead)],
     ["Prefers", lead.contactBy || "(no preference)"],
-    ["Address", lead.address],
-    ["Service", lead.service],
+    ["Submitted", chicagoTime(lead.submittedAt)],
     ["Message", lead.message || "(none)"],
     ["Landing page", lead.landingPage],
     [
@@ -80,7 +101,7 @@ async function sendAlert(lead: Lead, roofrError: string | null) {
         `Alderline Website <leads@${new URL(site.url).hostname}>`,
       to: [process.env.LEAD_ALERT_TO ?? site.email],
       ...(lead.email ? { reply_to: lead.email } : {}),
-      subject: `${roofrError ? "[Roofr failed] " : ""}New estimate request: ${lead.service}, ${lead.name}`,
+      subject: `${roofrError ? "[Roofr failed] " : ""}New estimate request: ${lead.services.join(", ")}, ${lead.name}`,
       html,
     }),
     signal: AbortSignal.timeout(8000),

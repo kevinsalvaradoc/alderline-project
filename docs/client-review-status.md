@@ -199,3 +199,18 @@ At launch we will do the following:
 
 Thank you,
 Malik
+
+## Assumptions we made to finish the pages (please confirm)
+
+To keep the pages complete, we went ahead with these assumptions. Each can be changed in one place if anything is different.
+
+1. **Siding materials:** you install vinyl and fiber cement siding.
+2. **Gutters:**
+   - seamless aluminum gutters in 5-inch and 6-inch sizes, with a choice of colors
+   - standard and larger-capacity downspouts
+   - gutter guards
+   - gutter repairs
+   - commercial gutter systems on suitable projects
+3. **Roof replacement timing:** most single-family shingle replacements take about one to three days, depending on size, weather and decking repairs.
+4. **Permits:** when a permit is required for our work, Alderline typically obtains it, and the written estimate confirms this.
+5. **Photos:** still needed from you. Please send real photos of TPO and torch-down roofs, siding and gutter work, and any storm damage repairs.

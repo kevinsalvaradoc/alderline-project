@@ -23,9 +23,17 @@ export async function POST(request: NextRequest) {
   const isJson = request.headers
     .get("content-type")
     ?.includes("application/json")
-  const body: Record<string, unknown> = isJson
-    ? await request.json().catch(() => ({}))
-    : Object.fromEntries(await request.formData())
+  let body: Record<string, unknown> = {}
+  if (isJson) {
+    body = await request.json().catch(() => ({}))
+  } else {
+    // Without JavaScript the form posts form-data; keep every checked service
+    const form = await request.formData().catch(() => null)
+    if (form) {
+      body = Object.fromEntries(form)
+      body.services = form.getAll("services")
+    }
+  }
 
   const respond = (status: number, data: object, redirectTo: string) =>
     isJson

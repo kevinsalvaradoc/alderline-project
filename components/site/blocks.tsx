@@ -179,12 +179,18 @@ export function Breadcrumbs({
 export function ScopeLine({
   stops,
   onNight,
+  label,
 }: {
   stops: string[]
   onNight?: boolean
+  /** Visible lead-in, e.g. "Pitched-roof replacement includes:" */
+  label?: string
 }) {
-  return (
-    <ul aria-label="What this covers" className="flex flex-wrap gap-2">
+  const list = (
+    <ul
+      aria-label={label ?? "What this covers"}
+      className="flex flex-wrap gap-2"
+    >
       {stops.map((s) => (
         <li
           key={s}
@@ -199,6 +205,20 @@ export function ScopeLine({
         </li>
       ))}
     </ul>
+  )
+  if (!label) return list
+  return (
+    <div>
+      <p
+        className={cn(
+          "mb-3 text-[13px]",
+          onNight ? "text-on-night-2" : "text-ink-3"
+        )}
+      >
+        {label}
+      </p>
+      {list}
+    </div>
   )
 }
 
@@ -249,6 +269,7 @@ export function PageHero({
   intro,
   image,
   stops,
+  stopsLabel,
   position,
   service,
   aside,
@@ -261,6 +282,7 @@ export function PageHero({
   intro: string
   image?: ImageKey
   stops?: string[]
+  stopsLabel?: string
   position: string
   service?: ServiceId
   aside?: React.ReactNode
@@ -309,7 +331,7 @@ export function PageHero({
               className="hero-fade mt-7"
               style={{ "--i": 3 } as React.CSSProperties}
             >
-              <ScopeLine stops={stops} onNight />
+              <ScopeLine stops={stops} label={stopsLabel} onNight />
             </div>
           ) : null}
           {actions ? (
@@ -435,7 +457,7 @@ export function NumberedPoints({
           <h3 className="mt-3 text-lg font-semibold">{p.title}</h3>
           <p
             className={cn(
-              "mt-2 max-w-[48ch] leading-relaxed",
+              "mt-2 max-w-[48ch] text-[17px] leading-relaxed",
               onNight ? "text-on-night-2" : "text-ink-2"
             )}
           >
@@ -475,7 +497,7 @@ export function PointList({
             className="absolute top-[0.8em] left-0 h-px w-4 bg-brand"
           />
           <h3 className="font-semibold text-ink">{p.title}</h3>
-          <p className="mt-1.5 max-w-[56ch] leading-relaxed text-ink-2">
+          <p className="mt-1.5 max-w-[56ch] text-[17px] leading-relaxed text-ink-2">
             <Text>{p.text}</Text>
           </p>
         </li>
@@ -551,7 +573,7 @@ export function ProcessLine({
 
 export function FaqList({
   faqs,
-  title = "Questions homeowners ask",
+  title = "Common questions",
   eyebrow = "FAQ",
 }: {
   faqs: Faq[]

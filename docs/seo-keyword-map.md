@@ -12,7 +12,7 @@ Volumes are not included yet: no keyword tool account is connected. Before launc
 | `/roofing` | roofing company Chicago | roofer Chicago, residential roofing Chicago | 3 roofing sub-pages, towns |
 | `/roofing/roof-replacement` | roof replacement Chicago | new roof Chicago, asphalt shingle roof replacement, reroof Chicago | cost guide, repair, towns |
 | `/roofing/roof-repair` | roof repair Chicago | roof leak repair Chicago, flashing repair, emergency roof repair | storm page, replacement |
-| `/roofing/flat-roofing` | flat roof repair Chicago | flat roof replacement, two-flat roof, modified bitumen / TPO / EPDM Chicago | shingle vs flat guide, Chicago town page |
+| `/roofing/flat-roofing` | flat roof repair Chicago | flat roof replacement, two-flat roof, TPO / modified bitumen Chicago | shingle vs flat guide, Chicago town page |
 | `/siding` | siding replacement Chicago | siding installation, vinyl siding, fiber cement siding Chicago | gutters, roofing |
 | `/gutters` | seamless gutters Chicago | gutter replacement, gutter installation, gutter guards Chicago | roofing, siding |
 | `/storm-damage-restoration` | storm damage roof repair Chicago | hail damage roof inspection, wind damage repair | storm guide, roof repair |

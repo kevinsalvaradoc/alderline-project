@@ -1,8 +1,8 @@
 import Link from "next/link"
-import { ArrowUpRight, SealCheck } from "@phosphor-icons/react/dist/ssr"
+import { ArrowRight, ArrowUpRight, SealCheck } from "@phosphor-icons/react/dist/ssr"
 
 import { about } from "@/lib/content/pages"
-import { coreServices, projectProcess, site } from "@/lib/content/site"
+import { site } from "@/lib/content/site"
 import { publishedReviews } from "@/lib/content/reviews"
 import { pageMetadata } from "@/lib/seo"
 import {
@@ -50,29 +50,16 @@ export default function AboutPage() {
       />
 
       {/* Story */}
-      <section className="shell grid gap-14 py-24 md:py-32 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-20">
+      <section className="shell grid gap-14 py-20 md:py-28 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-20">
         <div>
-          <SectionHeading eyebrow="Our story" title="One team for the whole exterior." />
-          <Paragraphs
-            items={about.story}
-            className="mt-8 max-w-[60ch] text-lg leading-relaxed text-ink-2 [&>p:first-child]:font-display [&>p:first-child]:text-[1.45rem] [&>p:first-child]:leading-snug [&>p:first-child]:text-ink"
+          <SectionHeading
+            eyebrow={about.story.eyebrow}
+            title={about.story.heading}
           />
-          <ul data-reveal-stagger className="mt-10 border-t border-line">
-            {coreServices.map((s) => (
-              <li key={s.id}>
-                <Link
-                  href={s.href}
-                  className="group flex min-h-14 items-center justify-between border-b border-line text-[17px] transition-colors hover:text-brand-ink"
-                >
-                  {s.name}
-                  <ArrowUpRight
-                    aria-hidden
-                    className="size-4 text-brand-ink transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <Paragraphs
+            items={about.story.body}
+            className="mt-8 max-w-[60ch] text-lg leading-relaxed text-ink-2 [&>p:first-child]:font-display [&>p:first-child]:text-[1.4rem] [&>p:first-child]:leading-snug [&>p:first-child]:text-ink"
+          />
         </div>
         <Photo
           image="roofReplacement"
@@ -82,50 +69,90 @@ export default function AboutPage() {
         />
       </section>
 
+      {/* One exterior, coordinated */}
+      <section className="border-t border-line bg-surface">
+        <div className="shell grid gap-14 py-20 md:py-28 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-20">
+          <Photo
+            image="flatRoofing"
+            sizes="(min-width: 1024px) 45vw, 100vw"
+            className="order-last aspect-[4/3] lg:order-first"
+            reveal
+          />
+          <div>
+            <SectionHeading
+              eyebrow={about.coordinated.eyebrow}
+              title={about.coordinated.heading}
+            />
+            <Paragraphs
+              items={about.coordinated.body}
+              className="mt-7 max-w-[60ch] text-[17px] leading-relaxed text-ink-2"
+            />
+            <p data-reveal className="eyebrow mt-10 text-[11px] text-brand-ink">
+              Residential &amp; commercial
+            </p>
+            <ul data-reveal-stagger className="mt-4 grid border-t border-line sm:grid-cols-2 sm:gap-x-8">
+              {about.coordinated.capabilities.map((c) => (
+                <li key={c.name}>
+                  <Link
+                    href={c.href}
+                    className="group flex min-h-12 items-center justify-between gap-3 border-b border-line text-[16px] transition-colors hover:text-brand-ink"
+                  >
+                    {c.name}
+                    <ArrowUpRight
+                      aria-hidden
+                      className="size-4 shrink-0 text-brand-ink transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Values */}
+      <section className="shell py-20 md:py-28">
+        <SectionHeading
+          center
+          eyebrow={about.values.eyebrow}
+          title={about.values.heading}
+        />
+        <div className="mt-12">
+          <StandardPillars
+            items={about.values.items}
+            icons={["handshake", "talk", "ruler", "broom"]}
+          />
+        </div>
+      </section>
+
       {/* Mission */}
       <section className="on-night bg-night text-on-night">
-        <figure className="shell py-24 md:py-36">
-          <div data-reveal>
-            <Eyebrow onNight>Why Alderline exists</Eyebrow>
-          </div>
+        <figure className="shell py-20 md:py-28">
+          <Eyebrow onNight>Our mission</Eyebrow>
           <blockquote
             data-scrub-text
-            className="mt-8 max-w-[28ch] font-display text-[2rem] leading-[1.18] md:text-[3.2rem]"
+            className="mt-8 max-w-[34ch] font-display text-[1.8rem] leading-[1.22] md:text-[2.6rem]"
           >
-            &ldquo;{site.mission}&rdquo;
+            &ldquo;{about.mission}&rdquo;
           </blockquote>
         </figure>
       </section>
 
-      {/* The Alderline Standard */}
-      <section className="shell py-24 md:py-32">
-        <SectionHeading
-          center
-          eyebrow={about.standard.eyebrow}
-          title={about.standard.heading}
-          lead={about.standard.lead}
-        />
-        <div className="mt-16">
-          <StandardPillars />
-        </div>
-      </section>
-
-      {/* Process */}
-      <section className="border-t border-line bg-surface">
-        <div className="shell grid gap-16 py-24 md:py-32 lg:grid-cols-[0.9fr_1.4fr] lg:gap-20">
+      {/* Approach */}
+      <section className="bg-surface">
+        <div className="shell grid gap-16 py-20 md:py-28 lg:grid-cols-[0.9fr_1.4fr] lg:gap-20">
           <SectionHeading
-            eyebrow="Our process"
-            title="From consultation to final walkthrough."
-            lead="Inspection, photos and a written estimate first. Property protected, sites cleaned daily, and a walkthrough together at the end."
+            eyebrow={about.approach.eyebrow}
+            title={about.approach.heading}
             className="lg:sticky lg:top-36 lg:self-start"
           />
-          <ProcessLine steps={projectProcess} />
+          <ProcessLine steps={about.approach.steps} />
         </div>
       </section>
 
       {/* Credentials: only what is verified */}
       {credentials.length ? (
-        <section className="shell grid gap-12 py-24 md:py-32 lg:grid-cols-[0.9fr_1.4fr] lg:gap-20">
+        <section className="shell grid gap-12 py-20 md:py-28 lg:grid-cols-[0.9fr_1.4fr] lg:gap-20">
           <SectionHeading
             eyebrow={about.credentials.eyebrow}
             title={about.credentials.heading}
@@ -148,14 +175,34 @@ export default function AboutPage() {
 
       {reviews.length ? (
         <section className="border-t border-line">
-          <div className="shell py-24 md:py-32">
-            <SectionHeading center eyebrow="What our clients say" title="Trusted by homeowners across Chicago." />
+          <div className="shell py-20 md:py-28">
+            <SectionHeading center eyebrow="What our clients say" title="Trusted by property owners across Chicago." />
             <Testimonials reviews={reviews} className="mt-14" />
           </div>
         </section>
       ) : null}
 
-      <CtaBand position="about_final" />
+      {/* Where we work */}
+      <section className="border-t border-line">
+        <div className="shell flex flex-col gap-6 py-14 md:flex-row md:items-center md:justify-between md:gap-12">
+          <p data-reveal className="max-w-[70ch] text-[17px] leading-relaxed text-ink-2">
+            {about.areas}
+          </p>
+          <Link
+            data-reveal
+            href="/service-areas"
+            className="group inline-flex shrink-0 items-center gap-2 text-[15px] font-medium text-brand-ink"
+          >
+            Our service areas
+            <ArrowRight
+              aria-hidden
+              className="size-4 transition-transform duration-500 group-hover:translate-x-1"
+            />
+          </Link>
+        </div>
+      </section>
+
+      <CtaBand position="about_final" text={about.cta.text} />
     </>
   )
 }

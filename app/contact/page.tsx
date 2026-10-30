@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { Suspense } from "react"
 import {
   Clock,
@@ -46,9 +47,19 @@ export default function ContactPage() {
     {
       icon: MapPin,
       label: "Service area",
-      value: site.address.public
-        ? `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`
-        : site.serviceAreaText,
+      value: (
+        <>
+          {site.address.public
+            ? `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`
+            : contact.serviceArea}{" "}
+          <Link
+            href="/service-areas"
+            className="mt-2 block text-[15px] font-medium text-brand-ink underline decoration-current/30 underline-offset-4"
+          >
+            See our service areas
+          </Link>
+        </>
+      ),
     },
   ]
 
@@ -72,11 +83,10 @@ export default function ContactPage() {
             className="scroll-mt-28 rounded-xs border border-line bg-surface p-6 sm:p-10 md:p-12"
           >
             <h2 className="font-display text-[2rem] leading-tight md:text-[2.4rem]">
-              Tell us about your home.
+              {contact.form.heading}
             </h2>
-            <p className="mt-3 max-w-[52ch] leading-relaxed text-ink-2">
-              It takes about a minute. We reply with next steps and a time to
-              inspect.
+            <p className="mt-3 max-w-[56ch] text-[17px] leading-relaxed text-ink-2">
+              {contact.form.text}
             </p>
             <div className="mt-10">
               <Suspense>

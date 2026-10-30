@@ -39,8 +39,9 @@ export function SiteFooter() {
         <div className="max-w-sm">
           <Logo variant="reverse" className="h-16" />
           <p className="mt-7 text-[15px] leading-relaxed text-on-night-2">
-            Roofing, siding, gutters and storm restoration, coordinated by one
-            team on Chicago&apos;s northwest side.
+            Roofing, siding, gutters, and storm restoration for residential and
+            commercial properties across Chicago&apos;s north and northwest side
+            and surrounding suburbs.
           </p>
           <dl className="mt-8 space-y-3 text-[15px]">
             <div>

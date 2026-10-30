@@ -28,7 +28,7 @@ A premium, architectural exterior company rather than a typical contractor (clie
 
 - Illinois roofing license number (225 ILCS 335/5) must appear in the footer of every page; pending. Site does not go live without it.
 - Insurance wording (815 ILCS 513): we inspect, document with photos and a written report, and do the repair. Never "we handle your claim", never imply filing, negotiating, deciding coverage or covering a deductible.
-- Windows, tuckpointing and interior restoration appear only inside Storm Damage & Restoration, never as standalone services. Nav must allow a Windows page later.
+- Storm Damage & Restoration covers roofing, siding and gutters for residential and commercial properties. Windows, tuckpointing and interior repairs are not advertised unless the client confirms them (client, Oct 2026). Nav must allow a Windows page later.
 - Reviews, testimonials, featured projects, before/after, credentials and warranty sections are all data-gated: they render only when real, verified data exists. Reviews page stays noindex and unlinked until then.
 - Pending from client: hours, warranty terms, siding materials, flat roof systems, final 10 towns (5 confirmed: Chicago NW side, Park Ridge, Des Plaines, Skokie, Norridge), whether the street address is public, owner story, Roofr pricing, license number.
 - US English.

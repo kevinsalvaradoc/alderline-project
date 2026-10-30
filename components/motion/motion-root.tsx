@@ -382,8 +382,8 @@ function buildScene(doc: Document) {
         const next = panels[i + 1]
         if (!next) return
         gsap.to(panel.firstElementChild ?? panel, {
-          scale: 0.92,
-          opacity: 0.35,
+          // Scale only: fading the receding card made its text hard to read
+          scale: 0.94,
           ease: "none",
           scrollTrigger: {
             trigger: next,

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr"
 
 import { articles, getArticle } from "@/lib/content/articles"
+import { insights } from "@/lib/content/pages"
 import type { ArticleBlock } from "@/lib/content/types"
 import { articleSchema } from "@/lib/schema"
 import { pageMetadata } from "@/lib/seo"
@@ -92,7 +93,7 @@ export default async function ArticlePage({
           <Breadcrumbs
             onNight
             items={[
-              { name: "Resources", path: "/resources" },
+              { name: "Exterior Insights", path: "/resources" },
               { name: a.title, path: `/resources/${a.slug}` },
             ]}
           />
@@ -153,14 +154,18 @@ export default async function ArticlePage({
           <div className="shell py-20 md:py-28">
             <SectionHeading
               eyebrow="Keep reading"
-              title="More homeowner guides."
+              title="More exterior insights."
             />
             <ArticleCards articles={more} className="mt-12" />
           </div>
         </section>
       ) : null}
 
-      <CtaBand position={`article_${a.slug}`} />
+      <CtaBand
+        position={`article_${a.slug}`}
+        title={insights.articleCta.title}
+        text={insights.articleCta.text}
+      />
       <JsonLd data={articleSchema(a)} />
     </>
   )

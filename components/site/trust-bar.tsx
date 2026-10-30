@@ -1,4 +1,5 @@
 import {
+  Buildings,
   ChatsCircle,
   FileText,
   MapPin,
@@ -15,6 +16,7 @@ const icons = {
   doc: FileText,
   shield: ShieldCheck,
   pin: MapPin,
+  building: Buildings,
 }
 
 /** Four true statements under the hero. No badges we cannot back up. */

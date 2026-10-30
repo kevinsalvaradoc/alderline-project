@@ -32,9 +32,11 @@ export function ArticleCards({
             <h3 className="mt-3 font-display text-[1.6rem] leading-[1.15] text-balance transition-colors group-hover:text-brand-ink">
               {a.title}
             </h3>
-            <p className="mt-3 leading-relaxed text-ink-2">{a.excerpt}</p>
+            <p className="mt-3 text-[17px] leading-relaxed text-ink-2">
+              {a.excerpt}
+            </p>
             <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium">
-              Read the guide
+              Read more
               <ArrowRight
                 aria-hidden
                 className="size-4 text-brand-ink transition-transform duration-500 group-hover:translate-x-1"

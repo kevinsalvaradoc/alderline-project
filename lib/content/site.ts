@@ -59,44 +59,39 @@ export const site = {
  * is added automatically once the license number and insurance are confirmed.
  */
 export function trustPoints() {
-  const points = [
-    { icon: "craft", label: "Quality craftsmanship" },
-    { icon: "talk", label: "Transparent communication" },
-    { icon: "doc", label: "Photo-documented estimates" },
-  ] as { icon: "craft" | "talk" | "doc" | "shield" | "pin"; label: string }[]
-  if (site.licenseNumber && site.credentials.insured) {
-    points.push({ icon: "shield", label: "Licensed & insured" })
-  } else {
-    points.push({ icon: "pin", label: "Based on Chicago's northwest side" })
-  }
-  return points
+  return [
+    { icon: "craft", label: "Careful workmanship" },
+    { icon: "talk", label: "Clear communication" },
+    { icon: "building", label: "Residential & commercial" },
+    { icon: "pin", label: "Chicago & surrounding suburbs" },
+  ] as { icon: "craft" | "talk" | "doc" | "shield" | "pin" | "building"; label: string }[]
 }
 
 /** How every project runs, from first call to final walkthrough (brief 5) */
 export const projectProcess = [
   {
-    title: "Consultation",
-    text: "A call or visit to understand what you are seeing, what you want, and when.",
+    title: "Initial Consultation",
+    text: "We discuss the property, what you are seeing, and the work you are considering.",
   },
   {
-    title: "Inspection and photos",
-    text: "We inspect the roof, walls, gutters and edges, and photograph what we find.",
+    title: "Inspection & Assessment",
+    text: "We evaluate accessible roofing, siding and gutter conditions and photograph what we find.",
   },
   {
-    title: "Written estimate",
-    text: "Clear findings and a line-by-line estimate. If a repair will do, we say so.",
+    title: "Written Estimate",
+    text: "Clear findings and a written estimate outlining the recommended scope of work.",
   },
   {
-    title: "Installation",
-    text: "Materials staged neatly, property protected, and updates as the work moves.",
+    title: "Planning & Installation",
+    text: "Materials and scheduling are coordinated, and the approved work is completed with care.",
   },
   {
-    title: "Daily cleanup",
-    text: "Debris cleared every day and the yard swept for nails at the end.",
+    title: "Cleanup & Quality Review",
+    text: "We clean the work area and check the completed work against the approved scope.",
   },
   {
-    title: "Final walkthrough",
-    text: "We walk the finished work with you and follow up after it is done.",
+    title: "Final Walkthrough",
+    text: "We walk the finished work with you and answer any remaining questions.",
   },
 ] as const
 
@@ -108,7 +103,7 @@ export const values = [
   },
   {
     title: "Honest recommendations",
-    text: "What your home needs, not what costs the most. If a repair will do, we say so.",
+    text: "What the property needs, not what costs the most. If a repair will do, we say so.",
   },
   {
     title: "Estimates and documentation",
@@ -120,7 +115,7 @@ export const values = [
   },
   {
     title: "Clean job sites",
-    text: "Materials staged neatly and debris cleared, so your home and yard are left the way we found them.",
+    text: "Materials staged neatly and debris cleared, so the property is left the way we found it.",
   },
   {
     title: "Follow-up throughout",
@@ -133,25 +128,28 @@ export const coreServices = [
     id: "roofing",
     name: "Roofing",
     href: "/roofing",
-    summary: "Replacement, repair, asphalt shingles and flat roofing systems.",
+    summary:
+      "Residential and commercial roof installation, replacement, and repair, including asphalt shingles, TPO, and torch-down modified bitumen roofing systems.",
   },
   {
     id: "siding",
     name: "Siding",
     href: "/siding",
-    summary: "Siding replacement and new installation, matched to your home.",
+    summary:
+      "Siding installation, replacement, and repair with a focus on weather protection, careful detailing, and a clean, lasting finish.",
   },
   {
     id: "gutters",
     name: "Gutters",
     href: "/gutters",
     summary:
-      "Seamless gutter replacement and installation, sized for your roof.",
+      "Seamless gutters, downspouts, and drainage solutions designed to manage water and help protect your property's exterior.",
   },
   {
     id: "storm-damage-restoration",
     name: "Storm Damage & Restoration",
     href: "/storm-damage-restoration",
-    summary: "Inspection, photo documentation and repair after hail and wind.",
+    summary:
+      "Exterior inspections, damage assessments, and restoration services following wind, hail, and severe weather.",
   },
 ] as const

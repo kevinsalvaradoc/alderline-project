@@ -47,5 +47,6 @@ export function pageMetadata({
 
 /** Strips [client placeholder] fragments so they never reach meta tags or schema. */
 export function stripPending(text: string) {
+  text = text.replace(/\{([^}]+)\}\(\/[^)]*\)/g, "$1")
   return text.replace(/\s*\[[^\]]*\]\s*/g, " ").trim()
 }

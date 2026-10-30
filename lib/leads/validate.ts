@@ -3,7 +3,20 @@ export const SERVICE_OPTIONS = [
   "Siding",
   "Gutters",
   "Storm Damage & Restoration",
+  "Other / Not Sure",
 ] as const
+
+/** Shown only when Roofing is selected */
+export const ROOF_OPTIONS = [
+  "Roof Replacement",
+  "Roof Repair",
+  "Flat Roofing",
+  "Not Sure",
+] as const
+
+export const PROPERTY_OPTIONS = ["Residential", "Commercial"] as const
+
+export const CONTACT_OPTIONS = ["Phone call", "Text message", "Email"] as const
 
 /** Maps the ?service= id used by page CTAs to a form option */
 export const SERVICE_BY_ID: Record<string, (typeof SERVICE_OPTIONS)[number]> = {
@@ -13,16 +26,18 @@ export const SERVICE_BY_ID: Record<string, (typeof SERVICE_OPTIONS)[number]> = {
   "storm-damage-restoration": "Storm Damage & Restoration",
 }
 
-export const CONTACT_OPTIONS = ["Call", "Text", "Email"] as const
-
 export type Lead = {
   name: string
   phone: string
   email: string
-  contactBy: (typeof CONTACT_OPTIONS)[number] | ""
   address: string
-  service: (typeof SERVICE_OPTIONS)[number]
+  propertyType: (typeof PROPERTY_OPTIONS)[number] | ""
+  services: (typeof SERVICE_OPTIONS)[number][]
+  roofType: (typeof ROOF_OPTIONS)[number] | ""
   message: string
+  contactBy: (typeof CONTACT_OPTIONS)[number] | ""
+  /** ISO timestamp, set on the server */
+  submittedAt: string
   landingPage: string
   utmSource: string
   utmMedium: string
@@ -31,23 +46,48 @@ export type Lead = {
 }
 
 export type FieldErrors = Partial<
-  Record<"name" | "phone" | "email" | "address" | "service" | "message", string>
+  Record<
+    "name" | "phone" | "email" | "address" | "services" | "message",
+    string
+  >
 >
 
 const str = (v: unknown, max = 500) =>
   typeof v === "string" ? v.trim().slice(0, max) : ""
 
+const list = (v: unknown) =>
+  (Array.isArray(v) ? v : v === undefined || v === "" ? [] : [v]).map((x) =>
+    str(x, 60)
+  )
+
 export function parseLead(
   input: Record<string, unknown>
 ): { ok: true; lead: Lead } | { ok: false; errors: FieldErrors } {
-  const lead = {
+  const services = list(input.services).filter((s) =>
+    (SERVICE_OPTIONS as readonly string[]).includes(s)
+  ) as Lead["services"]
+  const roofType = str(input.roofType, 40)
+  const propertyType = str(input.propertyType, 20)
+  const contactBy = str(input.contactBy, 20)
+  const lead: Lead = {
     name: str(input.name, 120),
     phone: str(input.phone, 40),
     email: str(input.email, 160),
-    contactBy: str(input.contactBy, 10) as Lead["contactBy"],
     address: str(input.address, 200),
-    service: str(input.service, 60) as Lead["service"],
+    propertyType: (PROPERTY_OPTIONS as readonly string[]).includes(propertyType)
+      ? (propertyType as Lead["propertyType"])
+      : "",
+    services,
+    roofType:
+      services.includes("Roofing") &&
+      (ROOF_OPTIONS as readonly string[]).includes(roofType)
+        ? (roofType as Lead["roofType"])
+        : "",
     message: str(input.message, 2000),
+    contactBy: (CONTACT_OPTIONS as readonly string[]).includes(contactBy)
+      ? (contactBy as Lead["contactBy"])
+      : "",
+    submittedAt: new Date().toISOString(),
     landingPage: str(input.landingPage, 300),
     utmSource: str(input.utmSource, 100),
     utmMedium: str(input.utmMedium, 100),
@@ -55,19 +95,15 @@ export function parseLead(
     referrer: str(input.referrer, 300),
   }
   const errors: FieldErrors = {}
-  if (lead.name.length < 2) errors.name = "Enter your name."
+  if (lead.name.length < 2) errors.name = "Enter your full name."
   const digits = lead.phone.replace(/\D/g, "")
   if (digits.length < 10 || digits.length > 11)
     errors.phone = "Enter a 10-digit phone number, including the area code."
-  if (lead.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email))
-    errors.email = "Check the email address, or leave it blank."
-  if (lead.contactBy && !CONTACT_OPTIONS.includes(lead.contactBy))
-    lead.contactBy = ""
-  if (lead.contactBy === "Email" && !lead.email)
-    errors.email = "Add an email address so we can reply by email."
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email))
+    errors.email = "Enter a valid email address."
   if (lead.address.length < 5)
-    errors.address = "Enter the street address of the property."
-  if (!SERVICE_OPTIONS.includes(lead.service))
-    errors.service = "Choose the service you need."
+    errors.address = "Enter the property address or ZIP code."
+  if (lead.services.length === 0)
+    errors.services = "Choose at least one service, or Other / Not Sure."
   return Object.keys(errors).length ? { ok: false, errors } : { ok: true, lead }
 }

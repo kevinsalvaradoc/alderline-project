@@ -153,7 +153,7 @@ export default function HomePage() {
               className="absolute -right-3 -bottom-8 hidden w-[46%] overflow-hidden rounded-xs border-4 border-night md:block lg:-right-10"
             >
               <Photo
-                image="gutters"
+                image="gutterDetail"
                 sizes="22vw"
                 className="aspect-[4/3] rounded-none"
               />
@@ -177,22 +177,29 @@ export default function HomePage() {
             >
               {home.craft.points.map((p, i) => (
                 <li
-                  key={p}
+                  key={p.title}
                   className="flex gap-4 border-t border-night-line py-5 pr-4"
                 >
                   <span className="font-display text-brand-light tabular">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="text-[15px] leading-snug">{p}</span>
+                  <span>
+                    <span className="block text-[16px] font-semibold">
+                      {p.title}
+                    </span>
+                    <span className="mt-1.5 block text-[15px] leading-relaxed text-on-night-2">
+                      {p.text}
+                    </span>
+                  </span>
                 </li>
               ))}
             </ul>
             <Link
               data-reveal
-              href="/roofing/roof-replacement"
+              href="#services"
               className="group mt-10 inline-flex items-center gap-2 text-[15px] font-medium text-brand-light"
             >
-              How we replace a roof
+              Our roofing, siding and gutter services
               <ArrowRight
                 aria-hidden
                 className="size-4 transition-transform duration-500 group-hover:translate-x-1"
@@ -360,6 +367,7 @@ export default function HomePage() {
             <SectionHeading
               eyebrow={home.resources.eyebrow}
               title={home.resources.heading}
+              lead={home.resources.lead}
             />
             <Link
               data-reveal
@@ -377,7 +385,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <CtaBand position="home_final" />
+      <CtaBand position="home_final" text={home.cta.text} />
     </>
   )
 }

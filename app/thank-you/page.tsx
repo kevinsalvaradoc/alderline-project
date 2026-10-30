@@ -31,14 +31,14 @@ export default function ThankYouPage() {
             <Eyebrow onNight>Request received</Eyebrow>
           </div>
           <HeroTitle
-            lines={["Thank you. We have your request."]}
-            className="mt-6 max-w-[16ch] font-display text-[2.8rem] leading-[1.03] md:text-[4.6rem]"
+            lines={[contact.thanks.heading]}
+            className="mt-6 max-w-[22ch] font-display text-[2.6rem] leading-[1.05] md:text-[4rem]"
           />
           <p
             className="hero-fade mt-7 max-w-[52ch] text-lg leading-relaxed text-on-night-2"
             style={{ "--i": 2 } as React.CSSProperties}
           >
-            We will be in touch shortly. If it is urgent, call{" "}
+            {contact.thanks.text} If it is urgent, call{" "}
             <a
               href={site.phone.href}
               className="font-semibold text-on-night tabular underline decoration-brand-light underline-offset-4"

@@ -6,7 +6,7 @@ export const contentType = ogContentType
 
 export default async function Image() {
   return ogImage({
-    eyebrow: "Homeowner guides",
-    title: "Know what you are buying.",
+    eyebrow: "Exterior Insights",
+    title: "Know More. Plan With Confidence.",
   })
 }

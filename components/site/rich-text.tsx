@@ -1,17 +1,33 @@
+import Link from "next/link"
 import { Fragment } from "react"
 
 import { cn } from "@/lib/utils"
 
+const LINK = /^\{([^}]+)\}\((\/[^)]*)\)$/
+
 /**
- * Renders text and highlights [client placeholders] so nobody mistakes them
- * for final copy on the preview link.
+ * Renders content text. Two inline conventions:
+ * - {label}(/path) becomes an internal link, e.g. {Flat Roofing}(/roofing/flat-roofing)
+ * - [text] is a client placeholder, highlighted so nobody mistakes it for
+ *   final copy on the preview link
  */
 export function Text({ children }: { children: string }) {
-  const parts = children.split(/(\[[^\]]+\])/g)
+  const parts = children.split(/(\{[^}]+\}\(\/[^)]*\)|\[[^\]]+\])/g)
   return (
     <>
-      {parts.map((part, i) =>
-        part.startsWith("[") && part.endsWith("]") ? (
+      {parts.map((part, i) => {
+        const link = part.match(LINK)
+        if (link)
+          return (
+            <Link
+              key={i}
+              href={link[2]}
+              className="content-link font-medium text-brand-ink underline decoration-current/30 underline-offset-4 transition-colors hover:decoration-current"
+            >
+              {link[1]}
+            </Link>
+          )
+        return part.startsWith("[") && part.endsWith("]") ? (
           <mark
             key={i}
             title="Waiting on client input"
@@ -22,7 +38,7 @@ export function Text({ children }: { children: string }) {
         ) : (
           <Fragment key={i}>{part}</Fragment>
         )
-      )}
+      })}
     </>
   )
 }
