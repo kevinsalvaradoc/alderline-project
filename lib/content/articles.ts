@@ -114,13 +114,13 @@ export const articles: Article[] = [
     seo: {
       title: "Shingle Roofs vs. Flat Roofs in Chicago | Alderline Exteriors",
       description:
-        "How pitched shingle roofs and flat roofs differ, where TPO and torch-down modified bitumen fit on residential and commercial buildings, and what to check on each.",
+        "How pitched shingle roofs and flat roofs differ, where TPO, EPDM and torch-down modified bitumen fit on residential and commercial buildings, and what to check on each.",
     },
     excerpt:
       "Plenty of Chicago homes have both: a pitched shingle roof up front and a flat section over the back. They fail in different ways.",
     image: "flatRoofing",
     published: "2026-10-27",
-    updated: "2026-10-30",
+    updated: "2026-11-01",
     readingMinutes: 6,
     topic: "Flat Roofing",
     body: [
@@ -144,12 +144,17 @@ export const articles: Article[] = [
       { type: "h2", text: "Flat roofs: holding a continuous membrane" },
       {
         type: "p",
-        text: "A flat or low-slope roof cannot rely on overlap and gravity alone. It needs a continuous waterproof membrane and enough slope to move water to drains, scuppers or gutters. Two common systems are TPO and torch-down modified bitumen.",
+        text: "A flat or low-slope roof cannot rely on overlap and gravity alone. It needs a continuous waterproof membrane and enough slope to move water to drains, scuppers or gutters. Three common systems are TPO, EPDM and torch-down modified bitumen.",
       },
       { type: "h3", text: "TPO" },
       {
         type: "p",
         text: "A single-ply membrane whose seams are heat-welded into a continuous surface. It is common on commercial and low-slope roofs and is available in reflective, light-colored configurations. Penetrations, edges and drainage areas need careful detailing.",
+      },
+      { type: "h3", text: "EPDM" },
+      {
+        type: "p",
+        text: "A single-ply synthetic rubber membrane used on flat and low-slope roofs. It stays flexible through temperature swings. Seams, flashing, edges and penetrations need to be installed according to the system's requirements.",
       },
       { type: "h3", text: "Torch-down modified bitumen" },
       {
@@ -158,7 +163,7 @@ export const articles: Article[] = [
       },
       {
         type: "p",
-        text: "Neither system is always better. The right one depends on the building's design, the existing roof, slope, drainage, foot traffic and how the roof is used.",
+        text: "No system is always better. The right one depends on the building's design, the existing roof, slope, drainage, foot traffic and how the roof is used.",
       },
       {
         type: "list",

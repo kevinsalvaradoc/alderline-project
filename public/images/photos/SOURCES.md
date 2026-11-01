@@ -24,3 +24,6 @@ All images are from Unsplash under the [Unsplash License](https://unsplash.com/l
 | vinyl-lap-siding-window-trim.jpg | https://unsplash.com/photos/oV-pmKKnSTk | Jan Walter Luigi |
 | charcoal-lap-siding-corner-trim.jpg | https://unsplash.com/photos/6Fn_sjVGnCk | Shlok Jethwa |
 | commercial-flat-membrane-roofs-aerial.jpg | https://unsplash.com/photos/Ba_o2rvI5aY | Toni Reed |
+| wood-lap-siding-gable.jpg | https://unsplash.com/photos/jrKHR4WeT5Y | Engin Akyurt |
+| metal-panel-siding.jpg | https://unsplash.com/photos/slz_zkbzAP0 | Peter Beke |
+| stone-veneer-and-siding-home.jpg | https://unsplash.com/photos/ARO5hEGDHzg | Jonathan Neely |

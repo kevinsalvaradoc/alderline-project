@@ -18,8 +18,9 @@ import type { ServicePage } from "./types"
 export const servicePages: ServicePage[] = [
   // ---------------------------------------------------------------- Roofing hub
   // Copy approved by the client (Oct 2026). Residential pitched roofs and
-  // commercial flat roofs. Flat systems: TPO and torch-down modified bitumen
-  // only (no EPDM unless the client confirms it).
+  // commercial flat roofs. Flat systems: TPO, EPDM and torch-down modified
+  // bitumen (EPDM confirmed by the client, Nov 2026), plus roof painting and
+  // coating as an additional service (no specific coating-system claims yet).
   {
     path: "roofing",
     serviceId: "roofing",
@@ -27,15 +28,15 @@ export const servicePages: ServicePage[] = [
     seo: {
       title: "Residential & Commercial Roofing in Chicago | Alderline Exteriors",
       description:
-        "Alderline Exteriors provides residential and commercial roofing services in Chicago, including roof replacement, repairs, TPO, and modified bitumen roofing.",
+        "Alderline Exteriors provides residential and commercial roofing services in Chicago, including roof replacement, repairs, TPO, EPDM, modified bitumen, and roof coatings.",
     },
     hero: {
       heading: "Residential & Commercial Roofing in Chicago",
       intro:
-        "Alderline Exteriors provides roof replacements, repairs, and flat roofing solutions for residential and commercial properties across Chicago's north and northwest side and nearby suburbs. From asphalt shingles to TPO and torch-down modified bitumen systems, we focus on careful installation, clear recommendations, and the details that protect your property.",
+        "Alderline Exteriors provides roof replacements, repairs, and flat roofing solutions for residential and commercial properties across Chicago's north and northwest side and nearby suburbs. From asphalt shingles to TPO, EPDM and torch-down modified bitumen systems, we focus on careful installation, clear recommendations, and the details that protect your property.",
       image: "roofing",
     },
-    stops: ["Inspection", "Repair", "Replacement", "Flat roofs"],
+    stops: ["Inspection", "Repair", "Replacement", "Flat roofs", "Coatings"],
     sections: [
       {
         heading: "Built for Chicago Weather",
@@ -59,8 +60,16 @@ export const servicePages: ServicePage[] = [
           text: "For appropriate flat and low-slope applications: a single-ply membrane with heat-welded seams and a light-colored, reflective surface.",
         },
         {
+          title: "EPDM membrane roofing",
+          text: "A single-ply synthetic rubber membrane for suitable flat and low-slope roofs, flexible through Chicago's temperature swings.",
+        },
+        {
           title: "Torch-down modified bitumen",
           text: "A layered, asphalt-based flat roofing membrane, common on Chicago two-flats, garages and commercial roofs, and well suited to roofs with foot traffic.",
+        },
+        {
+          title: "Roof painting & coatings",
+          text: "Roof painting and coating services for suitable roofs. Whether a coating is appropriate depends on the roof's material and condition, and we confirm that before recommending one.",
         },
         {
           title: "Roof protection details",
@@ -141,7 +150,12 @@ export const servicePages: ServicePage[] = [
       {
         question: "What flat roofing systems do you install?",
         answer:
-          "We install TPO membrane and torch-down modified bitumen systems. The right one depends on the building, the existing roof, foot traffic and drainage. See {Flat Roofing}(/roofing/flat-roofing) for more.",
+          "We install TPO, EPDM and torch-down modified bitumen systems. The right one depends on the building, the existing roof, foot traffic and drainage. See {Flat Roofing}(/roofing/flat-roofing) for more.",
+      },
+      {
+        question: "Do you offer roof painting and coating?",
+        answer:
+          "Yes. We provide roof painting and coating services for suitable roofs. A coating is not right for every roof: it depends on the roofing material, its condition and the goal of the work, so we assess the roof and explain whether a coating makes sense before recommending one.",
       },
       {
         question: "How do I know whether I need a repair or replacement?",
@@ -216,7 +230,7 @@ export const servicePages: ServicePage[] = [
     materials: {
       heading: "A Complete Roof System, Not Just Shingles.",
       intro:
-        "A new pitched, asphalt-shingle roof includes the layers underneath and the details at the edges. We walk you through each one in the estimate. Replacing a flat or low-slope roof? See {Flat Roofing}(/roofing/flat-roofing), where TPO and torch-down modified bitumen systems are explained.",
+        "A new pitched, asphalt-shingle roof includes the layers underneath and the details at the edges. We walk you through each one in the estimate. Replacing a flat or low-slope roof? See {Flat Roofing}(/roofing/flat-roofing), where TPO, EPDM and torch-down modified bitumen systems are explained.",
       items: [
         {
           title: "Ice & Water Protection",
@@ -283,7 +297,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         title: "Planning & Scheduling",
-        text: "We coordinate the project schedule, material selections, and installation requirements.",
+        text: "We coordinate the project schedule, material selections, installation requirements, and any permit the work requires.",
       },
       {
         title: "Removal & Deck Inspection",
@@ -313,7 +327,12 @@ export const servicePages: ServicePage[] = [
       {
         question: "How long does a typical roof replacement take?",
         answer:
-          "Many single-family asphalt shingle replacements take about one to three days, but roof size and complexity, weather, and any decking repairs found during tear-off can change that. We share an expected schedule with your estimate and keep you updated as work progresses.",
+          "A typical residential asphalt shingle roof replacement generally takes approximately one to three days. That is an estimate: larger or more complicated roofs, weather, and unexpected conditions found once the old roofing is removed can affect the timeline. We share an expected schedule with your estimate and keep you updated as work progresses.",
+      },
+      {
+        question: "Do I need a permit for a roof replacement?",
+        answer:
+          "It depends on the municipality and the scope of work. Some communities do not require a permit for a residential roof replacement, while others do, and rules differ for structural work and flat roofs. When a permit is required for our work, Alderline takes care of obtaining it. Our {service area pages}(/service-areas) note the local rules for each community.",
       },
       {
         question: "What happens if damaged roof decking is discovered?",
@@ -323,7 +342,7 @@ export const servicePages: ServicePage[] = [
       {
         question: "Do you replace flat and low-slope roofs?",
         answer:
-          "Yes. Flat and low-slope roofs use different systems from shingle roofs, such as TPO and torch-down modified bitumen. See our {Flat Roofing}(/roofing/flat-roofing) page for how we approach them.",
+          "Yes. Flat and low-slope roofs use different systems from shingle roofs, such as TPO, EPDM and torch-down modified bitumen. See our {Flat Roofing}(/roofing/flat-roofing) page for how we approach them.",
       },
       {
         question: "Do you provide roof replacement for commercial properties?",
@@ -339,7 +358,7 @@ export const servicePages: ServicePage[] = [
 
   // --------------------------------------------------------------- Roof repair
   // Copy approved by the client (Oct 2026). Residential pitched roofs and
-  // commercial flat roofs (TPO, torch-down modified bitumen; no EPDM). Never
+  // commercial flat roofs (TPO, EPDM, torch-down modified bitumen). Never
   // promise every leak can be found or fixed permanently with one repair.
   {
     path: "roofing/roof-repair",
@@ -388,7 +407,7 @@ export const servicePages: ServicePage[] = [
           },
           {
             title: "Flat Roof Membrane Issues",
-            text: "TPO and modified bitumen roofs can develop localized damage, seam problems, flashing wear or drainage concerns.",
+            text: "TPO, EPDM and modified bitumen roofs can develop localized damage, seam problems, flashing wear or drainage concerns.",
           },
         ],
         image: "stormDamage",
@@ -435,6 +454,7 @@ export const servicePages: ServicePage[] = [
       commercial: [
         "Flat and low-slope roof concerns",
         "TPO roofing repairs",
+        "EPDM roofing repairs",
         "Torch-down modified bitumen repairs",
       ],
       note: "We repair roofs on residential and commercial properties. For more on low-slope systems, see {Flat Roofing}(/roofing/flat-roofing).",
@@ -501,9 +521,9 @@ export const servicePages: ServicePage[] = [
           "Yes. We repair asphalt shingle roofs on homes and multi-unit buildings, and flat and low-slope roofs on residential and commercial properties.",
       },
       {
-        question: "Can you repair TPO and modified bitumen roofing?",
+        question: "Can you repair TPO, EPDM and modified bitumen roofing?",
         answer:
-          "Yes. We repair TPO and torch-down modified bitumen roofs, including seam problems, membrane damage and flashing at penetrations and edges. See {Flat Roofing}(/roofing/flat-roofing) for more on these systems.",
+          "Yes. We repair TPO, EPDM and torch-down modified bitumen roofs, including seam problems, membrane damage and flashing at penetrations and edges. See {Flat Roofing}(/roofing/flat-roofing) for more on these systems.",
       },
       {
         question: "What causes roof leaks around flashing and vents?",
@@ -528,8 +548,8 @@ export const servicePages: ServicePage[] = [
   },
 
   // -------------------------------------------------------------- Flat roofing
-  // Copy approved by the client (Oct 2026). Systems: TPO and torch-down
-  // modified bitumen only (no EPDM unless confirmed). Neither system is
+  // Copy approved by the client (Oct 2026). Systems: TPO, EPDM and torch-down
+  // modified bitumen (EPDM confirmed Nov 2026); roof coatings offered. Neither system is
   // presented as always better. No lifespan, price or timeline guarantees.
   // No system photos until real ones exist (no accurate stock was found).
   {
@@ -537,25 +557,25 @@ export const servicePages: ServicePage[] = [
     serviceId: "roofing",
     name: "Flat Roofing",
     cardSummary:
-      "Residential and commercial flat roofing solutions, including TPO membrane and torch-down modified bitumen systems.",
+      "Residential and commercial flat roofing solutions, including TPO, EPDM and torch-down modified bitumen systems, plus roof coatings.",
     seo: {
-      title: "Flat Roofing Chicago | TPO & Modified Bitumen | Alderline",
+      title: "Flat Roofing Chicago | TPO, EPDM & Modified Bitumen | Alderline",
       description:
-        "Residential and commercial flat roofing in Chicago. Alderline Exteriors offers TPO, torch-down modified bitumen, flat roof repairs, and replacements.",
+        "Residential and commercial flat roofing in Chicago. Alderline Exteriors offers TPO, EPDM, torch-down modified bitumen, roof coatings, flat roof repairs, and replacements.",
     },
     hero: {
       heading: "Flat Roofing for Residential & Commercial Properties in Chicago.",
       intro:
-        "Alderline Exteriors provides flat and low-slope roofing solutions for residential and commercial properties throughout Chicago's north and northwest side and nearby suburbs. Specializing in TPO and torch-down modified bitumen roofing systems, we focus on proper installation, drainage, flashing, and the details that contribute to long-term roof performance.",
+        "Alderline Exteriors provides flat and low-slope roofing solutions for residential and commercial properties throughout Chicago's north and northwest side and nearby suburbs. Specializing in TPO, EPDM and torch-down modified bitumen roofing systems, we focus on proper installation, drainage, flashing, and the details that contribute to long-term roof performance.",
       image: "flatRoofing",
     },
-    stops: ["TPO", "Torch-down modified bitumen", "Drainage", "Flashing", "Repairs"],
+    stops: ["TPO", "EPDM", "Torch-down modified bitumen", "Coatings", "Repairs"],
     sections: [
       {
         heading: "Flat roofing for every kind of building.",
         body: [
           "From Chicago two-flats, garages and additions to retail, mixed-use and small office buildings, flat and low-slope roofs share the same priorities: water that drains, seams that hold and flashing that is detailed properly.",
-          "We install, repair and replace TPO and torch-down modified bitumen roofing systems, and recommend one based on the building rather than a single product for every roof.",
+          "We install, repair and replace TPO, EPDM and torch-down modified bitumen roofing systems, and recommend one based on the building rather than a single product for every roof. We also provide roof painting and coating for suitable roofs, after confirming a coating suits the roof's material and condition.",
         ],
         image: "flatParapet",
       },
@@ -600,7 +620,7 @@ export const servicePages: ServicePage[] = [
       eyebrow: "Our flat roofing systems",
       heading: "Understanding Your Flat Roofing Options.",
       intro:
-        "We specialize in two flat roofing systems. Neither is always better than the other: the right one depends on the property's design, existing conditions, roof slope, intended use and project requirements.",
+        "We specialize in three flat roofing systems. None is always better than the others: the right one depends on the property's design, existing conditions, roof slope, intended use and project requirements.",
       items: [
         {
           title: "TPO Roofing",
@@ -611,6 +631,17 @@ export const servicePages: ServicePage[] = [
             "Commonly used on commercial and low-slope roofs",
             "Available in reflective membrane configurations",
             "Requires appropriate detailing around penetrations, edges and drainage areas",
+          ],
+        },
+        {
+          title: "EPDM Roofing",
+          text: "EPDM is a single-ply synthetic rubber roofing membrane used on flat and low-slope roofs. It remains flexible through temperature changes, and its seams, flashing, edges and penetrations require careful installation according to the system's requirements.",
+          points: [
+            "Single-ply synthetic rubber membrane",
+            "Remains flexible through temperature swings",
+            "Seams joined with the system's specified tapes or adhesives",
+            "Used on residential and commercial low-slope roofs",
+            "Requires careful detailing at penetrations, edges and drainage",
           ],
         },
         {
@@ -712,14 +743,14 @@ export const servicePages: ServicePage[] = [
     faqs: [
       {
         question:
-          "What is the difference between TPO and torch-down modified bitumen roofing?",
+          "What is the difference between TPO, EPDM and torch-down modified bitumen roofing?",
         answer:
-          "TPO is a single-ply membrane joined with heat-welded seams, often in a reflective, light-colored configuration. Torch-down modified bitumen uses heat-applied, asphalt-based membranes, usually installed in layers. Both are used on flat and low-slope roofs; they differ in materials, installation method and how they are detailed.",
+          "TPO is a single-ply membrane joined with heat-welded seams, often in a reflective, light-colored configuration. EPDM is a single-ply synthetic rubber membrane that stays flexible through temperature changes. Torch-down modified bitumen uses heat-applied, asphalt-based membranes, usually installed in layers. All three are used on flat and low-slope roofs; they differ in materials, installation method and how they are detailed.",
       },
       {
         question: "Which flat roofing system is right for my property?",
         answer:
-          "It depends on the building's design, the existing roof, slope, drainage, foot traffic and how the roof is used. We assess the roof and explain why we recommend one system over the other for your building.",
+          "It depends on the building's design, the existing roof, slope, drainage, foot traffic and how the roof is used. We assess the roof and explain why we recommend one system over the others for your building.",
       },
       {
         question: "Do you install commercial flat roofs?",
@@ -747,6 +778,11 @@ export const servicePages: ServicePage[] = [
           "Cost depends on the roof's size, the system selected, insulation and drainage work, the condition of the deck, flashing details and access. After an assessment we provide a written estimate before any work begins.",
       },
       {
+        question: "Do you offer flat roof coatings?",
+        answer:
+          "Yes. We provide roof painting and coating services for suitable roofs. Whether a coating is appropriate depends on the existing roofing material and its condition, so we assess the roof before recommending one.",
+      },
+      {
         question: "What maintenance does a flat roof require?",
         answer:
           "Keep drains, scuppers and gutters clear, especially in fall, and have the roof looked at periodically and after major storms. Watch for standing water, damaged membrane and loose flashing, and address small problems before they spread.",
@@ -754,14 +790,14 @@ export const servicePages: ServicePage[] = [
     ],
     cta: {
       title: "Let\u2019s Talk About Your Flat Roofing Project.",
-      text: "Whether you're considering a TPO installation, a torch-down modified bitumen system, or repairs to an existing flat roof, Alderline Exteriors can help you evaluate your options and plan the next steps.",
+      text: "Whether you're considering a TPO or EPDM installation, a torch-down modified bitumen system, a roof coating, or repairs to an existing flat roof, Alderline Exteriors can help you evaluate your options and plan the next steps.",
     },
   },
 
   // -------------------------------------------------------------------- Siding
-  // Copy approved by the client (Oct 2026). Materials: vinyl and fiber cement
-  // (ASSUMED offered, Oct 30 2026; confirm with client). No manufacturer
-  // certifications, no
+  // Copy approved by the client (Oct 2026). Materials confirmed Nov 2026:
+  // vinyl, fiber cement, wood, metal, and stone and brick veneer. No
+  // manufacturer certifications, no
   // lifespan or "eliminates moisture" claims.
   {
     path: "siding",
@@ -837,7 +873,7 @@ export const servicePages: ServicePage[] = [
       eyebrow: "Siding materials",
       heading: "Siding options for your property.",
       intro:
-        "The right material depends on the building, its architectural style, budget and how much upkeep you want. We review the options with you before the estimate.",
+        "We install vinyl, fiber cement, wood and metal siding, and stone and brick veneer. The right material depends on the building, its architectural style, budget and how much upkeep you want, and we review the options with you before the estimate.",
       items: [
         {
           title: "Vinyl Siding",
@@ -848,6 +884,21 @@ export const servicePages: ServicePage[] = [
           title: "Fiber Cement Siding",
           text: "Fiber cement siding provides a durable exterior cladding option with a refined architectural appearance. Proper fastening, clearances, flashing, and finishing details are essential.",
           image: "sidingFiberCement",
+        },
+        {
+          title: "Wood Siding",
+          text: "Wood siding offers a natural, traditional appearance and can be painted or stained. Proper finishing, clearances and periodic maintenance help it perform well over time.",
+          image: "sidingWood",
+        },
+        {
+          title: "Metal Siding",
+          text: "Metal siding panels give residential and commercial exteriors a clean, contemporary look. Correct fastening, trim and flashing details are essential.",
+          image: "sidingMetal",
+        },
+        {
+          title: "Stone & Brick Veneer",
+          text: "Stone and brick veneer add texture and a substantial appearance to facades and accent walls. Moisture management behind the veneer, flashing and drainage details are essential.",
+          image: "sidingStone",
         },
       ],
     },
@@ -962,7 +1013,7 @@ export const servicePages: ServicePage[] = [
       {
         question: "What siding materials does Alderline install?",
         answer:
-          "We work with vinyl and fiber cement siding. The right choice depends on the building, its style, budget and maintenance preferences, and we review the options with you during the estimate.",
+          "We install vinyl, fiber cement, wood and metal siding, as well as stone and brick veneer. The right choice depends on the building, its style, budget and maintenance preferences, and we review the options with you during the estimate.",
       },
       {
         question: "Do you provide siding services for commercial buildings?",
@@ -997,11 +1048,9 @@ export const servicePages: ServicePage[] = [
   },
 
   // ------------------------------------------------------------------- Gutters
-  // Copy approved by the client (Oct 2026). ASSUMED offering (Oct 30 2026,
-  // confirm with client): seamless aluminum gutters in 5- and 6-inch, color
-  // choices, standard and larger downspouts, gutter guards, repairs and
-  // commercial systems. To withdraw an item, remove it from `options` and the
-  // FAQs below. Never promise that gutters alone fix foundation, basement or
+  // Copy approved by the client (Oct 2026). Offering confirmed Nov 2026:
+  // seamless aluminum gutters in 5- and 6-inch, color choices, standard and
+  // larger downspouts, gutter guards, repairs and commercial systems. Never promise that gutters alone fix foundation, basement or
   // flooding problems.
   {
     path: "gutters",
@@ -1321,7 +1370,7 @@ export const servicePages: ServicePage[] = [
       ],
       commercial: [
         "Commercial roofing systems",
-        "TPO and modified bitumen flat roofs",
+        "TPO, EPDM and modified bitumen flat roofs",
         "Commercial siding where applicable",
         "Exterior drainage components",
       ],
@@ -1493,7 +1542,7 @@ export const servicePages: ServicePage[] = [
       {
         question: "Do you provide storm restoration for commercial properties?",
         answer:
-          "Yes. Along with homes and multi-unit residential buildings, we assess and restore storm-related damage on commercial roofing systems, including TPO and modified bitumen flat roofs, and on commercial siding and drainage components where applicable.",
+          "Yes. Along with homes and multi-unit residential buildings, we assess and restore storm-related damage on commercial roofing systems, including TPO, EPDM and modified bitumen flat roofs, and on commercial siding and drainage components where applicable.",
       },
       {
         question:

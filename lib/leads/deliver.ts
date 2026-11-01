@@ -5,12 +5,16 @@ import type { Lead } from "./validate"
 
 /** Submission time as Chicago local time, e.g. "Oct 30, 2026, 2:14 PM CDT" */
 const chicagoTime = (iso: string) =>
+  // dateStyle/timeStyle cannot be combined with timeZoneName, so use fields
   new Date(iso).toLocaleString("en-US", {
     timeZone: "America/Chicago",
-    dateStyle: "medium",
-    timeStyle: "short",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
     timeZoneName: "short",
-  } as Intl.DateTimeFormatOptions)
+  })
 
 const serviceLine = (lead: Lead) =>
   [
@@ -110,31 +114,54 @@ async function sendAlert(lead: Lead, roofrError: string | null) {
 }
 
 /**
- * Roofr first, then the alert either way. A lead is only lost if both fail,
- * and then it is still written to the server log.
+ * Delivery rules:
+ * - Roofr (lead management) runs only when its API keys are set.
+ * - The email alert to the business inbox always runs, with one retry.
+ * - The visitor sees success only if the lead reached at least one
+ *   destination. If everything fails, the form shows an error with the phone
+ *   number, and the full lead is written to the server log so it is never
+ *   silently lost.
  */
 export async function deliverLead(lead: Lead) {
+  const roofrConfigured = Boolean(
+    process.env.ROOFR_API_URL && process.env.ROOFR_API_KEY
+  )
   // Local development before any accounts exist: log instead of sending
   if (
     process.env.NODE_ENV !== "production" &&
-    !process.env.ROOFR_API_KEY &&
+    !roofrConfigured &&
     !process.env.RESEND_API_KEY
   ) {
     console.info("[lead] Dev mode, not sent:", JSON.stringify(lead))
     return { ok: true as const }
   }
+
   let roofrError: string | null = null
-  try {
-    await createRoofrLead(lead)
-  } catch (err) {
-    roofrError = err instanceof Error ? err.message : String(err)
-    console.error("[lead] Roofr failed:", roofrError)
+  let roofrOk = false
+  if (roofrConfigured) {
+    try {
+      await createRoofrLead(lead)
+      roofrOk = true
+    } catch (err) {
+      roofrError = err instanceof Error ? err.message : String(err)
+      console.error("[lead] Roofr failed:", roofrError)
+    }
   }
-  try {
-    await sendAlert(lead, roofrError)
-  } catch (err) {
-    console.error("[lead] Alert failed:", err, "\nLEAD:", JSON.stringify(lead))
-    if (roofrError) return { ok: false as const }
+
+  let alertOk = false
+  for (let attempt = 1; attempt <= 2 && !alertOk; attempt++) {
+    try {
+      await sendAlert(lead, roofrError)
+      alertOk = true
+    } catch (err) {
+      console.error(`[lead] Alert attempt ${attempt} failed:`, err)
+      if (attempt === 1) await new Promise((r) => setTimeout(r, 800))
+    }
+  }
+
+  if (!roofrOk && !alertOk) {
+    console.error("[lead] NOT DELIVERED:", JSON.stringify(lead))
+    return { ok: false as const }
   }
   return { ok: true as const }
 }

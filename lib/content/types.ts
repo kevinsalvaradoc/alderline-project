@@ -32,6 +32,9 @@ export type ImageKey =
   | "sidingVinyl"
   | "sidingFiberCement"
   | "flatParapet"
+  | "sidingWood"
+  | "sidingMetal"
+  | "sidingStone"
 
 export type ImageAsset = {
   src: string

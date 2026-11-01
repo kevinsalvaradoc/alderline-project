@@ -31,7 +31,7 @@ export const serviceAreas = {
       {
         name: "Roofing",
         href: "/roofing",
-        text: "Residential and commercial roofing services, including roof replacement, repairs, asphalt shingles, TPO, and torch-down modified bitumen systems.",
+        text: "Residential and commercial roofing services, including roof replacement, repairs, asphalt shingles, TPO, EPDM, torch-down modified bitumen, and roof coatings.",
       },
       {
         name: "Siding",
@@ -71,7 +71,7 @@ export const serviceAreas = {
   },
   permits: {
     heading: "Permits & local requirements",
-    text: "Permit requirements and construction regulations can vary depending on the municipality and project scope. Before work begins, applicable requirements should be reviewed so the project can be planned appropriately. When a permit is required for our work, we typically obtain it, and the written estimate confirms it. Each town page notes the local rules we have verified with the municipality.",
+    text: "Permit requirements and construction regulations can vary depending on the municipality and project scope. Before work begins, applicable requirements should be reviewed so the project can be planned appropriately. Not every project requires a permit; when one is required for our work, Alderline takes care of obtaining it. Each town page notes the local rules we have verified with the municipality.",
   },
   faqs: [
     {
@@ -90,9 +90,9 @@ export const serviceAreas = {
         "Yes. Along with homes and multi-unit residential buildings, we work on small commercial buildings, retail and office properties, mixed-use buildings and suitable commercial flat roofing projects.",
     },
     {
-      question: "Do you install TPO and modified bitumen roofing?",
+      question: "Do you install TPO, EPDM and modified bitumen roofing?",
       answer:
-        "Yes. We install TPO and torch-down modified bitumen systems on flat and low-slope roofs. See {Flat Roofing}(/roofing/flat-roofing) for more.",
+        "Yes. We install TPO, EPDM and torch-down modified bitumen systems on flat and low-slope roofs, and offer roof coatings for suitable roofs. See {Flat Roofing}(/roofing/flat-roofing) for more.",
     },
     {
       question: "Do you serve Chicago two-flats and multi-unit buildings?",
@@ -107,7 +107,7 @@ export const serviceAreas = {
     {
       question: "Do permit requirements vary by city?",
       answer:
-        "Yes. Permit requirements and construction rules vary by municipality and by the scope of the project. Applicable requirements should be reviewed before work begins.",
+        "Yes. Permit requirements and construction rules vary by municipality and by the scope of the project, and not every project needs one. When a permit is required for our work, Alderline takes care of obtaining it.",
     },
   ] satisfies Faq[],
   cta: {

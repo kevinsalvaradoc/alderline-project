@@ -135,7 +135,13 @@ export function ServiceView({ page }: { page: ServicePage }) {
               title={page.options.heading}
               lead={page.options.intro}
             />
-            <ul data-reveal-stagger className="mt-14 grid gap-6 md:grid-cols-2">
+            <ul
+              data-reveal-stagger
+              className={cn(
+                "mt-14 grid gap-6 md:grid-cols-2",
+                page.options.items.length >= 3 && "lg:grid-cols-3"
+              )}
+            >
               {page.options.items.map((o) => (
                 <li
                   key={o.title}

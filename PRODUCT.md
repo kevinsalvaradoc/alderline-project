@@ -12,7 +12,7 @@ Homeowners on Chicago's north and northwest side and nearby suburbs (Park Ridge,
 
 ## Product Purpose
 
-Marketing and lead-generation site for Alderline Exteriors LLC, a new exterior contractor at 2842 N Milwaukee Ave, Chicago, IL 60618. Four core services: Roofing (replacement, repair, asphalt shingles, flat roofing), Siding, Gutters (seamless), Storm Damage & Restoration. Every page pushes to two actions: Request an Estimate (/contact form) and Call (773) 453-4770. The Instant Roof Estimate (Roofr widget) is built but switched off (`site.features.instantEstimator`) until the final phase before launch, at the client's request (Oct 2026). Success: leads in Roofr, local search ranking via unique town pages, PageSpeed 90+ mobile.
+Marketing and lead-generation site for Alderline Exteriors LLC, a new exterior contractor at 2842 N Milwaukee Ave, Chicago, IL 60618. Four core services: Roofing (replacement, repair, asphalt shingles, flat roofing in TPO, EPDM and torch-down modified bitumen, plus roof painting and coatings), Siding (vinyl, fiber cement, wood, metal, stone and brick veneer), Gutters (seamless aluminum, guards, repairs), Storm Damage & Restoration. Residential and commercial. Every page pushes to two actions: Request an Estimate (/contact form) and Call (773) 453-4770. The Instant Roof Estimate (Roofr widget) is built but switched off (`site.features.instantEstimator`) until the final phase before launch, at the client's request (Oct 2026). Success: leads in Roofr, local search ranking via unique town pages, PageSpeed 90+ mobile.
 
 ## Positioning
 

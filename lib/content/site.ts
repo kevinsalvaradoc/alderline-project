@@ -129,7 +129,7 @@ export const coreServices = [
     name: "Roofing",
     href: "/roofing",
     summary:
-      "Residential and commercial roof installation, replacement, and repair, including asphalt shingles, TPO, and torch-down modified bitumen roofing systems.",
+      "Residential and commercial roof installation, replacement, and repair, including asphalt shingles, TPO, EPDM, torch-down modified bitumen, and roof coatings.",
   },
   {
     id: "siding",

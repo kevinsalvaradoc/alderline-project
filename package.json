@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:lead": "bun scripts/send-test-lead.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",

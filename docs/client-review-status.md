@@ -200,17 +200,16 @@ At launch we will do the following:
 Thank you,
 Malik
 
-## Assumptions we made to finish the pages (please confirm)
+## Confirmed by you (Nov 2026) and now on the site
 
-To keep the pages complete, we went ahead with these assumptions. Each can be changed in one place if anything is different.
+1. **Roofing systems:** asphalt shingles, TPO, EPDM and torch-down modified bitumen. Roof painting and coating is now listed as a service on the Roofing and Flat Roofing pages; detailed coating-system claims wait until you confirm which systems you use.
+2. **Siding:** vinyl, fiber cement, wood, metal, and stone and brick veneer.
+3. **Gutters:** seamless aluminum gutters with color options, standard and larger downspouts, gutter guards and repairs.
+4. **Roof replacement timing:** approximately 1 to 3 days for a typical residential shingle roof, shown as an estimate that larger or complex roofs, weather and unexpected conditions can change.
+5. **Permits:** when a permit is required for our work, Alderline takes care of obtaining it. The wording does not imply every project needs one.
 
-1. **Siding materials:** you install vinyl and fiber cement siding.
-2. **Gutters:**
-   - seamless aluminum gutters in 5-inch and 6-inch sizes, with a choice of colors
-   - standard and larger-capacity downspouts
-   - gutter guards
-   - gutter repairs
-   - commercial gutter systems on suitable projects
-3. **Roof replacement timing:** most single-family shingle replacements take about one to three days, depending on size, weather and decking repairs.
-4. **Permits:** when a permit is required for our work, Alderline typically obtains it, and the written estimate confirms this.
-5. **Photos:** still needed from you. Please send real photos of TPO and torch-down roofs, siding and gutter work, and any storm damage repairs.
+## Still to come from you
+
+- Photos of your own work. Stock photos stay in place until then.
+- Licensing, insurance and warranty details. These appear only once verified.
+- Access to set up email delivery (a Resend account in Alderline's name and DNS access for alderlineexteriors.com) so estimate requests reach your inbox.

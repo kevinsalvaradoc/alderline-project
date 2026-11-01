@@ -141,4 +141,25 @@ export const images: Record<ImageKey, ImageAsset> = {
     height: 1333,
     placeholder: true,
   },
+  sidingWood: {
+    src: "/images/photos/wood-lap-siding-gable.jpg",
+    alt: "Stained wood lap siding on a house gable beneath the roof edge",
+    width: 1800,
+    height: 1350,
+    placeholder: true,
+  },
+  sidingMetal: {
+    src: "/images/photos/metal-panel-siding.jpg",
+    alt: "White ribbed metal wall panels with exposed fasteners",
+    width: 1800,
+    height: 1202,
+    placeholder: true,
+  },
+  sidingStone: {
+    src: "/images/photos/stone-veneer-and-siding-home.jpg",
+    alt: "Home with a stone veneer front, gray siding and wood front doors",
+    width: 1800,
+    height: 1200,
+    placeholder: true,
+  },
 }

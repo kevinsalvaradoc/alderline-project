@@ -113,7 +113,7 @@ const chicago: TownPage = {
   },
   serviceNotes: {
     roofing:
-      "We repair and replace shingle roofs on bungalows and frame houses, and low-slope roofs on two-flats and commercial buildings in TPO or torch-down modified bitumen, built to Chicago's code for each roof type.",
+      "We repair and replace shingle roofs on bungalows and frame houses, and low-slope roofs on two-flats and commercial buildings in TPO, EPDM or torch-down modified bitumen, built to Chicago's code for each roof type.",
     siding:
       "On frame houses and the rear walls of brick buildings, we replace worn siding and the trim, soffit and fascia around it.",
     gutters:
@@ -220,7 +220,7 @@ const parkRidge: TownPage = {
   },
   serviceNotes: {
     roofing:
-      "We replace and repair roofs on Park Ridge Tudors, Georgians and Cape Cods, with extra attention to valleys, chimneys and dormer flashing. Flat sections on additions, garages and commercial buildings get TPO or torch-down modified bitumen.",
+      "We replace and repair roofs on Park Ridge Tudors, Georgians and Cape Cods, with extra attention to valleys, chimneys and dormer flashing. Flat sections on additions, garages and commercial buildings get TPO, EPDM or torch-down modified bitumen.",
     siding:
       "Siding work in Park Ridge needs a City permit, so schedules account for the City's review time.",
     gutters:
@@ -327,7 +327,7 @@ const desPlaines: TownPage = {
   },
   serviceNotes: {
     roofing:
-      "Our Des Plaines shingle replacements are planned to the City's roofing guide, including tear-off where layers have built up and ice and water shield at the eaves and valleys. Flat and low-slope roofs on commercial and mixed-use buildings use TPO or torch-down modified bitumen.",
+      "Our Des Plaines shingle replacements are planned to the City's roofing guide, including tear-off where layers have built up and ice and water shield at the eaves and valleys. Flat and low-slope roofs on commercial and mixed-use buildings use TPO, EPDM or torch-down modified bitumen.",
     siding:
       "We replace worn siding on ranches and split-levels and seal the joints where siding meets brick.",
     gutters:
@@ -339,7 +339,7 @@ const desPlaines: TownPage = {
     {
       question: "When do I need a roofing permit in Des Plaines?",
       answer:
-        "The City's roofing guide says repairs covering 25 percent or less of the roof in a 12-month period do not need a permit. Anything at or above 25 percent, including a full replacement, does. When a permit is required for our work, we typically obtain it, and the written estimate confirms it.",
+        "The City's roofing guide says repairs covering 25 percent or less of the roof in a 12-month period do not need a permit. Anything at or above 25 percent, including a full replacement, does. When a permit is required for our work, Alderline takes care of obtaining it.",
     },
     {
       question: "Can you put new shingles over my old ones?",
@@ -431,7 +431,7 @@ const skokie: TownPage = {
   },
   serviceNotes: {
     roofing:
-      "We replace and repair roofs on Skokie's brick bungalows, ranches and Georgians, including chimney flashing and vent upgrades, and flat roofs on garages and commercial buildings in TPO or torch-down modified bitumen.",
+      "We replace and repair roofs on Skokie's brick bungalows, ranches and Georgians, including chimney flashing and vent upgrades, and flat roofs on garages and commercial buildings in TPO, EPDM or torch-down modified bitumen.",
     siding:
       "On Skokie brick homes, siding work is often limited to gables, dormers and additions, and we price it that way.",
     gutters:
@@ -534,7 +534,7 @@ const norridge: TownPage = {
   },
   serviceNotes: {
     roofing:
-      "We replace roofs on Norridge ranches and Georgians, including vent upgrades for shallow attics, and flat roofs on garages and commercial buildings in TPO or torch-down modified bitumen.",
+      "We replace roofs on Norridge ranches and Georgians, including vent upgrades for shallow attics, and flat roofs on garages and commercial buildings in TPO, EPDM or torch-down modified bitumen.",
     siding:
       "Most Norridge siding work is on gables, dormers, additions and soffits, and the Village does not require a permit for residential siding or soffits.",
     gutters:
@@ -546,7 +546,7 @@ const norridge: TownPage = {
     {
       question: "Do I need a permit for a new roof in Norridge?",
       answer:
-        "Norridge has its own Roof Permit Application for roofing work that needs one. Current requirements should be confirmed with the Village's Building Department before work starts, and when a permit is required for our work, we typically obtain it, as confirmed in the written estimate.",
+        "Norridge has its own Roof Permit Application for roofing work that needs one. Current requirements should be confirmed with the Village's Building Department before work starts, and when a permit is required for our work, Alderline takes care of obtaining it.",
     },
     {
       question: "Is Norridge part of Chicago?",

@@ -3,7 +3,7 @@ export const home = {
   seo: {
     title: "Roofing, Siding & Gutters in Chicago | Alderline Exteriors",
     description:
-      "Roofing, siding and gutters for residential and commercial properties in Chicago and nearby suburbs: shingle and flat roofing (TPO, modified bitumen), siding, seamless gutters and storm restoration.",
+      "Roofing, siding and gutters for residential and commercial properties in Chicago and nearby suburbs: shingle and flat roofing (TPO, EPDM, modified bitumen), siding, seamless gutters and storm restoration.",
   },
   hero: {
     eyebrow: "Chicago & surrounding suburbs",

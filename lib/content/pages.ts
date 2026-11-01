@@ -75,9 +75,10 @@ export const about = {
     /** What residential and commercial property owners come to us for */
     capabilities: [
       { name: "Asphalt shingle roofing", href: "/roofing/roof-replacement" },
-      { name: "TPO roofing", href: "/roofing/flat-roofing" },
+      { name: "TPO and EPDM roofing", href: "/roofing/flat-roofing" },
       { name: "Torch-down modified bitumen", href: "/roofing/flat-roofing" },
       { name: "Roof repairs and replacements", href: "/roofing/roof-repair" },
+      { name: "Roof painting and coatings", href: "/roofing" },
       { name: "Siding installation and replacement", href: "/siding" },
       { name: "Seamless gutter systems", href: "/gutters" },
       { name: "Storm damage restoration", href: "/storm-damage-restoration" },
