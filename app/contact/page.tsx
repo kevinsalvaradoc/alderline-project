@@ -80,7 +80,7 @@ export default function ContactPage() {
           <div
             id="estimate"
             data-reveal
-            className="scroll-mt-28 rounded-xs border border-line bg-surface p-6 sm:p-10 md:p-12"
+            className="rounded-xs border border-line bg-surface p-6 sm:p-10 md:p-12"
           >
             <h2 className="font-display text-[2rem] leading-tight md:text-[2.4rem]">
               {contact.form.heading}

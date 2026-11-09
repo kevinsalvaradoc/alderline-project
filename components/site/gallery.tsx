@@ -21,11 +21,18 @@ export function Gallery({ photos }: { photos: ImageAsset[] }) {
 
   return (
     <>
-      <ul data-reveal-stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul
+        data-reveal-stagger
+        className="grid grid-flow-dense gap-4 sm:grid-cols-2 lg:grid-cols-3"
+      >
         {photos.map((p, i) => (
           <li
             key={p.src}
-            className={cn(i % 5 === 0 && "sm:col-span-2 lg:col-span-2 lg:row-span-2")}
+            className={cn(
+              photos.length >= 3 &&
+                i % 5 === 0 &&
+                "sm:col-span-2 lg:col-span-2 lg:row-span-2"
+            )}
           >
             <button
               type="button"

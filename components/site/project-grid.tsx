@@ -12,6 +12,16 @@ export const serviceName = (id: string) =>
 export const townName = (slug: string) =>
   towns.find((t) => t.slug === slug)?.name ?? slug
 
+/** "Siding · Park Ridge, IL · June 2026", leaving out whatever isn't known */
+export const projectMeta = (p: Project, withDate = true) =>
+  [
+    serviceName(p.service),
+    p.town ? `${townName(p.town)}, IL` : p.propertyType,
+    withDate ? p.completed : undefined,
+  ]
+    .filter(Boolean)
+    .join(" · ")
+
 /** One project card: cover, title, service and town */
 export function ProjectCard({
   project: p,
@@ -49,7 +59,7 @@ export function ProjectCard({
             {p.title}
           </span>
           <span className="mt-1.5 block text-sm text-ink-3">
-            {serviceName(p.service)} · {townName(p.town)}, IL · {p.completed}
+            {projectMeta(p)}
           </span>
         </span>
         <ArrowUpRight

@@ -40,3 +40,6 @@ next-env.d.ts
 
 !.env.example
 .impeccable/review/
+
+# client photo/asset drops (originals stay out of the repo)
+*.zip

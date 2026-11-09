@@ -79,7 +79,7 @@ export default function ServiceAreasPage() {
           ))}
         </ul>
         <p data-reveal className="mt-8 max-w-[64ch] text-[16px] text-ink-2">
-          {sa.cities.note}
+          <Text>{sa.cities.note}</Text>
         </p>
       </section>
 

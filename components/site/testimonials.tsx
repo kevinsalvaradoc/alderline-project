@@ -44,9 +44,23 @@ export function Testimonials({
             <p className="mt-6 text-sm">
               <span className="font-semibold">{r.name}</span>
               <span className="text-ink-3">
-                {" "}
-                · {towns.find((t) => t.slug === r.town)?.name}
-                {r.source ? ` · ${r.source}` : ""}
+                {[towns.find((t) => t.slug === r.town)?.name]
+                  .filter(Boolean)
+                  .map((x) => ` · ${x}`)
+                  .join("")}
+                {r.source ? " · " : ""}
+                {r.source && r.url ? (
+                  <a
+                    href={r.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline decoration-line-strong underline-offset-4 hover:text-ink"
+                  >
+                    {r.source} review
+                  </a>
+                ) : (
+                  r.source
+                )}
               </span>
             </p>
           </li>

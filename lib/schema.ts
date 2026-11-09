@@ -23,7 +23,7 @@ export function businessSchema() {
     telephone: site.phone.e164,
     email: site.email,
     logo: `${site.url}/brand/alderline-logo.png`,
-    image: `${site.url}/images/photos/home-exterior-at-dusk-shingle-roof.jpg`,
+    image: `${site.url}/images/work/shingle-roof-ridge-sunset.jpg`,
     ...(site.address.public
       ? {
           address: {
@@ -84,7 +84,13 @@ export function articleSchema(a: Article) {
 }
 
 export function projectSchema(p: Project) {
-  const photos = [p.cover, ...p.gallery]
+  const photos = [
+    ...new Map(
+      [p.cover, ...p.gallery, ...(p.beforeAfter ?? []).flatMap((x) => [x.before, x.after])].map(
+        (ph) => [ph.src, ph]
+      )
+    ).values(),
+  ]
   return {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
@@ -92,10 +98,14 @@ export function projectSchema(p: Project) {
     description: p.summary,
     url: `${site.url}/projects/${p.slug}`,
     creator: { "@id": ORG_ID },
-    locationCreated: {
-      "@type": "Place",
-      name: `${towns.find((t) => t.slug === p.town)?.name ?? p.town}, IL`,
-    },
+    ...(p.town
+      ? {
+          locationCreated: {
+            "@type": "Place",
+            name: `${towns.find((t) => t.slug === p.town)?.name ?? p.town}, IL`,
+          },
+        }
+      : {}),
     image: photos.map((ph) => ({
       "@type": "ImageObject",
       contentUrl: `${site.url}${ph.src}`,

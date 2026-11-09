@@ -26,14 +26,14 @@ export const servicePages: ServicePage[] = [
     serviceId: "roofing",
     name: "Roofing",
     seo: {
-      title: "Residential & Commercial Roofing in Chicago | Alderline Exteriors",
+      title: "Residential & Commercial Roofing in Chicago | Alderline",
       description:
-        "Alderline Exteriors provides residential and commercial roofing services in Chicago, including roof replacement, repairs, TPO, EPDM, modified bitumen, and roof coatings.",
+        "Residential and commercial roofing in Chicago: roof replacement, repairs, TPO, EPDM, modified bitumen and roof coatings from Alderline Exteriors.",
     },
     hero: {
       heading: "Residential & Commercial Roofing in Chicago",
       intro:
-        "Alderline Exteriors provides roof replacements, repairs, and flat roofing solutions for residential and commercial properties across Chicago's north and northwest side and nearby suburbs. From asphalt shingles to TPO, EPDM and torch-down modified bitumen systems, we focus on careful installation, clear recommendations, and the details that protect your property.",
+        "Alderline Exteriors provides roof replacement, roof repair and flat roofing for residential and commercial properties across Chicago's north and northwest side and nearby suburbs, working with asphalt shingles, TPO, EPDM and torch-down modified bitumen.",
       image: "roofing",
     },
     stops: ["Inspection", "Repair", "Replacement", "Flat roofs", "Coatings"],
@@ -106,7 +106,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         title: "Details and coordination",
-        text: "Careful attention to installation details, and coordination with gutters, siding and other exterior systems where they meet the roof.",
+        text: "Installation coordinated with the gutters and siding where they meet the roof.",
       },
     ],
     process: [
@@ -128,7 +128,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         title: "Installation or Repair",
-        text: "The approved work is completed with attention to flashing, edges, drainage and the details of the roofing system.",
+        text: "We complete the approved work, including the flashing, edges and drainage.",
       },
       {
         title: "Cleanup & Final Walkthrough",
@@ -182,14 +182,14 @@ export const servicePages: ServicePage[] = [
     seo: {
       title: "Roof Replacement in Chicago, IL | Alderline Exteriors",
       description:
-        "Need roof replacement in Chicago? Alderline Exteriors provides residential and commercial roofing solutions, clear estimates, and careful installation.",
+        "Roof replacement in Chicago for residential and commercial properties. Shingle and flat roof systems, written estimates and a final walkthrough.",
     },
     cardSummary:
-      "Complete roof replacement solutions with attention to roofing materials, flashing, underlayment, ventilation where applicable, and proper installation.",
+      "Full roof replacement, including underlayment, flashing and ventilation where applicable.",
     hero: {
       heading: "Roof Replacement in Chicago",
       intro:
-        "Alderline Exteriors provides roof replacement solutions for residential and commercial properties throughout Chicago's north and northwest side and nearby suburbs. From aging shingle roofs to flat and low-slope roofing systems, we focus on careful planning, proper installation, clear communication, and long-term protection.",
+        "Alderline Exteriors replaces roofs on residential and commercial properties throughout Chicago's north and northwest side and nearby suburbs, from aging shingle roofs to flat and low-slope systems. We plan each replacement around the building and put the scope in writing before work begins.",
       image: "roofReplacement",
     },
     stops: ["Tear-off", "Deck check", "Underlayment", "Shingles", "Ventilation"],
@@ -265,7 +265,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         title: "Protection Against Chicago Weather",
-        text: "Thoughtful roof protection, flashing, and ventilation details help prepare suitable roofing systems for Chicago's snow, rain, wind, and freeze-thaw cycles.",
+        text: "Flashing, ventilation and roof-edge details help a roof handle Chicago's snow, rain, wind and freeze-thaw cycles.",
       },
     ],
     difference: [
@@ -274,8 +274,8 @@ export const servicePages: ServicePage[] = [
         text: "We evaluate the existing roof and explain why replacement may be appropriate rather than automatically recommending a new roof.",
       },
       {
-        title: "Attention to Flashing & Transitions",
-        text: "Roof penetrations, edges, walls, and other transitions receive careful consideration as part of the replacement scope.",
+        title: "Flashing & Transitions",
+        text: "Roof penetrations, edges and wall transitions are written into the replacement scope.",
       },
       {
         title: "Clear Documentation",
@@ -283,7 +283,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         title: "Organized Project Execution",
-        text: "We focus on communication, property protection, site organization, and a clear final walkthrough.",
+        text: "We protect the property, keep the site organized, keep you updated and finish with a final walkthrough.",
       },
     ],
     process: [
@@ -305,7 +305,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         title: "Roof System Installation",
-        text: "The selected roofing system is installed with attention to underlayment, flashing, roof edges, and ventilation where applicable.",
+        text: "We install the selected roofing system, including underlayment, flashing, roof edges and ventilation where applicable.",
       },
       {
         title: "Cleanup & Final Walkthrough",
@@ -369,7 +369,7 @@ export const servicePages: ServicePage[] = [
     seo: {
       title: "Roof Repair in Chicago, IL | Alderline Exteriors",
       description:
-        "Roof repair services in Chicago for residential and commercial properties. Alderline Exteriors handles shingle damage, leaks, flashing, and flat roof repairs.",
+        "Roof repair in Chicago for residential and commercial properties. Alderline Exteriors handles shingle damage, leaks, flashing, and flat roof repairs.",
     },
     hero: {
       heading: "Roof Repair in Chicago. Find the Problem. Fix It Right.",
@@ -403,7 +403,7 @@ export const servicePages: ServicePage[] = [
           },
           {
             title: "Roof Valleys & Transitions",
-            text: "Valleys and intersecting roof sections concentrate water flow and need careful attention.",
+            text: "Valleys and intersecting roof sections concentrate water flow and are common leak points.",
           },
           {
             title: "Flat Roof Membrane Issues",
@@ -439,8 +439,8 @@ export const servicePages: ServicePage[] = [
           text: "We discuss appropriate repair options based on the roof's condition and the identified concerns.",
         },
         {
-          title: "Careful Repair Work",
-          text: "We focus on roofing materials, flashing, seams, penetrations, and transitions relevant to the approved repair scope.",
+          title: "Repairs Matched to the Roof",
+          text: "Repair work covers the roofing materials, flashing, seams and penetrations in the approved scope.",
         },
       ],
     },
@@ -478,7 +478,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         title: "Repair Work",
-        text: "The approved repair is completed with attention to the relevant roofing materials and installation details.",
+        text: "We complete the approved repair as described in the estimate.",
       },
       {
         title: "Final Review",
@@ -499,8 +499,8 @@ export const servicePages: ServicePage[] = [
         text: "We discuss reasonable repair options and explain when replacement may deserve consideration.",
       },
       {
-        title: "Attention to Repair Details",
-        text: "We focus on the materials, flashing, seams, penetrations, and transitions relevant to the repair.",
+        title: "Flashing, Seams & Transitions",
+        text: "We look at the flashing, seams and transitions around the problem, not only the spot that leaked.",
       },
     ],
     faqTitle: "Common Roof Repair Questions",
@@ -561,12 +561,12 @@ export const servicePages: ServicePage[] = [
     seo: {
       title: "Flat Roofing Chicago | TPO, EPDM & Modified Bitumen | Alderline",
       description:
-        "Residential and commercial flat roofing in Chicago. Alderline Exteriors offers TPO, EPDM, torch-down modified bitumen, roof coatings, flat roof repairs, and replacements.",
+        "Flat roofing in Chicago for homes and commercial buildings: TPO, EPDM, torch-down modified bitumen, roof coatings, repairs and replacements from Alderline.",
     },
     hero: {
       heading: "Flat Roofing for Residential & Commercial Properties in Chicago.",
       intro:
-        "Alderline Exteriors provides flat and low-slope roofing solutions for residential and commercial properties throughout Chicago's north and northwest side and nearby suburbs. Specializing in TPO, EPDM and torch-down modified bitumen roofing systems, we focus on proper installation, drainage, flashing, and the details that contribute to long-term roof performance.",
+        "Alderline Exteriors installs and repairs flat and low-slope roofs on residential and commercial properties throughout Chicago's north and northwest side and nearby suburbs. We specialize in TPO, EPDM and torch-down modified bitumen, with drainage and flashing planned into every job.",
       image: "flatRoofing",
     },
     stops: ["TPO", "EPDM", "Torch-down modified bitumen", "Coatings", "Repairs"],
@@ -624,7 +624,7 @@ export const servicePages: ServicePage[] = [
       items: [
         {
           title: "TPO Roofing",
-          text: "TPO is a single-ply roofing membrane commonly used on commercial and low-slope roofs. Its heat-welded seams create a continuous roofing system when properly installed, with particular attention to insulation, flashing, roof penetrations, and drainage.",
+          text: "TPO is a single-ply roofing membrane commonly used on commercial and low-slope roofs. When properly installed, its heat-welded seams create a continuous roofing surface.",
           points: [
             "Single-ply roofing membrane",
             "Heat-welded seams",
@@ -635,18 +635,18 @@ export const servicePages: ServicePage[] = [
         },
         {
           title: "EPDM Roofing",
-          text: "EPDM is a single-ply synthetic rubber roofing membrane used on flat and low-slope roofs. It remains flexible through temperature changes, and its seams, flashing, edges and penetrations require careful installation according to the system's requirements.",
+          text: "EPDM is a single-ply synthetic rubber roofing membrane used on flat and low-slope roofs. It remains flexible through temperature changes, and its seams, flashing, edges and penetrations are installed to the system's requirements.",
           points: [
             "Single-ply synthetic rubber membrane",
             "Remains flexible through temperature swings",
             "Seams joined with the system's specified tapes or adhesives",
             "Used on residential and commercial low-slope roofs",
-            "Requires careful detailing at penetrations, edges and drainage",
+            "Detailing at penetrations, edges and drainage is critical",
           ],
         },
         {
           title: "Torch-Down Modified Bitumen",
-          text: "Torch-down modified bitumen is a roofing system that uses heat-applied modified bitumen membranes. It is commonly used for suitable flat and low-slope roofing applications, with careful attention to membrane installation, seams, flashing, and roof transitions.",
+          text: "Torch-down modified bitumen is a roofing system that uses heat-applied modified bitumen membranes. It is commonly used on suitable flat and low-slope roofs.",
           points: [
             "Modified bitumen membrane system",
             "Heat-applied installation method",
@@ -661,7 +661,7 @@ export const servicePages: ServicePage[] = [
       eyebrow: "Built for Chicago weather",
       heading: "Flat Roofing Designed Around the Details.",
       intro:
-        "Flat and low-slope roofs require careful planning because drainage, seams, flashing, and roof penetrations all influence performance. Chicago's rain, snow, temperature changes, and freeze-thaw cycles make these details especially important. Alderline focuses on selecting appropriate roofing systems and properly addressing the conditions of each property.",
+        "On a flat or low-slope roof, drainage, seams, flashing and penetrations largely determine how the roof performs, and Chicago's rain, snow and freeze-thaw cycles test all of them. We choose the roofing system to suit each building and its existing conditions.",
       items: [
         {
           title: "Drainage & Water Management",
@@ -673,7 +673,7 @@ export const servicePages: ServicePage[] = [
         },
         {
           title: "Flashing & Roof Penetrations",
-          text: "Parapet walls, rooftop equipment, vents, and other penetrations require careful detailing to help prevent water intrusion.",
+          text: "Parapet walls, rooftop equipment, vents and other penetrations are flashed to help prevent water intrusion.",
         },
         {
           title: "Roof Edges & Transitions",
@@ -714,7 +714,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         title: "Roofing Installation",
-        text: "The approved roofing system is installed with attention to membrane seams, flashing, roof edges, and drainage.",
+        text: "We install the approved roofing system, including membrane seams, flashing, roof edges and drainage.",
       },
       {
         title: "Final Review",
@@ -728,11 +728,11 @@ export const servicePages: ServicePage[] = [
       },
       {
         title: "Drainage Considerations",
-        text: "We pay attention to existing drainage conditions, water flow, and areas where water may accumulate.",
+        text: "We check existing drainage, how water flows across the roof, and where it tends to pond.",
       },
       {
         title: "Flashing & Penetrations",
-        text: "We focus on important roof details, including parapets, penetrations, edges, and transitions.",
+        text: "Parapets, penetrations, edges and transitions are included in the scope of work.",
       },
       {
         title: "Clear Recommendations",
@@ -804,14 +804,14 @@ export const servicePages: ServicePage[] = [
     serviceId: "siding",
     name: "Siding",
     seo: {
-      title: "Siding Installation & Replacement Chicago | Alderline Exteriors",
+      title: "Siding Installation & Replacement in Chicago | Alderline",
       description:
         "Residential and commercial siding installation, replacement, and repair in Chicago. Explore siding options and request an estimate from Alderline Exteriors.",
     },
     hero: {
       heading: "Siding Installation & Replacement in Chicago.",
       intro:
-        "Alderline Exteriors provides siding installation, replacement, and repair for residential and commercial properties throughout Chicago's north and northwest side and nearby suburbs. We focus on quality materials, proper moisture protection, careful installation, and clean architectural finishes that help protect and improve your property's exterior.",
+        "Alderline Exteriors installs, replaces and repairs siding on residential and commercial properties throughout Chicago's north and northwest side and nearby suburbs, with the weather barrier, flashing and trim planned along with the finish.",
       image: "siding",
     },
     stops: ["Installation", "Replacement", "Repair", "Weather barrier", "Trim"],
@@ -824,7 +824,7 @@ export const servicePages: ServicePage[] = [
         points: [
           {
             title: "Siding Installation",
-            text: "Thoughtfully installed siding systems with attention to material selection, weather protection, fastening, trim, and the details that create a clean finished appearance.",
+            text: "New siding, from material selection through the weather barrier, fastening and trim.",
           },
           {
             title: "Siding Replacement",
@@ -906,7 +906,7 @@ export const servicePages: ServicePage[] = [
       eyebrow: "Moisture protection",
       heading: "What Goes Behind the Siding Matters.",
       intro:
-        "Great siding is about more than appearance. The performance of an exterior wall depends on how siding, weather-resistant barriers, flashing, drainage, and trim details work together. At Alderline, we pay attention to the components behind the finished surface, not just what you see from the street.",
+        "An exterior wall depends on how the siding, weather-resistant barrier, flashing, drainage and trim work together. We plan the layers behind the finished surface, not just what you see from the street.",
       items: [
         {
           title: "Weather-Resistant Barriers",
@@ -918,7 +918,7 @@ export const servicePages: ServicePage[] = [
         },
         {
           title: "Trim & Transitions",
-          text: "Careful detailing around corners, rooflines, windows, and material transitions contributes to a clean appearance and proper water management.",
+          text: "Detailing at corners, rooflines, windows and material transitions affects both the finished look and how water leaves the wall.",
         },
         {
           title: "Proper Installation",
@@ -973,7 +973,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         title: "Siding Installation",
-        text: "The approved siding system is installed with attention to the specified weather protection, fastening, flashing, trim, and finishing details.",
+        text: "We install the approved siding system, including the weather barrier, flashing, fastening and trim.",
       },
       {
         title: "Cleanup & Final Walkthrough",
@@ -982,16 +982,16 @@ export const servicePages: ServicePage[] = [
     ],
     difference: [
       {
-        title: "Attention to Wall Conditions",
+        title: "Wall Conditions Checked First",
         text: "We consider visible wall conditions and existing exterior details when planning siding work.",
       },
       {
         title: "Moisture Management",
-        text: "We focus on weather barriers, flashing, openings, and transitions relevant to the siding system.",
+        text: "We plan the weather barrier, flashing and transitions around openings along with the siding.",
       },
       {
         title: "Clean Architectural Details",
-        text: "We pay attention to trim, corners, alignment, and finishing details that affect the completed appearance.",
+        text: "Straight trim lines, clean corners and consistent alignment across the finished wall.",
       },
       {
         title: "Clear Recommendations",
@@ -1059,12 +1059,12 @@ export const servicePages: ServicePage[] = [
     seo: {
       title: "Seamless Gutters & Gutter Installation Chicago | Alderline",
       description:
-        "Seamless gutter installation and replacement in Chicago for residential and commercial properties. Explore gutter and drainage solutions from Alderline Exteriors.",
+        "Seamless gutter installation and replacement in Chicago for residential and commercial properties, plus downspouts and drainage, from Alderline Exteriors.",
     },
     hero: {
       heading: "Seamless Gutters & Drainage Solutions in Chicago.",
       intro:
-        "Alderline Exteriors provides gutter installation, replacement, and drainage solutions for residential and commercial properties throughout Chicago's north and northwest side and nearby suburbs. From seamless gutters and downspouts to proper water management, we focus on careful installation, clean architectural details, and protecting your property's exterior.",
+        "Alderline Exteriors installs and replaces seamless gutters and downspouts on residential and commercial properties throughout Chicago's north and northwest side and nearby suburbs, placed to move water away from the building.",
       image: "gutters",
     },
     stops: ["Seamless aluminum", "5\" & 6\" gutters", "Downspouts", "Guards", "Repairs"],
@@ -1081,7 +1081,7 @@ export const servicePages: ServicePage[] = [
           },
           {
             title: "Gutter Replacement",
-            text: "Replacement solutions for damaged, deteriorating, leaking, or improperly functioning gutters, with attention to sizing, drainage, and installation details.",
+            text: "Replacement of damaged, leaking or poorly draining gutters, including a check of the existing sizing and downspout layout.",
           },
           {
             title: "Downspouts & Drainage",
@@ -1154,9 +1154,9 @@ export const servicePages: ServicePage[] = [
       },
     ],
     materials: {
-      heading: "Seamless Gutters. Thoughtful Installation.",
+      heading: "Seamless Gutters, Sized to the Roof.",
       intro:
-        "A gutter system needs more than a clean appearance to perform properly. Gutter sizing, slope, downspout placement, fastening, and roof-edge details all influence how water moves away from the building. At Alderline, we pay attention to the complete system, not just the gutters themselves.",
+        "Gutter sizing, slope, downspout placement, fastening and roof-edge details all affect how water moves away from the building. We plan the complete drainage path, from the roof edge to the downspout outlet.",
       items: [
         {
           title: "Seamless Gutter Construction",
@@ -1239,7 +1239,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         title: "Gutter Installation",
-        text: "The approved gutter system is installed with attention to positioning, fastening, outlets, downspouts, and drainage.",
+        text: "We install the approved gutter system, including outlets, downspouts and fasteners.",
       },
       {
         title: "Cleanup & Final Review",
@@ -1252,8 +1252,8 @@ export const servicePages: ServicePage[] = [
         text: "We consider roof runoff, gutter configuration, and downspout placement when discussing the proposed system.",
       },
       {
-        title: "Careful Roof-Edge Detailing",
-        text: "We pay attention to gutter attachment, fascia conditions, roof edges, and surrounding exterior components.",
+        title: "Roof-Edge Detailing",
+        text: "We look at gutter attachment, fascia condition, the roof edge and nearby exterior components.",
       },
       {
         title: "Clean Installation",
@@ -1332,7 +1332,7 @@ export const servicePages: ServicePage[] = [
     seo: {
       title: "Storm Damage Restoration Chicago | Alderline Exteriors",
       description:
-        "Storm damage inspections and exterior restoration in Chicago. Alderline Exteriors provides residential and commercial roofing, siding, and gutter repair solutions.",
+        "Storm damage inspections and exterior restoration in Chicago: roofing, siding and gutter repairs for residential and commercial properties.",
     },
     hero: {
       heading: "Storm Damage & Exterior Restoration in Chicago.",
@@ -1353,7 +1353,7 @@ export const servicePages: ServicePage[] = [
         },
         {
           title: "Siding Damage",
-          text: "Evaluation and repair or replacement of siding affected by wind, hail, or impact damage, with attention to moisture protection and surrounding exterior details.",
+          text: "Evaluation and repair or replacement of siding affected by wind, hail, or impact damage, including the moisture protection behind it.",
         },
         {
           title: "Gutter Damage",
@@ -1408,7 +1408,7 @@ export const servicePages: ServicePage[] = [
           },
           {
             title: "Damage Documentation",
-            text: "Photographs and written observations help communicate what was found during the assessment.",
+            text: "Photographs and written observations record what was found during the assessment.",
           },
           {
             title: "Repair Recommendations",
@@ -1434,7 +1434,7 @@ export const servicePages: ServicePage[] = [
             text: "We provide written estimates describing the proposed construction work.",
           },
           {
-            title: "Project Communication",
+            title: "Work Scope Explained",
             text: "We explain the work scope, materials, and installation considerations associated with the project.",
           },
         ],
@@ -1501,7 +1501,7 @@ export const servicePages: ServicePage[] = [
     ],
     difference: [
       {
-        title: "Careful Damage Assessment",
+        title: "Assessment Before Recommendations",
         text: "We take time to evaluate visible exterior conditions before recommending a scope of work.",
       },
       {
@@ -1513,8 +1513,8 @@ export const servicePages: ServicePage[] = [
         text: "We discuss repair and replacement options based on the property's condition and the work required.",
       },
       {
-        title: "Professional Restoration Process",
-        text: "We focus on clear communication, organized scheduling, careful workmanship, and project follow-through.",
+        title: "Organized Restoration Work",
+        text: "Organized scheduling, regular updates and follow-through until the work is complete.",
       },
     ],
     faqTitle: "Common Storm Damage Questions",

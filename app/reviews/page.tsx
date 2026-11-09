@@ -1,15 +1,15 @@
-import { site } from "@/lib/content/site"
 import { publishedReviews } from "@/lib/content/reviews"
 import { pageMetadata } from "@/lib/seo"
 import { CtaBand, PageHero } from "@/components/site/blocks"
 import { Testimonials } from "@/components/site/testimonials"
 
-/* Built but hidden: not linked and noindex until the client switches it on (brief 3.11) */
+/* noindex and out of the sitemap until the first verified review is published */
 export const metadata = pageMetadata({
-  title: "Reviews | Alderline Exteriors",
-  description: "What homeowners say about working with Alderline Exteriors.",
+  title: "Customer Reviews | Alderline Exteriors",
+  description:
+    "Verified reviews from property owners who have worked with Alderline Exteriors on roofing, siding and gutter projects in Chicago and nearby suburbs.",
   path: "/reviews",
-  noindex: !site.reviewsEnabled,
+  noindex: publishedReviews().length === 0,
 })
 
 export default function ReviewsPage() {

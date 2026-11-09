@@ -1,16 +1,17 @@
 import { coreServices } from "@/lib/content/site"
-import { projects } from "@/lib/content/projects"
+import { projects, workPhotos } from "@/lib/content/projects"
 import { towns } from "@/lib/content/towns"
 import { pageMetadata } from "@/lib/seo"
 import { CtaBand, PageHero, SectionHeading } from "@/components/site/blocks"
+import { Gallery } from "@/components/site/gallery"
 import { ProjectsBrowser } from "@/components/site/projects-browser"
 import { ServiceCards } from "@/components/site/service-cards"
 
 /** Kept out of search until the first real project is published */
 export const metadata = pageMetadata({
-  title: "Projects | Roofing, Siding & Gutter Work | Alderline Exteriors",
+  title: "Our Work | Roofing & Siding Projects | Alderline Exteriors",
   description:
-    "Roofing, siding, gutter and storm restoration projects by Alderline Exteriors across Chicago and nearby suburbs, with before and after photos. Filter by service and town.",
+    "Real roofing and siding projects by Alderline Exteriors in Chicago and nearby suburbs: before and after photos and job-site photos, no stock images.",
   path: "/projects",
   noindex: projects.length === 0,
 })
@@ -22,9 +23,9 @@ export default function ProjectsPage() {
       <PageHero
         crumbs={[{ name: "Projects", path: "/projects" }]}
         eyebrow="Our work"
-        heading="Craftsmanship you can see."
-        intro="Roofing, siding, gutter and storm restoration work across Chicago and the nearby suburbs, each with the town, the scope, the materials and before and after photos."
-        image="estate"
+        heading="Real projects, from our own job sites."
+        intro="Roofing and siding work by Alderline Exteriors, photographed on the job. Every photo on this page is ours, not stock."
+        image="hero"
         position="projects"
         actions={!hasProjects}
       />
@@ -32,11 +33,12 @@ export default function ProjectsPage() {
         <section className="shell py-20 md:py-28">
           <ProjectsBrowser
             projects={projects}
-            services={coreServices.map((s) => ({
-              value: s.id,
-              label: s.name,
-            }))}
-            towns={towns.map((t) => ({ value: t.slug, label: t.name }))}
+            services={coreServices
+              .filter((s) => projects.some((p) => p.service === s.id))
+              .map((s) => ({ value: s.id, label: s.name }))}
+            towns={towns
+              .filter((t) => projects.some((p) => p.town === t.slug))
+              .map((t) => ({ value: t.slug, label: t.name }))}
           />
         </section>
       ) : (
@@ -51,6 +53,20 @@ export default function ProjectsPage() {
           </div>
         </section>
       )}
+      {workPhotos.length ? (
+        <section className="border-t border-line bg-surface">
+          <div className="shell py-20 md:py-28">
+            <SectionHeading
+              eyebrow="On the job"
+              title="More from our job sites."
+              lead="Roofs and walls we have worked on, in progress and finished."
+            />
+            <div className="mt-12">
+              <Gallery photos={workPhotos.map((w) => w.photo)} />
+            </div>
+          </div>
+        </section>
+      ) : null}
       <CtaBand position="projects_final" />
     </>
   )

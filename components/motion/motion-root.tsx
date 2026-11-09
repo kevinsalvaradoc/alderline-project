@@ -89,6 +89,12 @@ export function MotionRoot() {
     const frame = requestAnimationFrame(() => {
       ctx = gsap.context(() => buildScene(document))
       ScrollTrigger.refresh()
+      // The browser jumped to #hash before the scene settled the layout;
+      // land on the target again (e.g. /contact#estimate from another page)
+      const target = window.location.hash
+        ? document.getElementById(decodeURIComponent(window.location.hash.slice(1)))
+        : null
+      if (target) window.__lenis?.scrollTo(target, { immediate: true, force: true })
     })
     return () => {
       cancelAnimationFrame(frame)
@@ -114,7 +120,8 @@ function start(LenisCtor: typeof Lenis) {
     wheelMultiplier: 1,
     smoothWheel: true,
     syncTouch: false,
-    anchors: { offset: -96 },
+    // In-page #links scroll smoothly; html scroll-padding-top clears the header
+    anchors: true,
   })
   window.__lenis = lenis
   lenis.on("scroll", ScrollTrigger.update)

@@ -15,7 +15,7 @@ export const articles: Article[] = [
     seo: {
       title: "Roof Replacement Cost in Chicago: What to Expect | Alderline",
       description:
-        "What moves the cost of a roof replacement in Chicago: roof size, pitch, tear-off layers, decking, flashing, ventilation and permits, and how to compare written estimates.",
+        "What drives roof replacement cost in Chicago: roof size, pitch, tear-off layers, decking, flashing, ventilation, permits, and how to compare estimates.",
     },
     excerpt:
       "Two estimates for the same roof can be far apart. Here is what actually moves the number, and how to read a quote line by line.",
@@ -112,9 +112,9 @@ export const articles: Article[] = [
     slug: "shingle-vs-flat-roof-chicago-homes",
     title: "Shingle Roofs vs. Flat Roofs: Which Is Right for Your Property?",
     seo: {
-      title: "Shingle Roofs vs. Flat Roofs in Chicago | Alderline Exteriors",
+      title: "Shingle Roofs vs. Flat Roofs in Chicago | Alderline",
       description:
-        "How pitched shingle roofs and flat roofs differ, where TPO, EPDM and torch-down modified bitumen fit on residential and commercial buildings, and what to check on each.",
+        "How pitched shingle roofs and flat roofs differ, where TPO, EPDM and torch-down modified bitumen fit, and what to check on each.",
     },
     excerpt:
       "Plenty of Chicago homes have both: a pitched shingle roof up front and a flat section over the back. They fail in different ways.",
@@ -149,7 +149,7 @@ export const articles: Article[] = [
       { type: "h3", text: "TPO" },
       {
         type: "p",
-        text: "A single-ply membrane whose seams are heat-welded into a continuous surface. It is common on commercial and low-slope roofs and is available in reflective, light-colored configurations. Penetrations, edges and drainage areas need careful detailing.",
+        text: "A single-ply membrane whose seams are heat-welded into a continuous surface. It is common on commercial and low-slope roofs and is available in reflective, light-colored configurations. Penetrations, edges and drainage areas need proper detailing.",
       },
       { type: "h3", text: "EPDM" },
       {
@@ -200,7 +200,7 @@ export const articles: Article[] = [
     seo: {
       title: "What to Do After Hail or Wind Damage | Alderline Exteriors",
       description:
-        "A calm checklist for Chicago-area property owners after a hail or wind storm: what to check safely from the ground, what to document, and how a storm inspection works.",
+        "A checklist for Chicago-area property owners after hail or wind: what to check safely from the ground, what to document, and how a storm inspection works.",
     },
     excerpt:
       "A calm checklist for the days after a storm: what to check from the ground, what to photograph, and how an inspection works.",

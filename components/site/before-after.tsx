@@ -22,6 +22,43 @@ export function BeforeAfterSlider({
 }) {
   const [pos, setPos] = useState(50)
   const id = useId()
+  const [beforeLabel, afterLabel] = pair.labels ?? ["Before", "After"]
+
+  /* Portrait phone photos rarely line up for a wipe; show them side by side */
+  if (pair.before.height > pair.before.width) {
+    return (
+      <figure className={cn("mx-auto max-w-3xl", className)}>
+        <div className="grid grid-cols-2 gap-3 md:gap-5">
+          {[
+            { photo: pair.before, label: beforeLabel },
+            { photo: pair.after, label: afterLabel },
+          ].map(({ photo, label }) => (
+            <div
+              key={photo.src}
+              className="relative aspect-[3/4] overflow-hidden rounded-xs bg-soft"
+            >
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                sizes="(min-width: 768px) 24rem, 50vw"
+                className="object-cover"
+              />
+              <span className="eyebrow absolute bottom-3 left-3 rounded-xs bg-night/80 px-2.5 py-1.5 text-[10px] text-on-night backdrop-blur">
+                {label}
+              </span>
+            </div>
+          ))}
+        </div>
+        {pair.caption ? (
+          <figcaption className="mt-3 text-sm text-on-night-2">
+            {pair.caption}
+          </figcaption>
+        ) : null}
+      </figure>
+    )
+  }
+
   return (
     <figure className={cn("group", className)}>
       <div className="relative aspect-[16/10] overflow-hidden rounded-xs bg-soft select-none">
@@ -45,10 +82,10 @@ export function BeforeAfterSlider({
           />
         </div>
         <span className="eyebrow absolute bottom-4 left-4 rounded-xs bg-night/80 px-2.5 py-1.5 text-[10px] text-on-night backdrop-blur">
-          Before
+          {beforeLabel}
         </span>
         <span className="eyebrow absolute right-4 bottom-4 rounded-xs bg-night/80 px-2.5 py-1.5 text-[10px] text-on-night backdrop-blur">
-          After
+          {afterLabel}
         </span>
         <div
           aria-hidden
@@ -61,7 +98,7 @@ export function BeforeAfterSlider({
           </span>
         </div>
         <label htmlFor={id} className="sr-only">
-          Compare before and after
+          Compare {beforeLabel.toLowerCase()} and {afterLabel.toLowerCase()}
         </label>
         <input
           id={id}

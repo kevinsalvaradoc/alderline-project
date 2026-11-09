@@ -113,7 +113,7 @@ export default function HomePage() {
       </section>
 
       {/* -------------------------------------------------------- Services */}
-      <section id="services" className="scroll-mt-20">
+      <section id="services">
         <div className="shell py-24 md:py-32">
           <SectionHeading
             center

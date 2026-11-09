@@ -175,7 +175,7 @@ const parkRidge: TownPage = {
   },
   heading: "Roofing, Siding & Gutters in Park Ridge, IL.",
   intro: [
-    "Alderline Exteriors provides roofing, siding, gutters, and storm restoration services for residential and commercial properties in Park Ridge, Illinois. Whether you're planning a roof replacement, updating siding, or improving drainage, we focus on careful workmanship, clear recommendations, and a professional project experience.",
+    "Alderline Exteriors provides roofing, siding, gutters and storm restoration for residential and commercial properties in Park Ridge, Illinois, from roof replacements to new siding and better drainage.",
     "Park Ridge has one of the widest mixes of house styles near Chicago. A 1920s Tudor Revival can sit a few doors from a wartime Georgian, a postwar Cape Cod and a house finished last year.",
     "Each of those roofs fails in its own way. Steep Tudor gables, plain Georgian hip roofs and Cape Cod dormers all need different flashing, ventilation and gutter layouts. We look at the house you have before we recommend anything.",
   ],
@@ -220,7 +220,7 @@ const parkRidge: TownPage = {
   },
   serviceNotes: {
     roofing:
-      "We replace and repair roofs on Park Ridge Tudors, Georgians and Cape Cods, with extra attention to valleys, chimneys and dormer flashing. Flat sections on additions, garages and commercial buildings get TPO, EPDM or torch-down modified bitumen.",
+      "We replace and repair roofs on Park Ridge Tudors, Georgians and Cape Cods, including the valleys, chimneys and dormer flashing where those roofs tend to leak. Flat sections on additions, garages and commercial buildings get TPO, EPDM or torch-down modified bitumen.",
     siding:
       "Siding work in Park Ridge needs a City permit, so schedules account for the City's review time.",
     gutters:

@@ -10,13 +10,13 @@ export const serviceAreas = {
   seo: {
     title: "Roofing, Siding & Gutters in Chicago & Suburbs | Alderline",
     description:
-      "Alderline Exteriors provides residential and commercial roofing, siding, gutters, and storm restoration across Chicago, Park Ridge, Norridge, Skokie, and nearby suburbs.",
+      "Residential and commercial roofing, siding, gutters and storm restoration across Chicago, Park Ridge, Norridge, Skokie and nearby suburbs.",
   },
   hero: {
     eyebrow: "Where we work",
     heading: "Roofing, Siding & Gutters Across Chicago & Nearby Suburbs.",
     intro:
-      "Alderline Exteriors provides residential and commercial roofing, siding, gutters, and storm restoration services throughout Chicago's north and northwest side and surrounding suburbs. From residential roof replacements to commercial flat roofing and exterior improvements, we bring careful workmanship, clear communication, and attention to detail to every project.",
+      "Alderline Exteriors provides residential and commercial roofing, siding, gutters and storm restoration throughout Chicago's north and northwest side and surrounding suburbs, from roof replacements on homes to flat roofs on commercial buildings.",
   },
   cities: {
     eyebrow: "Cities & communities",
@@ -36,7 +36,7 @@ export const serviceAreas = {
       {
         name: "Siding",
         href: "/siding",
-        text: "Siding installation, replacement, and repairs with attention to weather protection and exterior appearance.",
+        text: "Siding installation, replacement and repairs, including the weather barrier and trim.",
       },
       {
         name: "Gutters",

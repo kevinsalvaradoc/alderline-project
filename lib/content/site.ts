@@ -5,7 +5,10 @@
 export const site = {
   name: "Alderline Exteriors",
   legalName: "Alderline Exteriors LLC",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://alderlineexteriors.com",
+  /** No trailing slash, so `${site.url}/path` never doubles it */
+  url: (
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://alderlineexteriors.com"
+  ).replace(/\/+$/, ""),
   phone: {
     display: "(773) 453-4770",
     href: "tel:+17734534770",
@@ -30,12 +33,10 @@ export const site = {
   /** Pending (brief 13). The warranty block shows once this is set. */
   warrantyText: null as string | null,
   mission:
-    "Alderline was created with the goal of building an exterior company that homeowners can rely on for clear communication, quality workmanship, transparency, and a professional experience from the initial inspection through completion.",
+    "An exterior company property owners can rely on: straight answers, honest recommendations and work done right, from the first inspection to the final walkthrough.",
   social: [] as { label: string; href: string }[],
   /** Google Business Profile review link. Shows "Leave us a review" once set. */
   googleReviewUrl: null as string | null,
-  /** Reviews page switch (brief section 3, item 11) */
-  reviewsEnabled: false,
   /**
    * Verified credentials. Each line renders only once it is filled in and
    * checked against the source document. Never fill these with guesses.
@@ -60,8 +61,8 @@ export const site = {
  */
 export function trustPoints() {
   return [
-    { icon: "craft", label: "Careful workmanship" },
-    { icon: "talk", label: "Clear communication" },
+    { icon: "doc", label: "Written estimates" },
+    { icon: "craft", label: "Shingle & flat roofing" },
     { icon: "building", label: "Residential & commercial" },
     { icon: "pin", label: "Chicago & surrounding suburbs" },
   ] as { icon: "craft" | "talk" | "doc" | "shield" | "pin" | "building"; label: string }[]
@@ -98,8 +99,8 @@ export const projectProcess = [
 /** The client's brand values (brief 12.5). Same wording on Home, About and service pages. */
 export const values = [
   {
-    title: "Clear, responsive communication",
-    text: "You always know what is happening on your project, and you get a quick answer when you ask.",
+    title: "Quick, straight answers",
+    text: "You know what is happening on your project, and you hear back when you ask.",
   },
   {
     title: "Honest recommendations",
@@ -110,8 +111,8 @@ export const values = [
     text: "Clear findings, photos and a written estimate you can read line by line.",
   },
   {
-    title: "Workmanship and detail",
-    text: "Flashing, edges and transitions get the same attention as the parts everyone sees.",
+    title: "Built right underneath",
+    text: "Flashing, edges and transitions are built to the same standard as the parts everyone sees.",
   },
   {
     title: "Clean job sites",
@@ -136,7 +137,7 @@ export const coreServices = [
     name: "Siding",
     href: "/siding",
     summary:
-      "Siding installation, replacement, and repair with a focus on weather protection, careful detailing, and a clean, lasting finish.",
+      "Siding installation, replacement and repair in vinyl, fiber cement, wood, metal, and stone and brick veneer.",
   },
   {
     id: "gutters",

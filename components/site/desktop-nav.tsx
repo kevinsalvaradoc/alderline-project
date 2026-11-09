@@ -35,6 +35,8 @@ export function DesktopNav() {
   const panelId = useId()
   const wrapRef = useRef<HTMLDivElement>(null)
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(null)
+  /* Hover already opened the menu: the click that follows must not close it */
+  const hoverOpened = useRef(false)
   const [lastPath, setLastPath] = useState(pathname)
 
   if (pathname !== lastPath) {
@@ -70,9 +72,11 @@ export function DesktopNav() {
         className="flex"
         onMouseEnter={() => {
           if (closeTimer.current) clearTimeout(closeTimer.current)
+          if (!open) hoverOpened.current = true
           setOpen(true)
         }}
         onMouseLeave={() => {
+          hoverOpened.current = false
           closeTimer.current = setTimeout(() => setOpen(false), 160)
         }}
         onBlur={(e) => {
@@ -83,7 +87,12 @@ export function DesktopNav() {
           type="button"
           aria-expanded={open}
           aria-controls={panelId}
-          onClick={() => setOpen((v) => !v)}
+          onClick={() => {
+            if (hoverOpened.current) {
+              hoverOpened.current = false
+              setOpen(true)
+            } else setOpen((v) => !v)
+          }}
           className={cn(linkClass, "gap-1.5")}
           data-active={servicesActive}
         >

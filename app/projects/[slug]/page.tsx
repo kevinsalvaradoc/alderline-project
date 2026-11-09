@@ -34,7 +34,9 @@ export async function generateMetadata({
   const p = getProject(slug)
   return p
     ? pageMetadata({
-        title: `${p.title} | ${townName(p.town)}, IL | Alderline Exteriors`,
+        title: p.town
+          ? `${p.title} | ${townName(p.town)}, IL | Alderline Exteriors`
+          : `${p.title} | Alderline Exteriors`,
         description: p.summary,
         path: `/projects/${p.slug}`,
         image: p.cover.src,
@@ -54,8 +56,9 @@ export default async function ProjectPage({
 
   const facts = [
     ["Service", serviceName(p.service)],
-    ["Location", `${townName(p.town)}, IL`],
-    ["Completed", p.completed],
+    ...(p.propertyType ? [["Property", p.propertyType]] : []),
+    ...(p.town ? [["Location", `${townName(p.town)}, IL`]] : []),
+    ...(p.completed ? [["Completed", p.completed]] : []),
     ...(p.materials?.length ? [["Materials", p.materials.join(", ")]] : []),
   ]
 
@@ -151,16 +154,18 @@ export default async function ProjectPage({
                 />
               </Link>
             ) : null}
-            <Link
-              href={`/service-areas/${p.town}`}
-              className="group flex items-center justify-between border-b border-line py-3 text-[15px] font-medium"
-            >
-              Our work in {townName(p.town)}
-              <ArrowRight
-                aria-hidden
-                className="size-4 text-brand-ink transition-transform group-hover:translate-x-1"
-              />
-            </Link>
+            {p.town ? (
+              <Link
+                href={`/service-areas/${p.town}`}
+                className="group flex items-center justify-between border-b border-line py-3 text-[15px] font-medium"
+              >
+                Our work in {townName(p.town)}
+                <ArrowRight
+                  aria-hidden
+                  className="size-4 text-brand-ink transition-transform group-hover:translate-x-1"
+                />
+              </Link>
+            ) : null}
           </div>
         </aside>
       </section>
@@ -171,7 +176,7 @@ export default async function ProjectPage({
             <SectionHeading
               onNight
               eyebrow="Before & after"
-              title="The difference is in the details."
+              title="See the change."
             />
             <div className="mt-12 grid gap-12">
               {p.beforeAfter.map((pair) => (

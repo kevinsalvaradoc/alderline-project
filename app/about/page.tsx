@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, ArrowUpRight, SealCheck } from "@phosphor-icons/react/dist/ssr"
 
@@ -68,6 +69,42 @@ export default function AboutPage() {
           reveal
         />
       </section>
+
+      {/* Team: names and roles as supplied; portraits appear once added */}
+      {about.team.members.length ? (
+        <section className="border-t border-line">
+          <div className="shell grid gap-12 py-20 md:py-28 lg:grid-cols-[0.9fr_1.4fr] lg:gap-20">
+            <SectionHeading
+              eyebrow={about.team.eyebrow}
+              title={about.team.heading}
+              lead={about.team.intro}
+            />
+            <ul data-reveal-stagger className="grid gap-10 sm:grid-cols-2 sm:gap-8">
+              {about.team.members.map((m) => (
+                <li key={m.name} className="border-t border-line-strong pt-6">
+                  {m.photo ? (
+                    <span className="relative mb-6 block aspect-[4/5] overflow-hidden rounded-xs bg-soft">
+                      <Image
+                        src={m.photo.src}
+                        alt={m.photo.alt}
+                        fill
+                        sizes="(min-width: 1024px) 28vw, (min-width: 640px) 45vw, 100vw"
+                        className="object-cover"
+                      />
+                    </span>
+                  ) : null}
+                  <p className="font-display text-[2rem] leading-tight">
+                    {m.name}
+                  </p>
+                  <p className="eyebrow mt-3 text-[11px] text-brand-ink">
+                    {m.role}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
 
       {/* One exterior, coordinated */}
       <section className="border-t border-line bg-surface">

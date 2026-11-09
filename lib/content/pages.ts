@@ -1,4 +1,4 @@
-import type { Faq, Point } from "./types"
+import type { Faq, ImageAsset, Point } from "./types"
 
 /** contactPage, aboutPage and legal pages (brief section 6) */
 
@@ -56,13 +56,13 @@ export const about = {
   },
   heading: "An exterior company built on doing it properly.",
   intro:
-    "Alderline Exteriors was established with a straightforward vision: to bring a more thoughtful, professional approach to exterior construction. Serving residential and commercial properties throughout Chicago and the surrounding suburbs, we focus on careful workmanship, honest recommendations, clear communication, and attention to the details that matter.",
+    "Alderline Exteriors is a roofing, siding and gutter company serving homes and commercial buildings across Chicago and the nearby suburbs. We inspect, explain what we find, put it in writing, and do the work properly.",
   story: {
     eyebrow: "Our story",
     heading: "Built Around a Better Way of Doing Business.",
     body: [
-      "Alderline Exteriors was created around the belief that exterior construction should be a more straightforward, professional experience. Property owners deserve to understand the work being recommended, know what to expect throughout the project, and feel confident that the important details are being addressed.",
-      "Our approach is centered on clear communication, thoughtful planning, careful workmanship, and respect for every property we work on.",
+      "Alderline Exteriors started with a simple idea: exterior work should be straightforward. You should understand what is being recommended and why, know what to expect at each step, and see the finished work before anyone calls it done.",
+      "In practice that means honest recommendations, a written estimate, an organized job site and a walkthrough at the end of every project.",
     ],
   },
   coordinated: {
@@ -93,24 +93,24 @@ export const about = {
         text: "We explain what we observe and recommend appropriate solutions based on the property's condition and project requirements.",
       },
       {
-        title: "Clear Communication",
-        text: "Property owners should understand the scope of work, expectations, and next steps throughout their project.",
+        title: "Straight Answers",
+        text: "You should understand the scope, the schedule and the next step at every point of the project.",
       },
       {
-        title: "Attention to Detail",
-        text: "We pay attention to the installation details, materials, transitions, and finishing work that make a well-executed exterior project.",
+        title: "The Parts You Don't See",
+        text: "Flashing, transitions and finishing work are done as well as the parts everyone sees.",
       },
       {
         title: "Respect for Your Property",
-        text: "We approach each project with consideration for the property, surrounding areas, site organization, and the overall customer experience.",
+        text: "Materials staged neatly, the site kept organized, and the area cleaned up when we leave.",
       },
     ] satisfies Point[],
   },
   mission:
-    "At Alderline Exteriors, our goal is simple: deliver exterior construction services with integrity, attention to detail, and clear communication. We believe every property deserves thoughtful recommendations, careful workmanship, and a professional experience from the first conversation to the final walkthrough.",
+    "Our goal is simple: honest exterior work, explained clearly and done properly, from the first conversation to the final walkthrough.",
   approach: {
     eyebrow: "Our approach",
-    heading: "A Thoughtful Approach From Start to Finish.",
+    heading: "From First Call to Final Walkthrough.",
     steps: [
       {
         title: "Understanding the Property",
@@ -121,12 +121,12 @@ export const about = {
         text: "We explain the available options and provide a written estimate outlining the recommended scope.",
       },
       {
-        title: "Careful Planning",
+        title: "Planning",
         text: "We coordinate materials, scheduling, and important project details before work begins.",
       },
       {
-        title: "Professional Execution",
-        text: "We focus on workmanship, communication, site organization, and the details relevant to the approved work.",
+        title: "The Work",
+        text: "The approved work is completed with the site kept organized and you kept up to date.",
       },
       {
         title: "Final Review",
@@ -136,6 +136,20 @@ export const about = {
   },
   areas:
     "Alderline Exteriors serves residential and commercial property owners throughout Chicago's north and northwest side and nearby suburbs, including Park Ridge, Norridge, Skokie, Des Plaines, and surrounding communities.",
+  /**
+   * Team (client, Nov 2026). Names and roles exactly as supplied; the client
+   * asked not to be described as owners. Add `photo` once professional
+   * portraits arrive and it shows automatically.
+   */
+  team: {
+    eyebrow: "The team",
+    heading: "The people behind Alderline.",
+    intro: "A local team, and the people who run Alderline day to day.",
+    members: [
+      { name: "Kevin Alvarado", role: "General Manager" },
+      { name: "Jeffry Ventura", role: "Operations Manager" },
+    ] as { name: string; role: string; photo?: ImageAsset }[],
+  },
   credentials: {
     eyebrow: "Credentials & warranty",
     heading: "Verified, in writing.",

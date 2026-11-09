@@ -4,7 +4,7 @@ import { ArrowRight } from "@phosphor-icons/react/dist/ssr"
 
 import { cn } from "@/lib/utils"
 import type { Project } from "@/lib/content/types"
-import { serviceName, townName } from "./project-grid"
+import { projectMeta } from "./project-grid"
 
 /** Horizontal, snap-scrolling row of project covers on night bands */
 export function FeaturedProjects({
@@ -40,7 +40,7 @@ export function FeaturedProjects({
               <span>
                 <span className="block font-semibold">{p.title}</span>
                 <span className="mt-1 block text-sm text-on-night-2">
-                  {serviceName(p.service)} · {townName(p.town)}, IL
+                  {projectMeta(p, false)}
                 </span>
               </span>
               <ArrowRight

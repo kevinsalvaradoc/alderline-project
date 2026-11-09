@@ -109,12 +109,14 @@ export function ProjectsBrowser({
           value={service}
           onChange={(v) => change(() => setService(v))}
         />
-        <FilterRow
-          label="Town"
-          options={towns}
-          value={town}
-          onChange={(v) => change(() => setTown(v))}
-        />
+        {towns.length > 1 ? (
+          <FilterRow
+            label="Town"
+            options={towns}
+            value={town}
+            onChange={(v) => change(() => setTown(v))}
+          />
+        ) : null}
       </div>
       <p className="mt-6 text-sm text-ink-3" aria-live="polite">
         {count} {count === 1 ? "project" : "projects"}

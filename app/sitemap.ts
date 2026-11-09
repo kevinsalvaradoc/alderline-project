@@ -5,13 +5,13 @@ import { servicePages } from "@/lib/content/services"
 import { towns } from "@/lib/content/towns"
 import { projects } from "@/lib/content/projects"
 import { articles } from "@/lib/content/articles"
+import { publishedReviews } from "@/lib/content/reviews"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "/",
     "/about",
     ...servicePages.map((p) => `/${p.path}`),
-    // The gallery joins the sitemap with its first real project
     ...(projects.length ? ["/projects"] : []),
     ...projects.map((p) => `/projects/${p.slug}`),
     "/resources",
@@ -20,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/service-areas",
     ...towns.map((t) => `/service-areas/${t.slug}`),
     "/privacy-policy",
-    ...(site.reviewsEnabled ? ["/reviews"] : []),
+    ...(publishedReviews().length ? ["/reviews"] : []),
   ]
   return paths.map((path) => ({
     url: `${site.url}${path === "/" ? "" : path}`,

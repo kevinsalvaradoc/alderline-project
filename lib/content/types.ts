@@ -24,7 +24,6 @@ export type ImageKey =
   | "about"
   | "contact"
   | "evening"
-  | "dormer"
   | "estate"
   | "stormDamage"
   | "gutterDetail"
@@ -199,6 +198,8 @@ export type BeforeAfter = {
   before: ImageAsset
   after: ImageAsset
   caption?: string
+  /** Badge text, default ["Before", "After"]. Use e.g. ["Tear-off", "Finished"] when the first photo is mid-project. */
+  labels?: [string, string]
 }
 
 /**
@@ -209,10 +210,13 @@ export type BeforeAfter = {
 export type Project = {
   slug: string
   title: string
-  town: TownSlug
+  /** Only when confirmed by the client. Without it the project is not tied to a town page. */
+  town?: TownSlug
   service: ServiceId
-  /** Month and year, e.g. "June 2026" */
-  completed: string
+  /** Month and year, e.g. "June 2026". Only when confirmed by the client. */
+  completed?: string
+  /** Residential or commercial, when known */
+  propertyType?: "Residential" | "Commercial"
   summary: string
   description: string[]
   cover: ImageAsset
@@ -259,11 +263,14 @@ export type Article = {
 export type Review = {
   /** First name and last initial, as the customer signs it */
   name: string
-  town: TownSlug
+  /** Only if the customer's town is known; Google reviews usually don't say */
+  town?: TownSlug
   rating: number
   text: string
   date: string
   service?: ServiceId
   source?: "Google" | "Direct"
+  /** Link to the original review (e.g. the Google review), when available */
+  url?: string
   published: boolean
 }

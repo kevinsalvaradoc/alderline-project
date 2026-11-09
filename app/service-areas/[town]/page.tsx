@@ -3,7 +3,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr"
 
-import { coreServices, site } from "@/lib/content/site"
+import { coreServices } from "@/lib/content/site"
 import { getTown, towns } from "@/lib/content/towns"
 import { coverage } from "@/lib/content/service-areas"
 import { projectsByTown } from "@/lib/content/projects"
@@ -48,9 +48,7 @@ export default async function TownPage({
   if (!town) notFound()
 
   const townProjects = projectsByTown(town.slug)
-  const townReviews = site.reviewsEnabled
-    ? publishedReviews().filter((r) => r.town === town.slug)
-    : []
+  const townReviews = publishedReviews().filter((r) => r.town === town.slug)
   const nearby = town.nearby
     .map((s) => getTown(s))
     .filter((t): t is NonNullable<typeof t> => Boolean(t))
