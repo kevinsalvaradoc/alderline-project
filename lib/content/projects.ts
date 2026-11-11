@@ -81,14 +81,14 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    slug: "backyard-shed-re-sided-in-vinyl",
-    title: "Backyard Shed Re-Sided in Vinyl",
+    slug: "backyard-garage-re-sided-in-vinyl",
+    title: "Backyard Garage Re-Sided in Vinyl",
     service: "siding",
     propertyType: "Residential",
     summary:
-      "A weathered backyard shed brought back with new vinyl siding and white trim.",
+      "A weathered backyard garage brought back with new vinyl siding and white trim.",
     description: [
-      "The shed's old siding was worn and damaged.",
+      "The garage's old siding was worn and damaged.",
       "It now has new gray-green vinyl siding with white trim at the corners, windows and door.",
     ],
     cover: photos.shedAfter,

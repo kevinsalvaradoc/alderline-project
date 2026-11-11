@@ -244,7 +244,7 @@ export function HeroBackdrop({ image }: { image: ImageKey }) {
             loading="eager"
             fetchPriority="high"
             sizes="100vw"
-            quality={50}
+            quality={85}
             className="object-cover"
           />
         </div>

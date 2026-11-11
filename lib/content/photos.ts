@@ -108,13 +108,13 @@ export const photos = {
   ),
   shedBefore: w(
     "shed-before-siding",
-    "Backyard shed before the work: worn, damaged siding and an old door",
+    "Backyard garage before the work: worn, damaged siding and an old door",
     1800,
     2400
   ),
   shedAfter: w(
     "shed-after-vinyl-siding",
-    "The same shed after: new gray-green vinyl siding, white trim and a new white door",
+    "The same garage after: new gray-green vinyl siding, white trim and a new white door",
     1800,
     2400
   ),

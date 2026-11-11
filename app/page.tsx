@@ -53,7 +53,7 @@ export default function HomePage() {
                 loading="eager"
                 fetchPriority="high"
                 sizes="100vw"
-                quality={50}
+                quality={85}
                 className="object-cover object-[60%_center]"
               />
             </div>
