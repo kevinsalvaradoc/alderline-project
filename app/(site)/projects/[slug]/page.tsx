@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr"
@@ -14,9 +13,11 @@ import {
   HeroTitle,
   CtaBand,
   Eyebrow,
+  NumberedPoints,
   SectionHeading,
 } from "@/components/site/blocks"
 import { Gallery } from "@/components/site/gallery"
+import { HeroImage } from "@/components/site/hero-image"
 import { JsonLd } from "@/components/site/json-ld"
 import { serviceName, townName } from "@/components/site/project-grid"
 import { Paragraphs } from "@/components/site/rich-text"
@@ -59,6 +60,7 @@ export default async function ProjectPage({
     ...(p.propertyType ? [["Property", p.propertyType]] : []),
     ...(p.town ? [["Location", `${townName(p.town)}, IL`]] : []),
     ...(p.completed ? [["Completed", p.completed]] : []),
+    ...(p.duration ? [["Time on site", p.duration]] : []),
     ...(p.materials?.length ? [["Materials", p.materials.join(", ")]] : []),
   ]
 
@@ -71,16 +73,7 @@ export default async function ProjectPage({
             data-parallax="8"
             className="hero-media absolute inset-x-0 -inset-y-[10%]"
           >
-            <Image
-              src={p.cover.src}
-              alt=""
-              fill
-              loading="eager"
-              fetchPriority="high"
-              sizes="100vw"
-              quality={85}
-              className="object-cover"
-            />
+            <HeroImage src={p.cover.src} />
           </div>
           <div className="absolute inset-0 bg-gradient-to-t from-night via-night/50 to-night/30" />
         </div>
@@ -169,6 +162,20 @@ export default async function ProjectPage({
           </div>
         </aside>
       </section>
+
+      {/* Case study: what made the job hard, in the client's own words */}
+      {p.challenges?.length ? (
+        <section className="border-t border-line bg-surface">
+          <div className="shell grid gap-12 py-20 md:py-28 lg:grid-cols-[0.85fr_1.4fr] lg:gap-20">
+            <SectionHeading
+              eyebrow="Challenges"
+              title="What this job asked of us."
+              className="lg:sticky lg:top-36 lg:self-start"
+            />
+            <NumberedPoints items={p.challenges} columns={2} />
+          </div>
+        </section>
+      ) : null}
 
       {p.beforeAfter?.length ? (
         <section className="on-night bg-night text-on-night">

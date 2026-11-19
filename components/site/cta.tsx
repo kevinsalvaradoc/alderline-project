@@ -57,10 +57,18 @@ export function EstimateLink({
   icon = true,
   magnetic,
   service,
-}: CtaProps & { service?: ServiceId }) {
+  href,
+}: CtaProps & {
+  service?: ServiceId
+  /** Overrides the contact page, e.g. "#estimate" on a landing page */
+  href?: string
+}) {
   return (
     <Link
-      href={service ? `/contact?service=${service}#estimate` : "/contact#estimate"}
+      href={
+        href ??
+        (service ? `/contact?service=${service}#estimate` : "/contact#estimate")
+      }
       data-magnetic={magnetic || undefined}
       onClick={() =>
         track("cta_click", { position, label: "request_estimate" })

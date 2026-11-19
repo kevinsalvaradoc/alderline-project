@@ -1,4 +1,5 @@
 import type { TownPage, TownSlug } from "./types"
+import cms_towns from "./cms/towns.json"
 
 /**
  * Town pages. Each page is written for that town's housing stock, weather
@@ -557,13 +558,16 @@ const norridge: TownPage = {
   nearby: ["chicago-il", "park-ridge-il", "des-plaines-il"],
 }
 
-export const towns: TownPage[] = [
+export const townsDefaults: TownPage[] = [
   chicago,
   parkRidge,
   desPlaines,
   skokie,
   norridge,
 ]
+
+export const towns: TownPage[] =
+  (cms_towns as unknown as TownPage[] | null) ?? townsDefaults
 
 export function getTown(slug: string): TownPage | undefined {
   return towns.find((town) => town.slug === (slug as TownSlug))

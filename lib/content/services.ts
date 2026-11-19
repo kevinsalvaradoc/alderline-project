@@ -1,4 +1,5 @@
 import type { ServicePage } from "./types"
+import cms_servicePages from "./cms/services.json"
 
 /**
  * Service pages (brief sections 4 and 12). Anything in [square brackets] is a
@@ -15,7 +16,7 @@ import type { ServicePage } from "./types"
  *   Windows, tuckpointing and interior repairs are not advertised unless the
  *   client confirms them (client, Oct 2026).
  */
-export const servicePages: ServicePage[] = [
+export const servicePagesDefaults: ServicePage[] = [
   // ---------------------------------------------------------------- Roofing hub
   // Copy approved by the client (Oct 2026). Residential pitched roofs and
   // commercial flat roofs. Flat systems: TPO, EPDM and torch-down modified
@@ -190,7 +191,8 @@ export const servicePages: ServicePage[] = [
       heading: "Roof Replacement in Chicago",
       intro:
         "Alderline Exteriors replaces roofs on residential and commercial properties throughout Chicago's north and northwest side and nearby suburbs, from aging shingle roofs to flat and low-slope systems. We plan each replacement around the building and put the scope in writing before work begins.",
-      image: "roofReplacement",
+      // Not the proof project's photo: that one shows just below
+      image: "evening",
     },
     stops: ["Tear-off", "Deck check", "Underlayment", "Shingles", "Ventilation"],
     stopsLabel: "A pitched-roof replacement typically includes:",
@@ -218,12 +220,6 @@ export const servicePages: ServicePage[] = [
             title: "Widespread storm damage",
             text: "Hail or wind damage spread across several slopes of the roof.",
           },
-        ],
-      },
-      {
-        heading: "A Clean Job Site.",
-        body: [
-          "We take care to protect surrounding areas, organize materials, and manage debris throughout the project. Once the work is complete, we clean the job site, check accessible areas for roofing debris and nails where applicable, and review the finished work with the property owner.",
         ],
       },
     ],
@@ -254,20 +250,7 @@ export const servicePages: ServicePage[] = [
         },
       ],
     },
-    benefits: [
-      {
-        title: "A Complete Roofing System",
-        text: "Roofing materials, underlayment, flashing, ventilation where applicable, and roof-edge details are planned to work together.",
-      },
-      {
-        title: "Decking Inspected During Replacement",
-        text: "Once existing roofing materials are removed, accessible roof decking can be evaluated. Any additional repairs are explained before proceeding with work outside the approved scope.",
-      },
-      {
-        title: "Protection Against Chicago Weather",
-        text: "Flashing, ventilation and roof-edge details help a roof handle Chicago's snow, rain, wind and freeze-thaw cycles.",
-      },
-    ],
+    // No `benefits` here: "What you receive" (sales.deliverables) covers it
     difference: [
       {
         title: "Replacement Recommendations Based on Condition",
@@ -276,14 +259,6 @@ export const servicePages: ServicePage[] = [
       {
         title: "Flashing & Transitions",
         text: "Roof penetrations, edges and wall transitions are written into the replacement scope.",
-      },
-      {
-        title: "Clear Documentation",
-        text: "Any unexpected conditions discovered during the work are documented and discussed before additional work is approved.",
-      },
-      {
-        title: "Organized Project Execution",
-        text: "We protect the property, keep the site organized, keep you updated and finish with a final walkthrough.",
       },
     ],
     process: [
@@ -312,6 +287,63 @@ export const servicePages: ServicePage[] = [
         text: "We clean the work area and review the completed roof replacement with you.",
       },
     ],
+    // Sales blocks (client request 3, Nov 2026). Every line restates something
+    // the client has already confirmed. Property-protection measures and the
+    // decking pricing/approval policy are left out until the client supplies
+    // them; add them to `protection.items` and `unexpected.policy`.
+    sales: {
+      proof: {
+        eyebrow: "A recent roof replacement",
+        heading: "Stripped to the deck, finished in new shingles.",
+        lead: "One of our own jobs, photographed from the same spot before and after.",
+        projectSlug: "roof-replacement-tear-off-to-new-shingles",
+      },
+      deliverables: {
+        eyebrow: "What you receive",
+        heading: "What comes with every roof replacement.",
+        lead: "From the first visit to the last nail check, this is what you can hold us to.",
+        items: [
+          {
+            title: "An inspection with photos",
+            text: "We inspect the roof and photograph what we find, so you see the condition for yourself.",
+          },
+          {
+            title: "A written estimate",
+            text: "The proposed materials, the scope of work and the project details, in writing before anything starts.",
+          },
+          {
+            title: "An expected schedule",
+            text: "A typical shingle roof takes about one to three days. We share the expected schedule with your estimate.",
+          },
+          {
+            title: "Permits taken care of",
+            text: "When a permit is required for our work, Alderline obtains it.",
+          },
+          {
+            title: "Updates as the work moves",
+            text: "You hear from us during the project, including anything found once the old roofing is off.",
+          },
+          {
+            title: "Cleanup and a final walkthrough",
+            text: "We clean the work area and walk the finished roof with you.",
+          },
+        ],
+      },
+      protection: {
+        heading: "Your property, protected.",
+        body: [
+          "We take care to protect surrounding areas, organize materials and manage debris throughout the project.",
+          "Once the work is complete, we clean the job site, check accessible areas for roofing debris and nails where applicable, and review the finished work with you.",
+        ],
+      },
+      unexpected: {
+        heading: "If we find rotten decking.",
+        body: [
+          "Decking can only be fully evaluated once the old roofing is removed.",
+          "If we find damaged boards, we photograph them, show you what we found and explain the repair before doing any work outside the approved scope.",
+        ],
+      },
+    },
     faqTitle: "Common Roof Replacement Questions",
     faqs: [
       {
@@ -566,7 +598,7 @@ export const servicePages: ServicePage[] = [
     hero: {
       heading: "Flat Roofing for Residential & Commercial Properties in Chicago.",
       intro:
-        "Alderline Exteriors installs and repairs flat and low-slope roofs on residential and commercial properties throughout Chicago's north and northwest side and nearby suburbs. We specialize in TPO, EPDM and torch-down modified bitumen, with drainage and flashing planned into every job.",
+        "Alderline Exteriors installs and repairs flat and low-slope roofs on residential and commercial properties throughout Chicago's north and northwest side and nearby suburbs. We install TPO, EPDM and torch-down modified bitumen systems, with drainage and flashing planned into every job.",
       image: "flatRoofing",
     },
     stops: ["TPO", "EPDM", "Torch-down modified bitumen", "Coatings", "Repairs"],
@@ -620,7 +652,7 @@ export const servicePages: ServicePage[] = [
       eyebrow: "Our flat roofing systems",
       heading: "Understanding Your Flat Roofing Options.",
       intro:
-        "We specialize in three flat roofing systems. None is always better than the others: the right one depends on the property's design, existing conditions, roof slope, intended use and project requirements.",
+        "We install three flat roofing systems. None is always better than the others: the right one depends on the property's design, existing conditions, roof slope, intended use and project requirements.",
       items: [
         {
           title: "TPO Roofing",
@@ -1568,6 +1600,9 @@ export const servicePages: ServicePage[] = [
     },
   },
 ]
+
+export const servicePages: ServicePage[] =
+  (cms_servicePages as unknown as ServicePage[] | null) ?? servicePagesDefaults
 
 export function getServicePage(path: string): ServicePage | undefined {
   const normalized = path.replace(/^\/+|\/+$/g, "")

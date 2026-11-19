@@ -11,11 +11,9 @@ import {
   Eyebrow,
   PageHero,
   Photo,
-  ProcessLine,
   SectionHeading,
 } from "@/components/site/blocks"
 import { Paragraphs, Text } from "@/components/site/rich-text"
-import { StandardPillars } from "@/components/site/standard-pillars"
 import { Testimonials } from "@/components/site/testimonials"
 
 export const metadata = pageMetadata({ ...about.seo, path: "/about" })
@@ -25,7 +23,10 @@ function credentialLines() {
   const c = site.credentials
   return [
     site.licenseNumber
-      ? { title: "Illinois roofing license", text: `License #${site.licenseNumber}` }
+      ? {
+          title: "Illinois roofing license",
+          text: `License #${site.licenseNumber}${site.licenseeName ? `, issued to ${site.licenseeName}` : ""}`,
+        }
       : null,
     c.insured && c.insuranceText
       ? { title: "Insurance", text: c.insuranceText }
@@ -70,7 +71,7 @@ export default function AboutPage() {
         />
       </section>
 
-      {/* Team: names and roles as supplied; portraits appear once added */}
+      {/* Team: names and roles as supplied; bios and portraits appear once added */}
       {about.team.members.length ? (
         <section className="border-t border-line">
           <div className="shell grid gap-12 py-20 md:py-28 lg:grid-cols-[0.9fr_1.4fr] lg:gap-20">
@@ -99,6 +100,11 @@ export default function AboutPage() {
                   <p className="eyebrow mt-3 text-[11px] text-brand-ink">
                     {m.role}
                   </p>
+                  {m.bio ? (
+                    <p className="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-ink-2">
+                      {m.bio}
+                    </p>
+                  ) : null}
                 </li>
               ))}
             </ul>
@@ -147,21 +153,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Values */}
-      <section className="shell py-20 md:py-28">
-        <SectionHeading
-          center
-          eyebrow={about.values.eyebrow}
-          title={about.values.heading}
-        />
-        <div className="mt-12">
-          <StandardPillars
-            items={about.values.items}
-            icons={["handshake", "talk", "ruler", "broom"]}
-          />
-        </div>
-      </section>
-
       {/* Mission */}
       <section className="on-night bg-night text-on-night">
         <figure className="shell py-20 md:py-28">
@@ -173,18 +164,6 @@ export default function AboutPage() {
             &ldquo;{about.mission}&rdquo;
           </blockquote>
         </figure>
-      </section>
-
-      {/* Approach */}
-      <section className="bg-surface">
-        <div className="shell grid gap-16 py-20 md:py-28 lg:grid-cols-[0.9fr_1.4fr] lg:gap-20">
-          <SectionHeading
-            eyebrow={about.approach.eyebrow}
-            title={about.approach.heading}
-            className="lg:sticky lg:top-36 lg:self-start"
-          />
-          <ProcessLine steps={about.approach.steps} />
-        </div>
       </section>
 
       {/* Credentials: only what is verified */}

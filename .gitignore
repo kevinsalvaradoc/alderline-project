@@ -43,3 +43,6 @@ next-env.d.ts
 
 # client photo/asset drops (originals stay out of the repo)
 *.zip
+
+# Payload local uploads (production uses Vercel Blob)
+/media

@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "helvetica",
+        "createdAt": "2026-11-17T15:48:59.879Z",
+        "reason": "Claude: transactional email HTML (lib/leads/deliver.ts) cannot load web fonts; system stack is the email-safe choice"
+      }
+    ]
+  }
+}

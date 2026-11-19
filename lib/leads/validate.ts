@@ -42,7 +42,13 @@ export type Lead = {
   utmSource: string
   utmMedium: string
   utmCampaign: string
+  utmTerm: string
+  utmContent: string
   referrer: string
+  /** Google Ads click IDs, for offline conversion import */
+  gclid: string
+  gbraid: string
+  wbraid: string
 }
 
 export type FieldErrors = Partial<
@@ -92,7 +98,12 @@ export function parseLead(
     utmSource: str(input.utmSource, 100),
     utmMedium: str(input.utmMedium, 100),
     utmCampaign: str(input.utmCampaign, 100),
+    utmTerm: str(input.utmTerm, 100),
+    utmContent: str(input.utmContent, 100),
     referrer: str(input.referrer, 300),
+    gclid: str(input.gclid, 200),
+    gbraid: str(input.gbraid, 200),
+    wbraid: str(input.wbraid, 200),
   }
   const errors: FieldErrors = {}
   if (lead.name.length < 2) errors.name = "Enter your full name."

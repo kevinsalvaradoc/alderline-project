@@ -1,11 +1,15 @@
 import { NextResponse, type NextRequest } from "next/server"
 
 import { deliverLead } from "@/lib/leads/deliver"
+import { hashIp, recentLeadCount } from "@/lib/leads/store"
 import { parseLead } from "@/lib/leads/validate"
 
 /*
- * Per-instance rate limit: 5 requests per IP per 10 minutes. Good enough for
- * spam bursts; swap for a shared store (e.g. Upstash) if abuse shows up.
+ * Two rate limits, 5 requests per visitor per 10 minutes:
+ * - per instance, in memory (cheap first line against bursts)
+ * - shared, by counting the visitor's recent leads in the database, so the
+ *   limit holds across serverless instances and cold starts.
+ * A Vercel Firewall rate-limit rule on /api/estimate adds an edge layer.
  */
 const WINDOW_MS = 10 * 60 * 1000
 const LIMIT = 5
@@ -45,6 +49,11 @@ export async function POST(request: NextRequest) {
     return respond(200, { ok: true }, "/thank-you")
   }
 
+  // Too fast to be a person (JS submissions only; no-JS posts have no timer)
+  if (typeof body.elapsedMs === "number" && body.elapsedMs < 2500) {
+    return respond(200, { ok: true }, "/thank-you")
+  }
+
   const ip =
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
     request.headers.get("x-real-ip") ??
@@ -66,7 +75,16 @@ export async function POST(request: NextRequest) {
     )
   }
 
-  const result = await deliverLead(parsed.lead)
+  const ipHash = hashIp(ip)
+  if ((await recentLeadCount(ipHash, WINDOW_MS)) >= LIMIT) {
+    return respond(
+      429,
+      { ok: false, message: "Too many requests. Please call us instead." },
+      "/contact?error=rate#estimate"
+    )
+  }
+
+  const result = await deliverLead(parsed.lead, ipHash)
   if (!result.ok) {
     return respond(
       502,
@@ -74,5 +92,5 @@ export async function POST(request: NextRequest) {
       "/contact?error=send#estimate"
     )
   }
-  return respond(200, { ok: true }, "/thank-you")
+  return respond(200, { ok: true, id: result.id }, "/thank-you")
 }

@@ -1,4 +1,5 @@
 import type { Review } from "./types"
+import cms_reviews from "./cms/reviews.json"
 
 /**
  * Verified customer reviews (client, Nov 2026: "structure the website so we
@@ -24,6 +25,9 @@ import type { Review } from "./types"
  * About page, matching town pages and /reviews (which also joins the sitemap).
  * Set published: false to hide one without deleting it.
  */
-export const reviews: Review[] = []
+export const reviewsDefaults: Review[] = []
+
+export const reviews: Review[] =
+  (cms_reviews as unknown as Review[] | null) ?? reviewsDefaults
 
 export const publishedReviews = () => reviews.filter((r) => r.published)

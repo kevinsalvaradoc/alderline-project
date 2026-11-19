@@ -137,7 +137,7 @@ Two grounds alternate down every page: **cool white** and **night**, a deep navy
 
 GSAP (ScrollTrigger, SplitText, Flip) and Lenis, loaded after hydration (`components/motion/motion-root.tsx`). Pages declare intent with data attributes; the runtime builds the timelines.
 
-- **First visit**: a 1.3s navy curtain with the logo rising out of a blur and a blue progress rule, then it lifts (once per session, CSS only, armed by the inline script; never shown without JS or under reduced motion).
+- **First visit**: a 1.3s navy curtain with the logo rising out of a blur and a blue progress rule, then it lifts (once per session, desktop widths only, CSS only, armed by the inline script; never on phones, for ad traffic, on landing pages, without JS or under reduced motion).
 - **Hero (CSS only, plays at first paint)**: every word of the H1 rises out of its own mask with a slight tilt; the photo settles from 1.12 scale and drifts against the pointer; eyebrow, copy, actions and trust bar fade up; a looping scroll cue.
 - **Headings**: words rise inside masked lines (SplitText lines + words). Eyebrow hairlines draw and the letters close in.
 - **Scroll**:

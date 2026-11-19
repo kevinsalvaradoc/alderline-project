@@ -1,0 +1,85 @@
+/*
+ * Alderline admin theme: Payload's own UI, recoloured with the site's logo
+ * blue (DESIGN.md: one action color) and the brand marks.
+ */
+:root {
+  --alderline-action: #0b57d0;
+  --alderline-action-hover: #0846a8;
+  --alderline-navy: #08132a;
+}
+
+/* Primary actions in logo blue */
+.btn--style-primary {
+  background-color: var(--alderline-action);
+  color: #fff;
+}
+.btn--style-primary:hover,
+.btn--style-primary:focus-visible {
+  background-color: var(--alderline-action-hover);
+}
+:focus-visible {
+  outline-color: var(--alderline-action);
+}
+
+/* Logo on the login screen */
+.alderline-logo img {
+  display: block;
+  width: min(240px, 60vw);
+  height: auto;
+}
+.alderline-logo__dark,
+html[data-theme="dark"] .alderline-logo__light {
+  display: none !important;
+}
+html[data-theme="dark"] .alderline-logo__dark {
+  display: block !important;
+}
+.alderline-icon {
+  display: block;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+/* Dashboard welcome panel */
+.alderline-welcome {
+  margin-bottom: calc(var(--base) * 2);
+  padding: calc(var(--base) * 1.5);
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 4px;
+  background: var(--theme-elevation-0);
+}
+.alderline-welcome h2 {
+  margin: 0 0 calc(var(--base) * 0.25);
+}
+.alderline-welcome p {
+  margin: 0 0 var(--base);
+  color: var(--theme-elevation-600);
+}
+.alderline-welcome ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: calc(var(--base) * 0.5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.alderline-welcome a {
+  display: grid;
+  gap: 4px;
+  height: 100%;
+  padding: calc(var(--base) * 0.75);
+  border: 1px solid var(--theme-elevation-100);
+  border-radius: 4px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 200ms ease;
+}
+.alderline-welcome a:hover,
+.alderline-welcome a:focus-visible {
+  border-color: var(--alderline-action);
+}
+.alderline-welcome a span {
+  color: var(--theme-elevation-600);
+  font-size: 13px;
+}

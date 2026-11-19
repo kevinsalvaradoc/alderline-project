@@ -3,8 +3,9 @@ import Link from "next/link"
 import { CaretRight, Plus } from "@phosphor-icons/react/dist/ssr"
 
 import { cn } from "@/lib/utils"
-import { images } from "@/lib/content/images"
-import type { Faq, ImageKey, Point, ServiceId } from "@/lib/content/types"
+import { HeroImage } from "./hero-image"
+import { imageOf } from "@/lib/content/images"
+import type { Faq, ImageRef, Point, ServiceId } from "@/lib/content/types"
 import { breadcrumbSchema, faqSchema } from "@/lib/schema"
 import { JsonLd } from "./json-ld"
 import { Paragraphs, Text } from "./rich-text"
@@ -20,7 +21,7 @@ export function Photo({
   reveal = false,
   zoom = false,
 }: {
-  image: ImageKey
+  image: ImageRef
   className?: string
   sizes: string
   priority?: boolean
@@ -29,7 +30,7 @@ export function Photo({
   /** Slow zoom when a parent `group` is hovered */
   zoom?: boolean
 }) {
-  const img = images[image]
+  const img = imageOf(image)
   return (
     <figure
       data-image-reveal={reveal || undefined}
@@ -229,7 +230,14 @@ export function ScopeLine({
  * directional navy scrim and a dim layer that deepens as the hero scrolls
  * away. The parent section needs `relative isolate overflow-hidden`.
  */
-export function HeroBackdrop({ image }: { image: ImageKey }) {
+export function HeroBackdrop({
+  image,
+  preload = true,
+}: {
+  image: ImageRef
+  /** Off when the hero is not the page's first paint (see HeroImage) */
+  preload?: boolean
+}) {
   return (
     <div aria-hidden className="absolute inset-0 -z-10">
       <div
@@ -237,16 +245,7 @@ export function HeroBackdrop({ image }: { image: ImageKey }) {
         className="hero-media absolute -inset-x-[3%] -inset-y-[10%]"
       >
         <div data-pointer className="absolute inset-0">
-          <Image
-            src={images[image].src}
-            alt=""
-            fill
-            loading="eager"
-            fetchPriority="high"
-            sizes="100vw"
-            quality={85}
-            className="object-cover"
-          />
+          <HeroImage src={imageOf(image).src} preload={preload} />
         </div>
       </div>
       <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(8,19,42,0.94)_0%,rgba(8,19,42,0.8)_42%,rgba(8,19,42,0.4)_100%)]" />
@@ -280,7 +279,7 @@ export function PageHero({
   eyebrow?: string
   heading: string
   intro: string
-  image?: ImageKey
+  image?: ImageRef
   stops?: string[]
   stopsLabel?: string
   position: string
@@ -627,7 +626,7 @@ export function CtaBand({
   position: string
   title?: string
   text?: string
-  image?: ImageKey
+  image?: ImageRef
   service?: ServiceId
 }) {
   return (
@@ -635,7 +634,7 @@ export function CtaBand({
       <div aria-hidden className="absolute inset-0 -z-10">
         <div data-parallax="12" className="absolute inset-x-0 -inset-y-[14%]">
           <Image
-            src={images[image].src}
+            src={imageOf(image).src}
             alt=""
             fill
             sizes="100vw"

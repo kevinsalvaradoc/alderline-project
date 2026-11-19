@@ -51,7 +51,7 @@ export function BeforeAfterSlider({
           ))}
         </div>
         {pair.caption ? (
-          <figcaption className="mt-3 text-sm text-on-night-2">
+          <figcaption className="mt-3 text-sm text-ink-3 [.on-night_&]:text-on-night-2">
             {pair.caption}
           </figcaption>
         ) : null}
@@ -111,7 +111,7 @@ export function BeforeAfterSlider({
         />
       </div>
       {pair.caption ? (
-        <figcaption className="mt-3 text-sm text-on-night-2">
+        <figcaption className="mt-3 text-sm text-ink-3 [.on-night_&]:text-on-night-2">
           {pair.caption}
         </figcaption>
       ) : null}

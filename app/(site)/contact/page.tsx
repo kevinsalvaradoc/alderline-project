@@ -1,5 +1,4 @@
 import Link from "next/link"
-import { Suspense } from "react"
 import {
   Clock,
   EnvelopeSimple,
@@ -89,9 +88,7 @@ export default function ContactPage() {
               {contact.form.text}
             </p>
             <div className="mt-10">
-              <Suspense>
-                <EstimateForm />
-              </Suspense>
+              <EstimateForm />
             </div>
           </div>
 

@@ -23,6 +23,7 @@ import {
 import { FeaturedProjects } from "./featured-projects"
 import { JsonLd } from "./json-ld"
 import { Paragraphs, Text } from "./rich-text"
+import { Assurance, Deliverables, ProofBlock } from "./sales-blocks"
 
 export function ServiceView({ page }: { page: ServicePage }) {
   const isHub = page.path === "roofing"
@@ -34,7 +35,11 @@ export function ServiceView({ page }: { page: ServicePage }) {
       ]
     : [{ name: page.name, path: `/${page.path}` }]
   const [lead, ...rest] = page.sections
-  const related = projectsByService(page.serviceId).slice(0, 3)
+  const proofSlug = page.sales?.proof?.projectSlug
+  // The proof project already sits near the top; don't repeat it lower down
+  const related = projectsByService(page.serviceId)
+    .filter((p) => p.slug !== proofSlug)
+    .slice(0, 3)
   // Roofing pages link to the other roofing pages; the hub links to all three
   const siblings = isChild
     ? roofingChildren.filter((c) => c.path !== page.path)
@@ -55,6 +60,9 @@ export function ServiceView({ page }: { page: ServicePage }) {
         position={page.serviceId}
         service={page.serviceId}
       />
+
+      {/* ------------------------------------- A real result, near the top */}
+      {page.sales?.proof ? <ProofBlock proof={page.sales.proof} /> : null}
 
       {/* ------------------------------------------------ Roofing hub cards */}
       {isHub ? (
@@ -271,6 +279,17 @@ export function ServiceView({ page }: { page: ServicePage }) {
             </ol>
           </div>
         </section>
+      ) : null}
+
+      {/* ------------------------------------- What you receive, protection */}
+      {page.sales?.deliverables ? (
+        <Deliverables deliverables={page.sales.deliverables} />
+      ) : null}
+      {page.sales ? (
+        <Assurance
+          protection={page.sales.protection}
+          unexpected={page.sales.unexpected}
+        />
       ) : null}
 
       {/* ------------------------------------------------- Further sections */}

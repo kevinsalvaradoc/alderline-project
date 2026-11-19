@@ -2,11 +2,12 @@ import { Eyebrow, HeroTitle, HeroBackdrop } from "@/components/site/blocks"
 import { RouteCta } from "@/components/site/route-cta"
 import { ServiceCards } from "@/components/site/service-cards"
 
-export default function NotFound() {
+export function NotFoundView() {
   return (
     <>
       <section className="on-night relative isolate overflow-hidden bg-night text-on-night">
-        <HeroBackdrop image="estate" />
+        {/* No preload: Next renders this view with every page as the 404 fallback */}
+        <HeroBackdrop image="estate" preload={false} />
         <div className="shell pt-40 pb-20 md:pt-48 md:pb-28">
           <Eyebrow onNight>Page not found</Eyebrow>
           <HeroTitle

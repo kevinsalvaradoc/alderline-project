@@ -1,8 +1,7 @@
 "use client"
 
-import { useSearchParams } from "next/navigation"
 import { useRouter } from "nextjs-toploader/app"
-import { useId, useRef, useState } from "react"
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react"
 import {
   ArrowRight,
   CircleNotch,
@@ -11,7 +10,7 @@ import {
 } from "@phosphor-icons/react"
 
 import { cn } from "@/lib/utils"
-import { track } from "@/lib/analytics"
+import { adsConversion, setUserData, track } from "@/lib/analytics"
 import { site } from "@/lib/content/site"
 import {
   CONTACT_OPTIONS,
@@ -28,7 +27,8 @@ import { actionStyles } from "./button-styles"
 const inputClass =
   "peer block w-full border-0 border-b border-line-strong bg-transparent px-0 pt-2 pb-3 text-[17px] text-ink transition-[border-color] duration-300 placeholder:text-ink-3/80 hover:border-ink-3 focus:border-brand focus:ring-0 focus:outline-none aria-[invalid=true]:border-destructive"
 
-const labelClass = "eyebrow flex items-center justify-between text-[11px] text-ink-2"
+const labelClass =
+  "eyebrow flex items-center justify-between text-[11px] text-ink-2"
 
 function Required() {
   return (
@@ -129,18 +129,64 @@ function Choice({
   )
 }
 
-export function EstimateForm() {
+const noopSubscribe = () => () => {}
+
+type FormPreset = {
+  service: (typeof SERVICE_OPTIONS)[number]
+  roofType?: (typeof ROOF_OPTIONS)[number]
+}
+
+/**
+ * The estimate form. `preset` is for ad landing pages: the service is fixed
+ * (sent as hidden fields, so it also works without JavaScript) and the
+ * optional property-type, service and contact-preference questions are left
+ * out to keep the form short.
+ */
+export function EstimateForm({
+  position = "contact_form",
+  preset,
+}: {
+  position?: string
+  preset?: FormPreset
+} = {}) {
   const router = useRouter()
-  const search = useSearchParams()
+  const formRef = useRef<HTMLFormElement>(null)
   const uid = useId()
   const started = useRef(false)
+  const mountedAt = useRef(0)
+  useEffect(() => {
+    mountedAt.current = Date.now()
+  }, [])
   const [errors, setErrors] = useState<FieldErrors>({})
-  const [formError, setFormError] = useState<string | null>(
-    noJsErrors[search.get("error") ?? ""] ?? null
+  // undefined until the visitor submits; before that, show any ?error= from a no-JS post
+  const [submitError, setFormError] = useState<string | null | undefined>()
+  const urlError = useSyncExternalStore(
+    noopSubscribe,
+    () =>
+      noJsErrors[
+        new URLSearchParams(window.location.search).get("error") ?? ""
+      ] ?? null,
+    () => null
   )
+  const formError = submitError === undefined ? urlError : submitError
   const [pending, setPending] = useState(false)
   const id = (name: string) => `${uid}-${name}`
-  const preselected = SERVICE_BY_ID[search.get("service") ?? ""]
+
+  /*
+   * Read the URL after mount, not during render: useSearchParams would make
+   * the static HTML ship without the form (it bails out to client rendering).
+   * ?service= pre-checks a service.
+   */
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search)
+    const service = SERVICE_BY_ID[q.get("service") ?? ""]
+    const input = service
+      ? formRef.current?.querySelector<HTMLInputElement>(
+          `input[name="services"][value="${service}"]`
+        )
+      : null
+    if (input) input.checked = true
+  }, [])
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -155,16 +201,26 @@ export function EstimateForm() {
       const res = await fetch("/api/estimate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, ...readAttribution() }),
+        body: JSON.stringify({
+          ...data,
+          ...readAttribution(),
+          // Spam check: people take more than a few seconds to fill the form
+          elapsedMs: mountedAt.current ? Date.now() - mountedAt.current : null,
+        }),
       })
       const json = await res.json().catch(() => ({}))
       // The confirmation page only ever follows a confirmed success
       if (res.ok && json.ok) {
         track("form_submit", {
-          position: "contact_form",
+          position,
           services: data.services.join(", "),
           property_type: String(form.get("propertyType") ?? ""),
         })
+        setUserData({
+          email: String(form.get("email") ?? ""),
+          phone: String(form.get("phone") ?? ""),
+        })
+        adsConversion("lead", typeof json.id === "string" ? json.id : undefined)
         router.push("/thank-you")
         return
       }
@@ -187,6 +243,7 @@ export function EstimateForm() {
 
   return (
     <form
+      ref={formRef}
       action="/api/estimate"
       method="post"
       noValidate
@@ -194,7 +251,7 @@ export function EstimateForm() {
       onFocus={() => {
         if (started.current) return
         started.current = true
-        track("form_start", { position: "contact_form" })
+        track("form_start", { position })
       }}
       onChange={(e) => {
         const name = (e.target as unknown as HTMLInputElement)
@@ -229,7 +286,7 @@ export function EstimateForm() {
         Required field
       </p>
 
-      <div className="grid gap-10 sm:grid-cols-2">
+      <div className={cn("grid gap-10", !preset && "sm:grid-cols-2")}>
         <Field id={id("name")} label="Full name" error={errors.name} required>
           <input
             id={id("name")}
@@ -242,7 +299,12 @@ export function EstimateForm() {
             className={inputClass}
           />
         </Field>
-        <Field id={id("phone")} label="Phone number" error={errors.phone} required>
+        <Field
+          id={id("phone")}
+          label="Phone number"
+          error={errors.phone}
+          required
+        >
           <input
             id={id("phone")}
             name="phone"
@@ -258,8 +320,13 @@ export function EstimateForm() {
         </Field>
       </div>
 
-      <div className="grid gap-10 sm:grid-cols-2">
-        <Field id={id("email")} label="Email address" error={errors.email} required>
+      <div className={cn("grid gap-10", !preset && "sm:grid-cols-2")}>
+        <Field
+          id={id("email")}
+          label="Email address"
+          error={errors.email}
+          required
+        >
           <input
             id={id("email")}
             name="email"
@@ -293,113 +360,131 @@ export function EstimateForm() {
         </Field>
       </div>
 
-      <fieldset className="grid gap-4">
-        <legend className={cn(labelClass, "mb-4 w-full")}>
-          Property type
-          <span className="tracking-normal text-ink-3 normal-case">
-            Optional
-          </span>
-        </legend>
-        <div className="grid grid-cols-2 gap-2.5">
-          {PROPERTY_OPTIONS.map((p) => (
-            <Choice key={p} name="propertyType" value={p}>
-              {p}
-            </Choice>
-          ))}
-        </div>
-      </fieldset>
+      {preset ? (
+        <>
+          <input type="hidden" name="services" value={preset.service} />
+          {preset.roofType ? (
+            <input type="hidden" name="roofType" value={preset.roofType} />
+          ) : null}
+        </>
+      ) : (
+        <>
+          <fieldset className="grid gap-4">
+            <legend className={cn(labelClass, "mb-4 w-full")}>
+              Property type
+              <span className="tracking-normal text-ink-3 normal-case">
+                Optional
+              </span>
+            </legend>
+            <div className="grid grid-cols-2 gap-2.5">
+              {PROPERTY_OPTIONS.map((p) => (
+                <Choice key={p} name="propertyType" value={p}>
+                  {p}
+                </Choice>
+              ))}
+            </div>
+          </fieldset>
 
-      <fieldset
-        className="grid gap-4"
-        aria-describedby={describe("services")}
-      >
-        <legend className={cn(labelClass, "mb-4 w-full")}>
-          <span>
-            Service needed
-            <Required />
-          </span>
-          <span className="tracking-normal text-ink-3 normal-case">
-            Select all that apply
-          </span>
-        </legend>
-        <div
-          id={id("services")}
-          tabIndex={-1}
-          className="grid grid-cols-2 gap-2.5 outline-none sm:grid-cols-3"
-        >
-          {SERVICE_OPTIONS.map((s) => (
-            <Choice
-              key={s}
-              type="checkbox"
-              name="services"
-              value={s}
-              defaultChecked={s === preselected}
-              marker={s === "Roofing" ? "roofing" : undefined}
+          <fieldset
+            className="grid gap-4"
+            aria-describedby={describe("services")}
+          >
+            <legend className={cn(labelClass, "mb-4 w-full")}>
+              <span>
+                Service needed
+                <Required />
+              </span>
+              <span className="tracking-normal text-ink-3 normal-case">
+                Select all that apply
+              </span>
+            </legend>
+            <div
+              id={id("services")}
+              tabIndex={-1}
+              className="grid grid-cols-2 gap-2.5 outline-none sm:grid-cols-3"
             >
-              {s}
-            </Choice>
-          ))}
-        </div>
-        <ErrorText id={`${id("services")}-error`}>{errors.services}</ErrorText>
+              {SERVICE_OPTIONS.map((s) => (
+                <Choice
+                  key={s}
+                  type="checkbox"
+                  name="services"
+                  value={s}
+                  marker={s === "Roofing" ? "roofing" : undefined}
+                >
+                  {s}
+                </Choice>
+              ))}
+            </div>
+            <ErrorText id={`${id("services")}-error`}>
+              {errors.services}
+            </ErrorText>
 
-        {/* Roofing follow-up: CSS reveals it when Roofing is checked, so it
+            {/* Roofing follow-up: CSS reveals it when Roofing is checked, so it
             also works without JavaScript */}
-        <div className="hidden gap-3 border-l border-line-strong pl-5 group-has-[[data-choice=roofing]:checked]/form:grid">
-          <p className="text-[15px] text-ink-2">
-            What kind of roofing work?{" "}
-            <span className="text-ink-3">(optional)</span>
-          </p>
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-            {ROOF_OPTIONS.map((r) => (
-              <Choice key={r} name="roofType" value={r}>
-                {r}
-              </Choice>
-            ))}
-          </div>
-        </div>
-      </fieldset>
+            <div className="hidden gap-3 border-l border-line-strong pl-5 group-has-[[data-choice=roofing]:checked]/form:grid">
+              <p className="text-[15px] text-ink-2">
+                What kind of roofing work?{" "}
+                <span className="text-ink-3">(optional)</span>
+              </p>
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                {ROOF_OPTIONS.map((r) => (
+                  <Choice key={r} name="roofType" value={r}>
+                    {r}
+                  </Choice>
+                ))}
+              </div>
+            </div>
+          </fieldset>
+        </>
+      )}
 
       <Field
         id={id("message")}
         label="Project description"
-        hint="Residential roofing, a commercial TPO roof, siding, gutters or anything else."
+        hint={
+          preset
+            ? undefined
+            : "Residential roofing, a commercial TPO roof, siding, gutters or anything else."
+        }
       >
         <textarea
           id={id("message")}
           name="message"
           rows={4}
           placeholder="Tell us about your project, any issues you've noticed, or the work you're considering."
-          aria-describedby={describe("message", true)}
+          aria-describedby={describe("message", !preset)}
           className={cn(inputClass, "resize-y leading-relaxed")}
         />
       </Field>
 
-      <fieldset className="grid gap-4">
-        <legend className={cn(labelClass, "mb-4 w-full")}>
-          Preferred contact method
-          <span className="tracking-normal text-ink-3 normal-case">
-            Optional
-          </span>
-        </legend>
-        <div className="grid grid-cols-3 gap-2.5">
-          {CONTACT_OPTIONS.map((c) => (
-            <Choice
-              key={c}
-              name="contactBy"
-              value={c}
-              marker={c === "Text message" ? "sms" : undefined}
-            >
-              {c}
-            </Choice>
-          ))}
-        </div>
-        {/* Text consent: shown only when Text message is selected */}
-        <p className="hidden text-sm leading-relaxed text-ink-2 group-has-[[data-choice=sms]:checked]/form:block">
-          By choosing text message, you agree that Alderline Exteriors may
-          text the number above about this request. These are not marketing
-          messages. Message and data rates may apply; reply STOP to opt out.
-        </p>
-      </fieldset>
+      {preset ? null : (
+        <fieldset className="grid gap-4">
+          <legend className={cn(labelClass, "mb-4 w-full")}>
+            Preferred contact method
+            <span className="tracking-normal text-ink-3 normal-case">
+              Optional
+            </span>
+          </legend>
+          <div className="grid grid-cols-3 gap-2.5">
+            {CONTACT_OPTIONS.map((c) => (
+              <Choice
+                key={c}
+                name="contactBy"
+                value={c}
+                marker={c === "Text message" ? "sms" : undefined}
+              >
+                {c}
+              </Choice>
+            ))}
+          </div>
+          {/* Text consent: shown only when Text message is selected */}
+          <p className="hidden text-sm leading-relaxed text-ink-2 group-has-[[data-choice=sms]:checked]/form:block">
+            By choosing text message, you agree that Alderline Exteriors may
+            text the number above about this request. These are not marketing
+            messages. Message and data rates may apply; reply STOP to opt out.
+          </p>
+        </fieldset>
+      )}
 
       {/* Honeypot */}
       <div
@@ -412,7 +497,12 @@ export function EstimateForm() {
         </label>
       </div>
 
-      <div className="flex flex-col gap-5 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
+      <div
+        className={cn(
+          "flex flex-col gap-5 border-t border-line pt-8",
+          !preset && "sm:flex-row sm:items-center sm:justify-between"
+        )}
+      >
         <p className="flex items-start gap-2 text-sm text-ink-3">
           <Lock className="mt-0.5 size-4 shrink-0" aria-hidden />
           <span>
@@ -429,7 +519,7 @@ export function EstimateForm() {
           aria-busy={pending}
           className={cn(
             actionStyles({ tone: "action", size: "lg" }),
-            "w-full sm:w-auto sm:min-w-64"
+            preset ? "w-full" : "w-full sm:w-auto sm:min-w-64"
           )}
         >
           {pending ? (

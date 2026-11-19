@@ -46,7 +46,8 @@ export function Logo({
         <Image
           src={logo}
           alt=""
-          loading={priority ? "eager" : undefined}
+          // The header shows this one only after scrolling: never a first-paint asset
+          loading={priority && variant !== "header" ? "eager" : undefined}
           sizes="120px"
           className={cn("h-full w-auto", standardClass)}
         />

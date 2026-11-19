@@ -1,7 +1,7 @@
 /**
- * Content types. Shaped like the planned Sanity schema (brief section 6) so the
- * local data in this folder can be swapped for GROQ queries without touching
- * components.
+ * Content types. Mirrored field-for-field by the Payload collections and
+ * globals in payload/ (see payload/transform.ts), so the defaults here and the
+ * CMS snapshot in ./cms/ have the same shape.
  *
  * Text conventions:
  * - Anything wrapped in [square brackets] is a client placeholder. It renders
@@ -35,6 +35,9 @@ export type ImageKey =
   | "sidingMetal"
   | "sidingStone"
 
+/** A photo slot name (lib/content/images.ts) or a photo chosen in the CMS */
+export type ImageRef = ImageKey | ImageAsset
+
 export type ImageAsset = {
   src: string
   alt: string
@@ -66,7 +69,7 @@ export type ContentSection = {
   body: string[]
   points?: Point[]
   /** Optional photograph shown with the section */
-  image?: ImageKey
+  image?: ImageRef
 }
 
 export type ServicePage = {
@@ -81,7 +84,7 @@ export type ServicePage = {
   hero: {
     heading: string
     intro: string
-    image: ImageKey
+    image: ImageRef
   }
   /** 3 to 5 short scope items shown as tags in the hero */
   stops: string[]
@@ -108,7 +111,7 @@ export type ServicePage = {
     items: {
       title: string
       text: string
-      image?: ImageKey
+      image?: ImageRef
       points?: string[]
     }[]
     /** Short closing note under the cards */
@@ -134,6 +137,45 @@ export type ServicePage = {
   processHeading?: { title: string; lead: string }
   /** Storm Damage & Restoration only: the extra sections of that page */
   storm?: StormSections
+  /**
+   * Sales-page blocks (roof replacement first). Each renders only when set.
+   * Wording must come from what the client has confirmed; leave a field out
+   * rather than describe a practice they have not confirmed.
+   */
+  sales?: SalesSections
+}
+
+/** Blocks that turn a service page into a sales page (client request 3, Nov 2026) */
+export type SalesSections = {
+  /** A real project result shown near the top. Hidden if the project is missing. */
+  proof?: {
+    eyebrow: string
+    heading: string
+    lead: string
+    /** Slug of a project in projects.ts with a before/after pair */
+    projectSlug: string
+  }
+  /** What the customer receives */
+  deliverables?: {
+    eyebrow: string
+    heading: string
+    lead?: string
+    items: Point[]
+  }
+  /** How the property is protected and cleaned up */
+  protection?: {
+    heading: string
+    body: string[]
+    /** Specific measures, only as confirmed by the client */
+    items?: string[]
+  }
+  /** How surprises found mid-job (e.g. rotten decking) are handled */
+  unexpected?: {
+    heading: string
+    body: string[]
+    /** The client's pricing/approval policy, verbatim once supplied */
+    policy?: string
+  }
 }
 
 /** Sections specific to the Storm Damage & Restoration page */
@@ -169,7 +211,7 @@ export type TownPage = {
   name: string
   seo: Seo
   /** Hero photograph. Swap for a real local project photo when one exists. */
-  image: ImageKey
+  image: ImageRef
   /** H1, aimed at "Roofing, Siding & Gutters in [Town], IL" searches */
   heading: string
   intro: string[]
@@ -226,8 +268,21 @@ export type Project = {
   materials?: string[]
   beforeAfter?: BeforeAfter[]
   gallery: ImageAsset[]
+  /** How long the job took on site, e.g. "2 days". Only when confirmed by the client. */
+  duration?: string
+  /** What made the job difficult and how it was handled. Only as described by the client. */
+  challenges?: Point[]
   /** Shown on the home page */
   featured?: boolean
+}
+
+/** A person on the About page. Never describe anyone as an owner unless the client says so. */
+export type TeamMember = {
+  name: string
+  role: string
+  /** Two or three sentences, in the client's own words */
+  bio?: string
+  photo?: ImageAsset
 }
 
 export type ArticleBlock =
@@ -243,7 +298,7 @@ export type Article = {
   seo: Seo
   /** One-sentence summary for cards and the article header */
   excerpt: string
-  image: ImageKey
+  image: ImageRef
   published: string
   updated?: string
   readingMinutes: number

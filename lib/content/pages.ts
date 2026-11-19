@@ -1,8 +1,11 @@
-import type { Faq, ImageAsset, Point } from "./types"
+import type { Faq, Point, TeamMember } from "./types"
+import cms_contact from "./cms/contact.json"
+import cms_about from "./cms/about.json"
+import cms_insights from "./cms/insights.json"
 
 /** contactPage, aboutPage and legal pages (brief section 6) */
 
-export const contact = {
+export const contactDefaults = {
   seo: {
     title: "Contact Alderline Exteriors | Request an Estimate in Chicago",
     description:
@@ -19,6 +22,15 @@ export const contact = {
   thanks: {
     heading: "Thank You for Contacting Alderline Exteriors.",
     text: "Your request has been received. We appreciate your interest and will follow up to discuss your project and the next steps.",
+  },
+  /** Confirmation email to the visitor (only when they gave an email address) */
+  confirmationEmail: {
+    subject: "We received your estimate request | Alderline Exteriors",
+    heading: "Thank you for contacting Alderline Exteriors.",
+    text: "Your request has been received. We will follow up to discuss your project and the next steps.",
+    summaryLabel: "What you sent us",
+    urgent: "If it is urgent, call us at",
+    signoff: "Alderline Exteriors",
   },
   next: [
     {
@@ -48,7 +60,10 @@ export const contact = {
   ] satisfies Faq[],
 }
 
-export const about = {
+export const contact: typeof contactDefaults =
+  (cms_contact as unknown as typeof contactDefaults | null) ?? contactDefaults
+
+export const aboutDefaults = {
   seo: {
     title: "About Alderline Exteriors | Chicago Exterior Contractor",
     description:
@@ -84,62 +99,14 @@ export const about = {
       { name: "Storm damage restoration", href: "/storm-damage-restoration" },
     ],
   },
-  values: {
-    eyebrow: "Our values",
-    heading: "What Alderline Stands For.",
-    items: [
-      {
-        title: "Honest Recommendations",
-        text: "We explain what we observe and recommend appropriate solutions based on the property's condition and project requirements.",
-      },
-      {
-        title: "Straight Answers",
-        text: "You should understand the scope, the schedule and the next step at every point of the project.",
-      },
-      {
-        title: "The Parts You Don't See",
-        text: "Flashing, transitions and finishing work are done as well as the parts everyone sees.",
-      },
-      {
-        title: "Respect for Your Property",
-        text: "Materials staged neatly, the site kept organized, and the area cleaned up when we leave.",
-      },
-    ] satisfies Point[],
-  },
   mission:
     "Our goal is simple: honest exterior work, explained clearly and done properly, from the first conversation to the final walkthrough.",
-  approach: {
-    eyebrow: "Our approach",
-    heading: "From First Call to Final Walkthrough.",
-    steps: [
-      {
-        title: "Understanding the Property",
-        text: "We begin by discussing the project and evaluating the conditions relevant to the proposed work.",
-      },
-      {
-        title: "Clear Recommendations",
-        text: "We explain the available options and provide a written estimate outlining the recommended scope.",
-      },
-      {
-        title: "Planning",
-        text: "We coordinate materials, scheduling, and important project details before work begins.",
-      },
-      {
-        title: "The Work",
-        text: "The approved work is completed with the site kept organized and you kept up to date.",
-      },
-      {
-        title: "Final Review",
-        text: "We review the completed project and address remaining questions.",
-      },
-    ] satisfies Point[],
-  },
   areas:
     "Alderline Exteriors serves residential and commercial property owners throughout Chicago's north and northwest side and nearby suburbs, including Park Ridge, Norridge, Skokie, Des Plaines, and surrounding communities.",
   /**
    * Team (client, Nov 2026). Names and roles exactly as supplied; the client
-   * asked not to be described as owners. Add `photo` once professional
-   * portraits arrive and it shows automatically.
+   * asked not to be described as owners. Add `bio` (the client's own words)
+   * and `photo` once supplied and they show automatically.
    */
   team: {
     eyebrow: "The team",
@@ -148,7 +115,7 @@ export const about = {
     members: [
       { name: "Kevin Alvarado", role: "General Manager" },
       { name: "Jeffry Ventura", role: "Operations Manager" },
-    ] as { name: string; role: string; photo?: ImageAsset }[],
+    ] as TeamMember[],
   },
   credentials: {
     eyebrow: "Credentials & warranty",
@@ -159,8 +126,11 @@ export const about = {
   },
 }
 
+export const about: typeof aboutDefaults =
+  (cms_about as unknown as typeof aboutDefaults | null) ?? aboutDefaults
+
 /** Resources section, presented as "Exterior Insights" (client, Oct 2026) */
-export const insights = {
+export const insightsDefaults = {
   seo: {
     title: "Exterior Insights & Roofing Guides | Alderline Exteriors",
     description:
@@ -187,3 +157,6 @@ export const insights = {
     text: "Whether you're planning roofing, siding, gutter work, or exterior repairs, Alderline Exteriors can help you understand your options and discuss the next steps.",
   },
 }
+
+export const insights: typeof insightsDefaults =
+  (cms_insights as unknown as typeof insightsDefaults | null) ?? insightsDefaults

@@ -1,6 +1,8 @@
 /**
  * Sends a clearly labelled test estimate request to a running site, to check
- * that leads reach the business inbox (and Roofr, when configured).
+ * every destination: the lead list in /admin, Roofr (when configured), the
+ * business inbox alert and the customer confirmation (sent to `email`).
+ * Check the lead's Delivery tab in /admin for the result of each.
  *
  *   bun run test:lead https://alderlineexteriors.com
  *   bun run test:lead http://localhost:3000
@@ -21,6 +23,9 @@ const res = await fetch(`${base}/api/estimate`, {
     contactBy: "Email",
     message: `Automated delivery test sent ${new Date().toISOString()}`,
     landingPage: "/test",
+    gclid: "TEST-GCLID",
+    // Past the form's too-fast spam check
+    elapsedMs: 10_000,
   }),
 })
 const body = await res.json().catch(() => ({}))

@@ -1,14 +1,15 @@
 import type { Article } from "./types"
+import cms_articles from "./cms/articles.json"
 
 /**
- * Exterior Insights articles (brief section 11). Shaped like the planned Sanity
- * `article` document: structured blocks, not HTML, so the client can edit them.
+ * Exterior Insights articles (brief section 11), edited in Payload as Guides:
+ * structured blocks, not HTML, so the client can edit them.
  *
  * Editorial rules: no prices we cannot stand behind, no insurance or claim
  * advice beyond 815 ILCS 513 limits, and every article links to the service
  * and area pages it supports.
  */
-export const articles: Article[] = [
+export const articlesDefaults: Article[] = [
   {
     slug: "roof-replacement-cost-factors-chicago",
     title: "Roof Replacement Cost in Chicago: What to Expect",
@@ -266,6 +267,9 @@ export const articles: Article[] = [
     ],
   },
 ]
+
+export const articles: Article[] =
+  (cms_articles as unknown as Article[] | null) ?? articlesDefaults
 
 export function getArticle(slug: string) {
   return articles.find((a) => a.slug === slug)

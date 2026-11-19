@@ -1,5 +1,7 @@
 import { photos } from "./photos"
 import type { ImageAsset, Project, ServiceId, TownSlug } from "./types"
+import cms_projects from "./cms/projects.json"
+import { photoLibrary } from "./images"
 
 /**
  * Completed projects (brief section 3). Real work only, with the client's own
@@ -27,12 +29,13 @@ import type { ImageAsset, Project, ServiceId, TownSlug } from "./types"
  * It then appears on /projects, gets its own page, shows on the home page if
  * featured, and is linked from its service and town pages.
  *
- * `town` and `completed` are optional and left out below: the client has not
- * said where or when these jobs were done yet. Add them once confirmed and the
+ * `town`, `completed`, `duration` and `challenges` are optional and left out
+ * below: the client has not said where, when or how long yet, or what made
+ * each job difficult. Each shows on the project page as soon as it is added. Add them once confirmed and the
  * project links to its town page automatically. Descriptions only state what
  * the photos show.
  */
-export const projects: Project[] = [
+export const projectsDefaults: Project[] = [
   {
     slug: "roof-replacement-tear-off-to-new-shingles",
     title: "Roof Replacement, Tear-Off to New Shingles",
@@ -135,11 +138,14 @@ export const projects: Project[] = [
   },
 ]
 
+export const projects: Project[] =
+  (cms_projects as unknown as Project[] | null) ?? projectsDefaults
+
 /**
  * Real job-site photos that are not part of a documented project above.
  * Shown as a photo wall on /projects.
  */
-export const workPhotos: { photo: ImageAsset; service: ServiceId }[] = [
+export const workPhotosDefaults: { photo: ImageAsset; service: ServiceId }[] = [
   { photo: photos.ridgeSunset, service: "roofing" },
   { photo: photos.underlayment, service: "roofing" },
   { photo: photos.ridgeAerial, service: "roofing" },
@@ -150,6 +156,10 @@ export const workPhotos: { photo: ImageAsset; service: ServiceId }[] = [
   { photo: photos.garageRoof, service: "roofing" },
   { photo: photos.wrapBrick, service: "siding" },
 ]
+
+export const workPhotos: { photo: ImageAsset; service: ServiceId }[] =
+  (photoLibrary?.workPhotos as typeof workPhotosDefaults | undefined) ??
+  workPhotosDefaults
 
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug)

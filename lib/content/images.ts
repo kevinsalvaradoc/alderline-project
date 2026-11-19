@@ -1,5 +1,6 @@
 import { photos } from "./photos"
-import type { ImageAsset, ImageKey } from "./types"
+import type { ImageAsset, ImageKey, ImageRef } from "./types"
+import cms_photos from "./cms/photos.json"
 
 /**
  * Site imagery. Keys that point at `photos.*` are Alderline's own work
@@ -8,7 +9,7 @@ import type { ImageAsset, ImageKey } from "./types"
  * no real photo exists yet (storm, gutters, roof repair, non-vinyl siding
  * materials) and never presented as Alderline's work.
  */
-export const images: Record<ImageKey, ImageAsset> = {
+export const imagesDefaults: Record<ImageKey, ImageAsset> = {
   hero: photos.ridgeSunset,
   roofing: photos.ridgeAerial,
   roofReplacement: photos.newRoof,
@@ -90,4 +91,24 @@ export const images: Record<ImageKey, ImageAsset> = {
     height: 1200,
     placeholder: true,
   },
+}
+
+/** The Payload photo library: one optional photo per slot, plus the photo wall */
+export type PhotoLibrary = Partial<Record<ImageKey, ImageAsset>> & {
+  workPhotos?: { photo: ImageAsset; service: string }[]
+}
+
+export const photoLibrary = cms_photos as unknown as PhotoLibrary | null
+
+/** Each slot uses the CMS photo when one is set, otherwise the default */
+export const images: Record<ImageKey, ImageAsset> = Object.fromEntries(
+  (Object.keys(imagesDefaults) as ImageKey[]).map((key) => [
+    key,
+    photoLibrary?.[key] ?? imagesDefaults[key],
+  ])
+) as Record<ImageKey, ImageAsset>
+
+/** Resolves a photo slot name, or a photo chosen in the CMS, to the image */
+export function imageOf(ref: ImageRef): ImageAsset {
+  return typeof ref === "string" ? images[ref] : ref
 }

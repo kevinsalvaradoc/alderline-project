@@ -21,7 +21,7 @@ A premium, architectural exterior company rather than a typical contractor (clie
 ## Operating Context
 
 - Next.js App Router, TypeScript, Tailwind v4, shadcn (base-ui), bun. Every page statically generated, full text in View Page Source (the client checks).
-- Content currently lives in a typed local content layer (`lib/content/`) shaped like the planned Sanity schema; Sanity, Roofr API, Resend and GA4 are wired later once accounts exist in Alderline's name.
+- Content is edited in Payload CMS at /admin (Neon Postgres, photos in Vercel Blob); saving triggers a rebuild, live in about two minutes. Typed defaults in `lib/content/`. Roofr API, Resend, GA4, Google Ads conversions and call tracking are wired and switch on with the client's account IDs.
 - Mobile: fixed bottom bar with Call and Request an Estimate. Desktop: both in the header and at the end of every page.
 
 ## Capabilities and Constraints

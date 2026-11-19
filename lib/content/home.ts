@@ -1,29 +1,40 @@
+import cms_home from "./cms/home.json"
 /** homePage singleton (brief section 6) */
-export const home = {
+export const homeDefaults = {
   seo: {
     title: "Roofing, Siding & Gutters in Chicago | Alderline Exteriors",
     description:
       "Roofing, siding and gutters for homes and businesses in Chicago and nearby suburbs: shingle and flat roofs (TPO, EPDM, torch-down), siding, seamless gutters.",
   },
   hero: {
-    eyebrow: "Residential & commercial exteriors",
-    /** Each entry is one line of the H1; lines rise in sequence (client, Nov 2026: lead with services + location) */
-    lines: ["Roofing, Siding & Gutters", "in Chicago & the Suburbs."],
+    eyebrow: "Roofing, siding & gutters in Chicago",
+    /**
+     * Each entry is one line of the H1; lines rise in sequence. Leads with
+     * shingle roof replacement (client request 1, Nov 2026). Draft from
+     * confirmed facts; swap in the client's own wording when it arrives.
+     */
+    lines: ["Shingle Roof Replacement", "in Chicago & the Suburbs."],
     intro:
-      "Shingle and flat roofs, siding and seamless gutters for homes and commercial buildings across Chicago's north and northwest side and the nearby suburbs. Every job starts with an inspection and a written estimate.",
+      "Tear-off to the deck, a complete roof system underneath and a written estimate before work begins. Alderline also handles flat roofs, siding, gutters and storm damage for homes and commercial buildings.",
     image: "hero",
+    secondary: { label: "How a roof replacement works", href: "/roofing/roof-replacement" },
+  },
+  /** A real roof replacement, right under the hero */
+  proof: {
+    eyebrow: "Recent roof replacement",
+    heading: "Stripped to the deck, finished in new shingles.",
+    lead: "One of our own jobs, photographed from the same spot before and after.",
+    projectSlug: "roof-replacement-tear-off-to-new-shingles",
   },
   services: {
     eyebrow: "Our services",
-    heading: "Complete exterior solutions.",
+    heading: "Roof replacement first. The whole exterior when you need it.",
     lead: "Roofing, siding and gutters for homes and commercial buildings, from a single repair to a complete exterior.",
   },
   standard: {
     eyebrow: "The Alderline Standard",
     heading: "A better experience from start to finish.",
     lead: "What you can expect on every job, whatever its size.",
-    quote:
-      "Property owners deserve straight answers, honest recommendations and work done right, from the first inspection to the final walkthrough.",
   },
   process: {
     eyebrow: "How a project runs",
@@ -58,11 +69,6 @@ export const home = {
     heading: "Recent work.",
     lead: "Real projects from our own job sites. No stock photos.",
   },
-  beforeAfter: {
-    eyebrow: "Before & after",
-    heading: "See the change.",
-    lead: "Drag across the photo to compare. Same roof, photographed from the same spot.",
-  },
   reviews: {
     eyebrow: "What our clients say",
     heading: "Trusted by property owners across Chicago.",
@@ -81,3 +87,6 @@ export const home = {
     text: "Whether you're planning a roof replacement, updating your siding, improving drainage, or addressing storm damage, Alderline Exteriors is ready to discuss your project and help you understand the next steps.",
   },
 } as const
+
+export const home: typeof homeDefaults =
+  (cms_home as unknown as typeof homeDefaults | null) ?? homeDefaults

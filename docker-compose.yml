@@ -1,0 +1,17 @@
+# Local development database only. Production and previews use Neon.
+#   docker compose up -d
+#   DATABASE_URI=postgres://alderline:alderline@localhost:54329/alderline
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: alderline
+      POSTGRES_PASSWORD: alderline
+      POSTGRES_DB: alderline
+    ports:
+      - "54329:5432"
+    volumes:
+      - alderline-db:/var/lib/postgresql/data
+volumes:
+  alderline-db:

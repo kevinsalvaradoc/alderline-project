@@ -15,7 +15,7 @@ Copy `.env.example` to `.env.local` and fill in keys as the client's accounts ar
 
 | What | Where |
 |---|---|
-| All copy (future Sanity content) | `lib/content/` (`site.ts`, `home.ts`, `services.ts`, `towns.ts`, `pages.ts`, `projects.ts`, `reviews.ts`) |
+| All copy (edited in Payload at /admin; typed defaults here) | `lib/content/` (`site.ts`, `home.ts`, `services.ts`, `towns.ts`, `pages.ts`, `projects.ts`, `reviews.ts`) |
 | Placeholder photos (replace with client photos) | `lib/content/images.ts`, `public/images/placeholder/` (`SOURCES.md`) |
 | Logo files | `public/brand/` (client originals + derived transparent and reverse versions) |
 | Design tokens and motion | `app/globals.css` |

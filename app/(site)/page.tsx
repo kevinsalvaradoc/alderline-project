@@ -1,18 +1,18 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, ArrowDown } from "@phosphor-icons/react/dist/ssr"
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr"
 
 import { home } from "@/lib/content/home"
 import { projectProcess } from "@/lib/content/site"
 import { images } from "@/lib/content/images"
 import { towns } from "@/lib/content/towns"
 import { articles } from "@/lib/content/articles"
-import { beforeAfterPairs, featuredProjects } from "@/lib/content/projects"
+import { featuredProjects, projects } from "@/lib/content/projects"
+import { roofingChildren } from "@/lib/content/services"
 import { publishedReviews } from "@/lib/content/reviews"
 import { pageMetadata } from "@/lib/seo"
 import { AreaMap } from "@/components/site/area-map"
 import { ArticleCards } from "@/components/site/article-cards"
-import { BeforeAfterSlider } from "@/components/site/before-after"
 import {
   CtaBand,
   Eyebrow,
@@ -22,9 +22,11 @@ import {
   SectionHeading,
 } from "@/components/site/blocks"
 import { EstimateLink } from "@/components/site/cta"
+import { HeroImage } from "@/components/site/hero-image"
 import { FeaturedProjects } from "@/components/site/featured-projects"
 import { Marquee } from "@/components/site/marquee"
-import { ServiceCards } from "@/components/site/service-cards"
+import { HomeServices } from "@/components/site/service-cards"
+import { ProofBlock } from "@/components/site/sales-blocks"
 import { StandardPillars } from "@/components/site/standard-pillars"
 import { Testimonials } from "@/components/site/testimonials"
 import { TrustBar } from "@/components/site/trust-bar"
@@ -32,8 +34,18 @@ import { TrustBar } from "@/components/site/trust-bar"
 export const metadata = pageMetadata({ ...home.seo, path: "/" })
 
 export default function HomePage() {
-  const featured = featuredProjects()
-  const pair = beforeAfterPairs()[0]
+  // The proof project already shows under the hero; fill the row with the
+  // next projects, featured ones first
+  const featured = [
+    ...featuredProjects(),
+    ...projects.filter((p) => !p.featured),
+  ]
+    .filter((p, i, all) => all.indexOf(p) === i)
+    .filter((p) => p.slug !== home.proof.projectSlug)
+    .slice(0, 3)
+  const roofReplacement = roofingChildren.find(
+    (c) => c.path === "roofing/roof-replacement"
+  )!
   const reviews = publishedReviews()
 
   return (
@@ -46,15 +58,9 @@ export default function HomePage() {
             className="hero-media absolute -inset-x-[3%] -inset-y-[10%]"
           >
             <div data-pointer className="absolute inset-0">
-              <Image
+              <HeroImage
                 src={images.hero.src}
-                alt=""
-                fill
-                loading="eager"
-                fetchPriority="high"
-                sizes="100vw"
-                quality={85}
-                className="object-cover object-[60%_center]"
+                className="object-[60%_center]"
               />
             </div>
           </div>
@@ -85,17 +91,22 @@ export default function HomePage() {
               className="hero-fade mt-10 flex flex-col gap-3 sm:flex-row"
               style={{ "--i": 3 } as React.CSSProperties}
             >
-              <EstimateLink position="home_hero" size="lg" magnetic />
-              <a
-                href="#services"
+              <EstimateLink
+                position="home_hero"
+                size="lg"
+                magnetic
+                service="roofing"
+              />
+              <Link
+                href={home.hero.secondary.href}
                 className="group/btn inline-flex h-14 items-center justify-center gap-2.5 rounded-xs border border-on-night/40 px-7 text-[15px] font-medium text-on-night transition-colors duration-300 hover:border-on-night hover:bg-on-night hover:text-night"
               >
-                Explore our services
-                <ArrowDown
+                {home.hero.secondary.label}
+                <ArrowRight
                   aria-hidden
-                  className="size-[17px] transition-transform duration-500 group-hover/btn:translate-y-0.5"
+                  className="size-[17px] transition-transform duration-500 group-hover/btn:translate-x-0.5"
                 />
-              </a>
+              </Link>
             </div>
           </div>
           <TrustBar className="mt-16 md:mt-24" />
@@ -112,8 +123,11 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ------------------------------- A real roof replacement, up front */}
+      <ProofBlock proof={home.proof} />
+
       {/* -------------------------------------------------------- Services */}
-      <section id="services">
+      <section id="services" className="border-t border-line">
         <div className="shell py-24 md:py-32">
           <SectionHeading
             center
@@ -122,7 +136,47 @@ export default function HomePage() {
             lead={home.services.lead}
           />
           <div className="mt-16">
-            <ServiceCards />
+            <HomeServices lead={roofReplacement} image="evening" />
+          </div>
+        </div>
+      </section>
+
+      {/* --------------------------------------------------- Featured work */}
+      {featured.length > 0 ? (
+        <section className="on-night bg-night text-on-night">
+          <div className="shell py-24 md:py-32">
+            <div className="flex flex-wrap items-end justify-between gap-8">
+              <SectionHeading
+                onNight
+                eyebrow={home.projects.eyebrow}
+                title={home.projects.heading}
+                lead={home.projects.lead}
+              />
+              <Link
+                data-reveal
+                href="/projects"
+                className="inline-flex h-12 items-center gap-2 rounded-xs border border-on-night/40 px-6 text-[15px] font-medium transition-colors hover:bg-on-night hover:text-night"
+              >
+                View all projects
+                <ArrowRight aria-hidden className="size-4" />
+              </Link>
+            </div>
+            <FeaturedProjects projects={featured} className="mt-14" />
+          </div>
+        </section>
+      ) : null}
+
+      {/* ------------------------------------------- The Alderline Standard */}
+      <section className="bg-surface">
+        <div className="shell py-24 md:py-32">
+          <SectionHeading
+            center
+            eyebrow={home.standard.eyebrow}
+            title={home.standard.heading}
+            lead={home.standard.lead}
+          />
+          <div className="mt-16">
+            <StandardPillars />
           </div>
         </div>
       </section>
@@ -209,57 +263,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* --------------------------------------------------- Featured work */}
-      {featured.length > 0 ? (
-        <section className="on-night border-t border-night-line bg-night text-on-night">
-          <div className="shell py-24 md:py-32">
-            <div className="flex flex-wrap items-end justify-between gap-8">
-              <SectionHeading
-                onNight
-                eyebrow={home.projects.eyebrow}
-                title={home.projects.heading}
-                lead={home.projects.lead}
-              />
-              <Link
-                data-reveal
-                href="/projects"
-                className="inline-flex h-12 items-center gap-2 rounded-xs border border-on-night/40 px-6 text-[15px] font-medium transition-colors hover:bg-on-night hover:text-night"
-              >
-                View all projects
-                <ArrowRight aria-hidden className="size-4" />
-              </Link>
-            </div>
-            <FeaturedProjects projects={featured} className="mt-14" />
-          </div>
-        </section>
-      ) : null}
-
-      {/* ------------------------------------------- The Alderline Standard */}
-      <section className="bg-surface">
-        <div className="shell py-24 md:py-32">
-          <SectionHeading
-            center
-            eyebrow={home.standard.eyebrow}
-            title={home.standard.heading}
-            lead={home.standard.lead}
-          />
-          <div className="mt-16">
-            <StandardPillars />
-          </div>
-          <figure className="mx-auto mt-20 max-w-3xl text-center">
-            <blockquote
-              data-scrub-text
-              className="font-display text-[1.6rem] leading-[1.3] text-balance md:text-[2.2rem]"
-            >
-              &ldquo;{home.standard.quote}&rdquo;
-            </blockquote>
-            <figcaption className="mt-6 eyebrow text-ink-3">
-              The Alderline mission
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
       {/* ----------------------------------------------------------- Process */}
       <section>
         <div className="shell grid gap-16 py-24 md:py-32 lg:grid-cols-[0.9fr_1.4fr] lg:gap-20">
@@ -278,33 +281,6 @@ export default function HomePage() {
           <ProcessLine steps={projectProcess} />
         </div>
       </section>
-
-      {/* ---------------------------------------------------- Before / after */}
-      {pair ? (
-        <section className="on-night bg-night text-on-night">
-          <div className="shell grid gap-14 py-24 md:py-32 lg:grid-cols-[0.8fr_1.4fr] lg:items-center lg:gap-20">
-            <div>
-              <SectionHeading
-                onNight
-                eyebrow={home.beforeAfter.eyebrow}
-                title={home.beforeAfter.heading}
-                lead={home.beforeAfter.lead}
-              />
-              <Link
-                data-reveal
-                href={`/projects/${pair.project.slug}`}
-                className="mt-10 inline-flex h-12 items-center gap-2 rounded-xs bg-action px-6 text-[15px] font-medium text-on-action transition-colors hover:bg-action-hover"
-              >
-                See this project
-                <ArrowRight aria-hidden className="size-4" />
-              </Link>
-            </div>
-            <div data-reveal>
-              <BeforeAfterSlider pair={pair} />
-            </div>
-          </div>
-        </section>
-      ) : null}
 
       {/* ------------------------------------------------------ Testimonials */}
       {reviews.length > 0 ? (

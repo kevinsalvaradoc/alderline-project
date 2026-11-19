@@ -110,6 +110,7 @@ export function SiteFooter() {
                 <span className="text-on-night tabular">
                   #{site.licenseNumber}
                 </span>
+                {site.licenseeName ? ` (${site.licenseeName})` : null}
               </span>
             ) : null}
           </p>

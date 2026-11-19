@@ -59,12 +59,26 @@ export function MotionRoot() {
     }
     let cleanup: (() => void) | undefined
     let cancelled = false
-    Promise.all([
-      import("gsap"),
-      import("gsap/ScrollTrigger"),
-      import("gsap/SplitText"),
-      import("lenis"),
-    ])
+    // Load the motion libraries only after the page has loaded and the main
+    // thread is idle, so they never compete with the first paint (LCP)
+    const whenIdle = () =>
+      new Promise<void>((resolve) => {
+        const idle = () =>
+          "requestIdleCallback" in window
+            ? window.requestIdleCallback(() => resolve(), { timeout: 1200 })
+            : setTimeout(resolve, 200)
+        if (document.readyState === "complete") idle()
+        else window.addEventListener("load", idle, { once: true })
+      })
+    whenIdle()
+      .then(() =>
+        Promise.all([
+          import("gsap"),
+          import("gsap/ScrollTrigger"),
+          import("gsap/SplitText"),
+          import("lenis"),
+        ])
+      )
       .then(([g, st, sp, l]) => {
         if (cancelled) return
         gsap = g.default
@@ -226,6 +240,9 @@ function buildScene(doc: Document) {
 
   // Eyebrow labels: the hairline draws, then the letters close in
   doc.querySelectorAll<HTMLElement>("[data-eyebrow]").forEach((el) => {
+    // Hero eyebrows animate in CSS at first paint; restarting them here would
+    // hide them again and push back the largest paint
+    if (el.closest(".hero-fade")) return
     const line = el.querySelector("[data-eyebrow-line]")
     const tl = gsap.timeline({ scrollTrigger: once(el, "top 92%") })
     if (line)

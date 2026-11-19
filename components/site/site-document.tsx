@@ -1,12 +1,10 @@
-import type { Metadata, Viewport } from "next"
-import localFont from "next/font/local"
 import Script from "next/script"
 import Image from "next/image"
 import NextTopLoader from "nextjs-toploader"
 
-import "./globals.css"
 import { SiteHeader } from "@/components/site/header"
 import { SiteFooter } from "@/components/site/footer"
+import { LandingFooter, LandingHeader } from "@/components/site/landing-chrome"
 import { MobileCtaBar } from "@/components/site/mobile-cta-bar"
 import { EstimatorDialog } from "@/components/site/estimator"
 import { AttributionCapture } from "@/components/site/attribution"
@@ -14,67 +12,9 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { MotionRoot } from "@/components/motion/motion-root"
 import { JsonLd } from "@/components/site/json-ld"
 import { businessSchema } from "@/lib/schema"
+import { gambetta, satoshi } from "@/lib/fonts"
 import logoReverse from "@/public/brand/alderline-logo-reverse.png"
 import { site } from "@/lib/content/site"
-import { isIndexable } from "@/lib/seo"
-
-const satoshi = localFont({
-  src: [
-    {
-      path: "./fonts/Satoshi-Variable.woff2",
-      weight: "300 900",
-      style: "normal",
-    },
-  ],
-  variable: "--font-satoshi",
-  display: "swap",
-})
-
-const gambetta = localFont({
-  src: [
-    {
-      path: "./fonts/Gambetta-Variable.woff2",
-      weight: "300 700",
-      style: "normal",
-    },
-  ],
-  variable: "--font-gambetta",
-  display: "swap",
-  adjustFontFallback: "Times New Roman",
-  fallback: ["Georgia", "Times New Roman", "serif"],
-})
-
-export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: {
-    default: "Roofing, Siding & Gutters in Chicago | Alderline Exteriors",
-    template: "%s",
-  },
-  description:
-    "Roofing, siding, gutters and storm damage restoration on Chicago's northwest side. Written estimates, clean job sites, one team for the whole exterior.",
-  applicationName: site.name,
-  robots: isIndexable ? undefined : { index: false, follow: false },
-  openGraph: {
-    type: "website",
-    siteName: site.name,
-    locale: "en_US",
-  },
-  twitter: { card: "summary_large_image" },
-  formatDetection: { telephone: false },
-  // Google Search Console HTML-tag verification (set in Vercel)
-  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION
-    ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } }
-    : {}),
-}
-
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#08132a" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b1220" },
-  ],
-  width: "device-width",
-  initialScale: 1,
-}
 
 const DIRECTION_CONTRACT = `<!--
 THESIS: A premium architectural exterior company, not a contractor template. Night-lit homes, serif display and the logo's own blues carry quality; every page still makes the next step obvious.
@@ -86,18 +26,72 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 -->`
 
 const gaId = process.env.NEXT_PUBLIC_GA_ID
+const adsId = process.env.NEXT_PUBLIC_GADS_ID
+/**
+ * Call tracking, two interchangeable options (docs/scope-implementation-plan.md B4):
+ * - Google Ads website call conversions: a Google forwarding number replaces
+ *   the phone number for ad visitors (NEXT_PUBLIC_GADS_PHONE_LABEL).
+ * - A provider's number-swap script, e.g. CallRail (NEXT_PUBLIC_CALL_TRACKING_SCRIPT).
+ * Both swap numbers in the browser only; the HTML source and business schema
+ * keep the real number, so local SEO is unaffected.
+ */
+const adsPhoneLabel = process.env.NEXT_PUBLIC_GADS_PHONE_LABEL
+const callTrackingScript = process.env.NEXT_PUBLIC_CALL_TRACKING_SCRIPT
+/** One gtag.js load serves both GA4 and Google Ads */
+const tagId = gaId ?? adsId
+/*
+ * Consent Mode v2 defaults: the audience is US-only, so storage is granted by
+ * default. A consent banner, if ever needed, only has to call gtag('consent','update').
+ * allow_enhanced_conversions lets the form send hashed email/phone with a lead.
+ */
+const gtagInit = [
+  "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}",
+  "gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});",
+  "gtag('js',new Date());",
+  gaId ? `gtag('config','${gaId}');` : "",
+  adsId ? `gtag('config','${adsId}',{allow_enhanced_conversions:true});` : "",
+  adsId && adsPhoneLabel
+    ? `gtag('config','${adsId}/${adsPhoneLabel}',{phone_conversion_number:'${site.phone.display}'});`
+    : "",
+].join("")
 
-export default function RootLayout({
+/**
+ * Arms scroll reveals only when JS runs, and disarms them if the motion
+ * runtime never starts. `intro` also arms the first-visit logo curtain, but
+ * only on desktop-width screens and never for ad traffic: on phones it held
+ * back the largest paint (mobile Lighthouse 80 on Home, Nov 2026).
+ */
+const motionReadyScript = (intro: boolean) =>
+  `(function(){var d=document.documentElement;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("motion-ready");setTimeout(function(){if(!window.__alderlineMotion)d.classList.remove("motion-ready")},6000);${
+    intro
+      ? `try{if(innerWidth>=1024&&!/[?&](gclid|gbraid|wbraid|utm_)/.test(location.search)&&!sessionStorage.getItem("alderline:intro")){sessionStorage.setItem("alderline:intro","1");d.classList.add("intro-on");setTimeout(function(){d.classList.remove("intro-on")},2600)}}catch(e){}`
+      : ""
+  }})();`
+
+/**
+ * The public site's <html> document: fonts, header, footer, motion and tags.
+ * Shared by the (site) root layout and app/global-not-found.tsx, which
+ * bypasses layouts. The Payload admin has its own root layout.
+ */
+export function SiteDocument({
   children,
-}: Readonly<{
+  variant = "site",
+}: {
   children: React.ReactNode
-}>) {
+  /** "landing": Google Ads landing pages, with no navigation out */
+  variant?: "site" | "landing"
+}) {
+  const landing = variant === "landing"
+  /* eslint-disable @next/next/no-head-element, @next/next/no-before-interactive-script-outside-document --
+     This is the App Router root document, rendered by the (site) root layout
+     and global-not-found; the lint rules only recognise layout files. The
+     inline script is verified to render in <head>. */
   return (
     <html lang="en-US" className={`${satoshi.variable} ${gambetta.variable}`} suppressHydrationWarning>
       <head>
         {/* Arms scroll reveals only when JS runs; disarms if the motion runtime never starts */}
         <Script id="motion-ready" strategy="beforeInteractive">
-          {`(function(){var d=document.documentElement;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("motion-ready");setTimeout(function(){if(!window.__alderlineMotion)d.classList.remove("motion-ready")},6000);try{if(!sessionStorage.getItem("alderline:intro")){sessionStorage.setItem("alderline:intro","1");d.classList.add("intro-on");setTimeout(function(){d.classList.remove("intro-on")},2600)}}catch(e){}})();`}
+          {motionReadyScript(!landing)}
         </Script>
       </head>
       <body className="flex min-h-dvh flex-col pb-[calc(68px+env(safe-area-inset-bottom))] lg:pb-0">
@@ -115,7 +109,6 @@ export default function RootLayout({
               src={logoReverse}
               alt=""
               sizes="260px"
-              loading="eager"
               className="h-auto w-full"
             />
           </div>
@@ -133,27 +126,30 @@ export default function RootLayout({
           zIndex={60}
         />
         <ThemeProvider>
-          <SiteHeader />
+          {landing ? <LandingHeader /> : <SiteHeader />}
           <main id="main" className="flex-1">
             {children}
           </main>
-          <SiteFooter />
-          <MobileCtaBar />
+          {landing ? <LandingFooter /> : <SiteFooter />}
+          <MobileCtaBar estimateHref={landing ? "#estimate" : undefined} />
           {site.features.instantEstimator ? <EstimatorDialog /> : null}
           <AttributionCapture />
           <MotionRoot />
         </ThemeProvider>
         <JsonLd data={businessSchema()} />
-        {gaId ? (
+        {tagId ? (
           <>
             <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+              src={`https://www.googletagmanager.com/gtag/js?id=${tagId}`}
               strategy="afterInteractive"
             />
-            <Script id="ga4" strategy="afterInteractive">
-              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}');`}
+            <Script id="gtag" strategy="afterInteractive">
+              {gtagInit}
             </Script>
           </>
+        ) : null}
+        {callTrackingScript ? (
+          <Script src={callTrackingScript} strategy="lazyOnload" />
         ) : null}
       </body>
     </html>

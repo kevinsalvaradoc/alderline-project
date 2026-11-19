@@ -1,4 +1,6 @@
 import type { Faq, Point } from "./types"
+import cms_serviceAreas from "./cms/serviceAreas.json"
+import cms_coverage from "./cms/coverage.json"
 
 /**
  * Service Areas page and shared town-page content. Copy approved by the client
@@ -6,7 +8,7 @@ import type { Faq, Point } from "./types"
  * municipal rules here (those live, with sources, in towns.ts), and no promise
  * of coverage outside the primary communities.
  */
-export const serviceAreas = {
+export const serviceAreasDefaults = {
   seo: {
     title: "Roofing, Siding & Gutters in Chicago & Suburbs | Alderline",
     description:
@@ -116,8 +118,11 @@ export const serviceAreas = {
   },
 }
 
+export const serviceAreas: typeof serviceAreasDefaults =
+  (cms_serviceAreas as unknown as typeof serviceAreasDefaults | null) ?? serviceAreasDefaults
+
 /** Property types welcomed on every town page */
-export const coverage = {
+export const coverageDefaults = {
   heading: "Residential & commercial properties.",
   residential: [
     "Single-family homes",
@@ -132,3 +137,6 @@ export const coverage = {
     "Suitable commercial flat roofing projects",
   ],
 }
+
+export const coverage: typeof coverageDefaults =
+  (cms_coverage as unknown as typeof coverageDefaults | null) ?? coverageDefaults
