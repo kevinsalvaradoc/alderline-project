@@ -73,11 +73,22 @@ export default buildConfig({
   plugins: [
     // CSV/JSON export of leads from the Leads list (export only, no import)
     importExportPlugin({
-      collections: [{ slug: "leads", export: true, import: false }],
+      // Download-only CSV: runs at once (Vercel runs no job queue) and never
+      // stores a file of customer details (Blob is public, Vercel has no disk)
+      collections: [
+        {
+          slug: "leads",
+          export: { disableJobsQueue: true, disableSave: true, format: "csv" },
+          import: false,
+        },
+      ],
     }),
     // Photos live in Vercel Blob in production; locally they go to ./media
     vercelBlobStorage({
       enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+      // Same media schema with or without the token, so migrations created
+      // locally match production (otherwise media._objectKey is missing there)
+      alwaysInsertFields: true,
       collections: { media: { disablePayloadAccessControl: true } },
       token: process.env.BLOB_READ_WRITE_TOKEN ?? "",
     }),
