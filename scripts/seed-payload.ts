@@ -30,7 +30,10 @@ import { toCms, type MediaResolver } from "@/payload/transform"
 
 const force = process.argv.includes("--force")
 const payload = await getPayload({ config })
-const context = { skipPublish: true }
+// A fresh object per call: Payload hooks write flags onto req.context (the
+// storage plugin sets skipCloudStorage), and a shared object leaks them into
+// later calls, so only the first photo ever reached Vercel Blob.
+const context = () => ({ skipPublish: true })
 
 const globalData: Record<string, unknown> = {
   site: siteDefaults,
@@ -75,7 +78,7 @@ const media: MediaResolver = async (ref) => {
         data: { alt: asset.alt, placeholder: Boolean(asset.placeholder) },
         filePath: path.join(process.cwd(), "public", asset.src),
         overrideAccess: true,
-        context,
+        context: context(),
       })
     ).id
   mediaIds.set(filename, id)
@@ -95,7 +98,7 @@ for (const g of globalSources) {
   }
   const data = await toCms(g.fields, globalData[g.file] as Record<string, unknown>, media)
   try {
-    await payload.updateGlobal({ slug: g.slug, data: data as never, overrideAccess: true, context })
+    await payload.updateGlobal({ slug: g.slug, data: data as never, overrideAccess: true, context: context() })
   } catch (err) {
     console.error(`[seed] ${g.slug} failed:`, JSON.stringify((err as { data?: unknown }).data, null, 1))
     throw err
@@ -123,11 +126,11 @@ for (const c of collectionSources) {
       continue
     }
     if (doc) {
-      await payload.update({ collection: c.slug, id: doc.id, data: data as never, overrideAccess: true, context })
+      await payload.update({ collection: c.slug, id: doc.id, data: data as never, overrideAccess: true, context: context() })
       updated++
     } else {
       // The data shape is checked by the field walker, not the generated types
-      await payload.create({ collection: c.slug, data: data as never, overrideAccess: true, context })
+      await payload.create({ collection: c.slug, data: data as never, overrideAccess: true, context: context() })
       created++
     }
     console.info(`[seed] ${doc ? "updated" : "created"} ${c.slug}: ${String(c.key ? item[c.key] : "")}`)

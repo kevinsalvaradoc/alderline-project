@@ -31,8 +31,25 @@ const dirname = path.dirname(fileURLToPath(import.meta.url))
  * Neon Vercel integration (including its per-preview branches). See
  * docs/scope-implementation-plan.md, section G.
  */
+/*
+ * serverURL is also Payload's CSRF allowlist: the admin only accepts saves
+ * whose Origin matches it. Production uses the real domain; a Vercel preview
+ * uses its own deployment URL, or its admin could log in but never save.
+ */
+const previewHost =
+  process.env.VERCEL_ENV === "preview"
+    ? process.env.VERCEL_BRANCH_URL || process.env.VERCEL_URL
+    : undefined
+const serverURL = previewHost
+  ? `https://${previewHost}`
+  : process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "")
+
 export default buildConfig({
-  serverURL: process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, ""),
+  serverURL,
+  // The preview's other URL (per-deployment vs per-branch) is accepted too
+  csrf: [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL]
+    .filter((h): h is string => Boolean(h) && process.env.VERCEL_ENV === "preview")
+    .map((h) => `https://${h}`),
   secret: process.env.PAYLOAD_SECRET ?? "",
   admin: {
     user: Users.slug,

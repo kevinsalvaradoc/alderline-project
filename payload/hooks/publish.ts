@@ -3,6 +3,7 @@ import type {
   CollectionAfterDeleteHook,
   GlobalAfterChangeHook,
 } from "payload"
+import { after } from "next/server"
 
 /*
  * Publishing (client decision, Nov 2026): the site is fully static, built from
@@ -11,7 +12,7 @@ import type {
  * about two minutes. Saves made within a few seconds of each other share one
  * build. Seeding and scripts pass context.skipPublish.
  */
-let timer: ReturnType<typeof setTimeout> | null = null
+let latest = 0
 
 async function triggerBuild(reason: string) {
   const url = process.env.VERCEL_DEPLOY_HOOK_URL
@@ -30,12 +31,20 @@ async function triggerBuild(reason: string) {
 
 function schedule(reason: string, skip: unknown) {
   if (skip) return
-  if (timer) clearTimeout(timer)
+  const ticket = ++latest
   // The short delay only merges rapid consecutive saves into one build
-  timer = setTimeout(() => {
-    timer = null
-    void triggerBuild(reason)
-  }, 1500)
+  const run = async () => {
+    await new Promise((resolve) => setTimeout(resolve, 1500))
+    if (ticket === latest) await triggerBuild(reason)
+  }
+  // after() keeps the serverless function alive until the rebuild request is
+  // sent; a bare timer can be frozen with the function once the save responds.
+  // Outside a request (scripts), fall back to a plain promise.
+  try {
+    after(run)
+  } catch {
+    void run()
+  }
 }
 
 export const publishOnChange: CollectionAfterChangeHook = ({ collection, context }) => {
