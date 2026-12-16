@@ -1,11 +1,3 @@
-import Link from "next/link"
-import {
-  Clock,
-  EnvelopeSimple,
-  MapPin,
-  Phone,
-} from "@phosphor-icons/react/dist/ssr"
-
 import { contact } from "@/lib/content/pages"
 import { site } from "@/lib/content/site"
 import { pageMetadata } from "@/lib/seo"
@@ -15,58 +7,12 @@ import { EstimateForm } from "@/components/site/estimate-form"
 export const metadata = pageMetadata({ ...contact.seo, path: "/contact" })
 
 export default function ContactPage() {
-  const details = [
-    {
-      icon: Phone,
-      label: "Call",
-      value: (
-        <a
-          href={site.phone.href}
-          className="font-display text-[1.6rem] tabular transition-colors hover:text-brand-ink"
-        >
-          {site.phone.display}
-        </a>
-      ),
-    },
-    {
-      icon: EnvelopeSimple,
-      label: "Email",
-      value: (
-        <a
-          href={`mailto:${site.email}`}
-          className="break-all underline decoration-line-strong underline-offset-4 hover:decoration-brand"
-        >
-          {site.email}
-        </a>
-      ),
-    },
-    ...(site.hours
-      ? [{ icon: Clock, label: "Hours", value: <>{site.hours}</> }]
-      : []),
-    {
-      icon: MapPin,
-      label: "Service area",
-      value: (
-        <>
-          {site.address.public
-            ? `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`
-            : contact.serviceArea}{" "}
-          <Link
-            href="/service-areas"
-            className="mt-2 block text-[15px] font-medium text-brand-ink underline decoration-current/30 underline-offset-4"
-          >
-            See our service areas
-          </Link>
-        </>
-      ),
-    },
-  ]
 
   return (
     <>
       <PageHero
         crumbs={[{ name: "Contact", path: "/contact" }]}
-        eyebrow="Request an estimate"
+        eyebrow="Contact"
         heading={contact.heading}
         intro={contact.intro}
         image="contact"
@@ -93,28 +39,18 @@ export default function ContactPage() {
           </div>
 
           <aside className="space-y-14">
-            <div data-reveal>
-              <Eyebrow>Reach us directly</Eyebrow>
-              <dl className="mt-6 divide-y divide-line border-y border-line">
-                {details.map(({ icon: Icon, label, value }) => (
-                  <div
-                    key={label}
-                    className="grid grid-cols-[24px_1fr] gap-x-5 py-6"
-                  >
-                    <dt className="eyebrow col-start-2 text-[11px] text-ink-3">
-                      <Icon
-                        weight="light"
-                        className="absolute -ml-11 size-6 text-brand-ink"
-                        aria-hidden
-                      />
-                      {label}
-                    </dt>
-                    <dd className="col-start-2 mt-2 leading-relaxed text-ink">
-                      {value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+            {/* Brief v2: navy contact panel */}
+            <div className="on-night rounded-xs bg-night p-8 text-on-night md:p-10">
+              <h2 className="text-2xl font-bold">Speak with our team</h2>
+              <a href={site.phone.href} className="mt-6 block text-[1.75rem] font-bold tabular hover:text-on-night-2">
+                {site.phone.display}
+              </a>
+              <a href={`mailto:${site.email}`} className="mt-2 inline-flex min-h-11 items-center text-on-night-2 underline underline-offset-4 hover:text-on-night">
+                {site.email}
+              </a>
+              {site.hours ? <p className="mt-6 text-lg font-semibold">{site.hours}</p> : null}
+              <p className="mt-6 text-on-night-2">English &amp; Spanish.</p>
+              <p className="mt-2 text-on-night-2">Serving {contact.serviceArea.replace(/\.$/, "")}.</p>
             </div>
             <div data-reveal>
               <Eyebrow>What happens next</Eyebrow>

@@ -1,3 +1,4 @@
+import { newTowns } from "./towns-new"
 import type { TownPage, TownSlug } from "./types"
 import cms_towns from "./cms/towns.json"
 
@@ -564,6 +565,8 @@ export const townsDefaults: TownPage[] = [
   desPlaines,
   skokie,
   norridge,
+  // Brief v2 (Dec 2026): five more markets, written in towns-new.ts
+  ...newTowns,
 ]
 
 export const towns: TownPage[] =

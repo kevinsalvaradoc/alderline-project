@@ -4,7 +4,6 @@ import { DesktopNav } from "./desktop-nav"
 import { HeaderShell } from "./header-shell"
 import { Logo } from "./logo"
 import { MobileMenu } from "./mobile-menu"
-import { ThemeToggle } from "./theme-toggle"
 
 export function SiteHeader() {
   return (
@@ -12,8 +11,7 @@ export function SiteHeader() {
       <div className="shell flex h-[72px] items-center gap-10 lg:h-[84px]">
         <Logo variant="header" priority className="h-11 lg:h-[52px]" />
         <DesktopNav />
-        <div className="ml-auto hidden items-center gap-1.5 lg:flex">
-          <ThemeToggle />
+        <div className="ml-auto hidden items-center gap-1.5 xl:flex">
           <CallLink
             position="header"
             tone="quiet"
@@ -26,7 +24,7 @@ export function SiteHeader() {
             </span>
           </CallLink>
           <EstimateLink position="header" size="sm" className="ml-2">
-            Request an Estimate
+            Request a Free Estimate
           </EstimateLink>
         </div>
         <MobileMenu />

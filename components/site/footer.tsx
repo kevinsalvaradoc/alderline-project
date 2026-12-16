@@ -1,7 +1,7 @@
 import Link from "next/link"
 
-import { coreServices, site } from "@/lib/content/site"
-import { primaryNav, roofingLinks } from "@/lib/nav"
+import { site } from "@/lib/content/site"
+import { primaryNav, serviceMenu } from "@/lib/nav"
 import { towns } from "@/lib/content/towns"
 import { Logo } from "./logo"
 
@@ -20,7 +20,7 @@ function Column({
           <li key={l.href}>
             <Link
               href={l.href}
-              className="link-draw text-[15px] text-on-night-2 transition-colors duration-300 hover:text-on-night"
+              className="link-draw inline-flex min-h-6 items-center text-[15px] text-on-night-2 transition-colors duration-300 hover:text-on-night"
             >
               {l.name}
             </Link>
@@ -39,9 +39,8 @@ export function SiteFooter() {
         <div className="max-w-sm">
           <Logo variant="reverse" className="h-16" />
           <p className="mt-7 text-[15px] leading-relaxed text-on-night-2">
-            Roofing, siding, gutters, and storm restoration for residential and
-            commercial properties across Chicago&apos;s north and northwest side
-            and surrounding suburbs.
+            Roofing, siding and gutters for homes and businesses in Chicago
+            and the surrounding suburbs. Service in English and Spanish.
           </p>
           <dl className="mt-8 space-y-3 text-[15px]">
             <div>
@@ -60,7 +59,7 @@ export function SiteFooter() {
               <dd>
                 <a
                   href={`mailto:${site.email}`}
-                  className="text-on-night-2 underline decoration-night-line underline-offset-4 hover:text-on-night"
+                  className="inline-flex min-h-11 items-center text-on-night-2 underline decoration-night-line underline-offset-4 hover:text-on-night"
                 >
                   {site.email}
                 </a>
@@ -74,12 +73,11 @@ export function SiteFooter() {
             ) : null}
           </dl>
         </div>
-        <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
           <Column
             title="Services"
-            links={coreServices.map((s) => ({ name: s.name, href: s.href }))}
+            links={serviceMenu.map((s) => ({ name: s.name, href: s.href }))}
           />
-          <Column title="Roofing" links={[...roofingLinks]} />
           <Column
             title="Service areas"
             links={towns.map((t) => ({
@@ -87,17 +85,15 @@ export function SiteFooter() {
               href: `/service-areas/${t.slug}`,
             }))}
           />
-          <Column title="Company" links={primaryNav} />
+          <Column
+            title="Company"
+            links={[
+              ...primaryNav.filter((l) => l.href !== "/service-areas"),
+              // Brief v3: Resources in the footer; the storm page is out of navigation
+              { name: "Resources", href: "/resources" },
+            ]}
+          />
         </div>
-      </div>
-      {/* Wordmark: letters rise as the page ends */}
-      <div aria-hidden className="shell overflow-hidden">
-        <p
-          data-chars-rise
-          className="font-display text-[22vw] leading-[0.82] tracking-[-0.03em] whitespace-nowrap text-night-line select-none lg:text-[19.5vw] 2xl:text-[16rem]"
-        >
-          Alderline
-        </p>
       </div>
       <div className="border-t border-night-line">
         <div className="shell flex flex-col gap-3 py-7 text-[13px] text-on-night-2 md:flex-row md:items-center md:justify-between">
@@ -114,9 +110,19 @@ export function SiteFooter() {
               </span>
             ) : null}
           </p>
-          <Link href="/privacy-policy" className="hover:text-on-night">
-            Privacy Policy
-          </Link>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {site.social.map((l) => (
+              <a key={l.href} href={l.href} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center hover:text-on-night md:min-h-6">
+                {l.label}
+              </a>
+            ))}
+            <a href={`mailto:${site.email}?subject=Website%20accessibility`} className="inline-flex min-h-11 items-center hover:text-on-night md:min-h-6">
+              Accessibility
+            </a>
+            <Link href="/privacy-policy" className="inline-flex min-h-11 items-center hover:text-on-night md:min-h-6">
+              Privacy Policy
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

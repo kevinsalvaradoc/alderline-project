@@ -19,7 +19,7 @@ Every request from the website's forms is saved in **Leads**, newest first. It's
 2. Set the **Status** as you work the lead: New, Contacted, Estimate scheduled, Quoted, Won, Lost or Spam.
 3. Add **Notes** for your team. Customers never see these.
 4. The **Source** tab shows how the customer found you: the page they landed on, the Google Ads campaign and so on.
-5. The **Delivery** tab shows where the website sent the lead. If **Roofr** says *Failed*, add that lead to Roofr by hand.
+5. The **Delivery** tab shows where the website sent the lead. Roofr shows *Not set up* until Roofr is connected; if it ever says *Failed*, add that lead to Roofr by hand.
 
 To download leads as a spreadsheet, open **Leads**, click the **⋮** menu next to **Filters** and choose **Export** (CSV).
 
@@ -31,16 +31,26 @@ To download leads as a spreadsheet, open **Leads**, click the **⋮** menu next 
 | Home page headline, sections and buttons | **Home page** |
 | About page, team members and bios | **About page** |
 | Contact page, thank-you page, confirmation email | **Contact page** |
-| A service page (roofing, siding, gutters, storm…) | **Service pages** |
+| A service page (Roofing, Siding, Gutters, Interior Restoration) | **Service pages** |
 | A town page | **Town pages** |
 | Guides (articles) | **Guides** |
-| Google Ads landing pages | **Ads landing pages** |
+| Ad landing pages (/estimate/roofing, /estimate/siding, /estimate/gutters) | **Ads landing pages** |
 
 ### Writing tips
 
-- **Links:** write `{the words}(/page-address)`, for example `{roof repair}(/roofing/roof-repair)`.
+- **Links:** write `{the words}(/page-address)`, for example `{roof repairs}(/roofing#roof-repairs)`. A `#` jumps to a section of a page.
 - **Placeholders:** text in `[square brackets]` shows highlighted on the site. It's a reminder that something still needs real information, and Google never sees it.
 - Each page has an **SEO** title and description. These are what people see in Google results.
+
+## Service pages (one page per service)
+
+Roofing, Siding, Gutters and Interior Restoration each live on one page. Every page has a hero, the trust strip, quick links, its sections, recent projects (yours only), questions and a closing call to action.
+
+- **Sections:** each section has a heading, paragraphs, a checklist (title and one line each) and an optional photo.
+  - A section with an **Anchor** (for example `shingle-roofing`) gets a quick link at the top of the page. It can also be linked as `/roofing#shingle-roofing`.
+  - Don't change an anchor that's already in use: old links and the redirects from the retired roofing pages point to it.
+- **Roof type** (Roofing only): the section's estimate button pre-selects this roof type on the form. Use "Roof Replacement", "Roof Repair" or "Flat Roofing".
+- The old pages (Roof Replacement, Roof Repair, Flat Roofing and Storm Damage) forward automatically to the matching Roofing section or the storm guide.
 
 ## Photos
 
@@ -83,7 +93,7 @@ In **Site settings > License & credentials**:
 
 ## Team members
 
-**About page > Team > Members.** Add a name, a role, a short bio in their own words, and a photo if you have one.
+**About page > Team > Members.** Add a name, a role, a short bio in their own words, and a photo if you have one. In every public mention, including photo descriptions, use **Kevin A.** and **Jeffry V.** Use the full legal licensee name only where the license requires it.
 
 ## Users
 
@@ -99,6 +109,8 @@ To keep the site accurate and compliant:
 - No "Licensed & Insured" claim, badges or review counts until they're true.
 - No "we handle your insurance claim" wording, and nothing about covering deductibles.
 - Don't advertise services you don't offer.
+- Interior Restoration is a supporting service: no remodeling, water extraction, mold remediation or hazardous-material work, and no promises about insurance coverage.
+- Keep the warranty wording as written in the brief. Don't add durations unless they're in your agreement.
 
 ## Accounts
 

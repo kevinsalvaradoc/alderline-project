@@ -10,11 +10,8 @@ import { projectSchema } from "@/lib/schema"
 import { BeforeAfterSlider } from "@/components/site/before-after"
 import {
   Breadcrumbs,
-  HeroTitle,
   CtaBand,
   Eyebrow,
-  NumberedPoints,
-  SectionHeading,
 } from "@/components/site/blocks"
 import { Gallery } from "@/components/site/gallery"
 import { HeroImage } from "@/components/site/hero-image"
@@ -61,138 +58,85 @@ export default async function ProjectPage({
     ...(p.town ? [["Location", `${townName(p.town)}, IL`]] : []),
     ...(p.completed ? [["Completed", p.completed]] : []),
     ...(p.duration ? [["Time on site", p.duration]] : []),
-    ...(p.materials?.length ? [["Materials", p.materials.join(", ")]] : []),
   ]
 
+  const solution = [...p.scope, ...(p.materials?.length ? [`Materials: ${p.materials.join(", ")}`] : [])]
+
+  // Case study, brief v2 (Dec 2026): genuine Alderline work only. Unused
+  // fields (condition, result, before/after, gallery) are simply hidden.
   return (
     <>
-      {/* Cover hero */}
-      <section className="on-night relative isolate flex min-h-[86svh] flex-col overflow-hidden bg-night text-on-night">
-        <div aria-hidden className="absolute inset-0 -z-10">
-          <div
-            data-parallax="8"
-            className="hero-media absolute inset-x-0 -inset-y-[10%]"
-          >
-            <HeroImage src={p.cover.src} />
-          </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-night via-night/50 to-night/30" />
-        </div>
-        <div className="shell flex flex-1 flex-col justify-end pt-36 pb-14">
-          <Breadcrumbs
-            onNight
-            items={[
-              { name: "Projects", path: "/projects" },
-              { name: p.title, path: `/projects/${p.slug}` },
-            ]}
-          />
-          <HeroTitle
-            lines={[p.title]}
-            className="mt-8 max-w-[20ch] font-display text-[2.6rem] leading-[1.04] md:text-[4.4rem]"
-          />
-          <p
-            className="hero-fade mt-6 max-w-[56ch] text-lg leading-relaxed text-on-night-2"
-            style={{ "--i": 2 } as React.CSSProperties}
-          >
-            {p.summary}
+      <section className="bg-ground pt-28 md:pt-36">
+        <div className="shell">
+          <Breadcrumbs items={[{ name: "Projects", path: "/projects" }, { name: p.title, path: `/projects/${p.slug}` }]} />
+          <Eyebrow className="mt-8">Projects / Case study</Eyebrow>
+          <h1 className="mt-3 font-display text-[2.2rem] leading-[1.08] text-balance text-ink md:text-[3rem]">
+            {p.title}
+            {p.town ? `, ${townName(p.town)}, IL` : ""}
+          </h1>
+          <p className="mt-3 text-lg text-ink-3">
+            {serviceName(p.service)}
+            {p.materials?.length ? ` / ${p.materials[0]}` : ""}
           </p>
         </div>
-      </section>
-
-      {/* Story and facts */}
-      <section className="shell grid gap-14 py-20 md:py-28 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
-        <div>
-          <Eyebrow>The project</Eyebrow>
-          <Paragraphs
-            items={p.description}
-            className="mt-6 max-w-[62ch] text-lg leading-relaxed text-ink-2 [&>p:first-child]:font-display [&>p:first-child]:text-[1.5rem] [&>p:first-child]:leading-snug [&>p:first-child]:text-ink"
-          />
-          {p.scope.length ? (
-            <ul
-              data-reveal-stagger
-              className="mt-12 grid gap-px sm:grid-cols-2"
-            >
-              {p.scope.map((s, n) => (
-                <li
-                  key={s}
-                  className="flex gap-4 border-t border-line-strong py-5"
-                >
-                  <span className="font-display text-brand-ink tabular">
-                    {String(n + 1).padStart(2, "0")}
-                  </span>
-                  {s}
-                </li>
-              ))}
-            </ul>
-          ) : null}
-        </div>
-        <aside data-reveal className="lg:sticky lg:top-32 lg:self-start">
-          <dl className="divide-y divide-line border-y border-line">
-            {facts.map(([k, v]) => (
-              <div key={k} className="grid grid-cols-[120px_1fr] gap-4 py-5">
-                <dt className="pt-1 eyebrow text-[11px] text-ink-3">{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="mt-8 flex flex-col gap-3">
-            {service ? (
-              <Link
-                href={service.href}
-                className="group flex items-center justify-between border-b border-line py-3 text-[15px] font-medium"
-              >
-                More about {service.name.toLowerCase()}
-                <ArrowRight
-                  aria-hidden
-                  className="size-4 text-brand-ink transition-transform group-hover:translate-x-1"
-                />
-              </Link>
-            ) : null}
-            {p.town ? (
-              <Link
-                href={`/service-areas/${p.town}`}
-                className="group flex items-center justify-between border-b border-line py-3 text-[15px] font-medium"
-              >
-                Our work in {townName(p.town)}
-                <ArrowRight
-                  aria-hidden
-                  className="size-4 text-brand-ink transition-transform group-hover:translate-x-1"
-                />
-              </Link>
-            ) : null}
+        <div className="shell mt-10 grid gap-6 pb-16 md:pb-20 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-xs bg-soft lg:aspect-auto lg:min-h-[460px]">
+            <HeroImage src={p.cover.src} />
           </div>
-        </aside>
+          <aside aria-labelledby="details-heading" className="flex flex-col gap-6 rounded-xs border border-line bg-surface p-7">
+            <h2 id="details-heading" className="text-2xl font-bold text-ink">Project details</h2>
+            {!p.condition && !solution.length && !p.result ? (
+              <p className="text-[16px] leading-relaxed text-ink">{p.summary}</p>
+            ) : null}
+            {p.condition ? (
+              <div>
+                <h3 className="text-sm font-semibold text-ink-3">The condition</h3>
+                <p className="mt-1 text-[16px] leading-relaxed text-ink">{p.condition}</p>
+              </div>
+            ) : null}
+            {solution.length ? (
+              <div>
+                <h3 className="text-sm font-semibold text-ink-3">Our solution</h3>
+                <ul className="mt-1 list-disc space-y-1 pl-5 text-[16px] leading-relaxed text-ink">
+                  {solution.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+            {p.result ? (
+              <div>
+                <h3 className="text-sm font-semibold text-ink-3">The result</h3>
+                <p className="mt-1 text-[16px] leading-relaxed text-ink">{p.result}</p>
+              </div>
+            ) : null}
+            <dl className="mt-auto grid gap-2 border-t border-line pt-5 text-[15px]">
+              {facts.map(([k, v]) => (
+                <div key={k} className="flex justify-between gap-4">
+                  <dt className="text-ink-3">{k}</dt>
+                  <dd className="text-right font-medium text-ink">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
+        </div>
       </section>
 
-      {/* Case study: what made the job hard, in the client's own words */}
-      {p.challenges?.length ? (
-        <section className="border-t border-line bg-surface">
-          <div className="shell grid gap-12 py-20 md:py-28 lg:grid-cols-[0.85fr_1.4fr] lg:gap-20">
-            <SectionHeading
-              eyebrow="Challenges"
-              title="What this job asked of us."
-              className="lg:sticky lg:top-36 lg:self-start"
-            />
-            <NumberedPoints items={p.challenges} columns={2} />
+      {p.description.length ? (
+        <section className="bg-surface">
+          <div className="shell py-14 md:py-16">
+            <Paragraphs className="max-w-[68ch] space-y-4 text-lg leading-relaxed text-ink-2" items={p.description} />
           </div>
         </section>
       ) : null}
 
       {p.beforeAfter?.length ? (
-        <section className="on-night bg-night text-on-night">
-          <div className="shell py-20 md:py-28">
-            <SectionHeading
-              onNight
-              eyebrow="Before & after"
-              title="See the change."
-            />
-            <div className="mt-12 grid gap-12">
+        <section className="bg-ground">
+          <div className="shell py-14 md:py-16">
+            <h2 className="font-display text-[1.8rem] text-ink md:text-[2.2rem]">Before and after</h2>
+            <div className="mt-8 grid gap-10">
               {p.beforeAfter.map((pair) => (
-                <div key={pair.after.src} data-reveal>
-                  <BeforeAfterSlider
-                    pair={pair}
-                    sizes="(min-width: 1320px) 1240px, 100vw"
-                  />
-                </div>
+                <BeforeAfterSlider key={pair.after.src} pair={pair} sizes="(min-width: 1320px) 1240px, 100vw" />
               ))}
             </div>
           </div>
@@ -200,33 +144,30 @@ export default async function ProjectPage({
       ) : null}
 
       {p.gallery.length ? (
-        <section className="shell py-20 md:py-28">
-          <SectionHeading eyebrow="Gallery" title="From start to finish." />
-          <div className="mt-12">
+        <section className="bg-surface">
+          <div className="shell py-14 md:py-16">
+            <h2 className="font-display text-[1.8rem] text-ink md:text-[2.2rem]">Gallery</h2>
             <Gallery photos={p.gallery} />
           </div>
         </section>
       ) : null}
 
-      {next && next.slug !== p.slug ? (
-        <section className="border-t border-line">
-          <Link
-            href={`/projects/${next.slug}`}
-            className="group shell flex items-center justify-between gap-8 py-14"
-          >
-            <span>
-              <span className="eyebrow text-ink-3">Next project</span>
-              <span className="mt-3 block font-display text-[2rem] leading-tight transition-colors group-hover:text-brand-ink md:text-[2.8rem]">
-                {next.title}
-              </span>
-            </span>
-            <ArrowRight
-              aria-hidden
-              className="size-8 shrink-0 text-brand-ink transition-transform duration-500 group-hover:translate-x-2"
-            />
-          </Link>
-        </section>
-      ) : null}
+      <section className="border-t border-line bg-ground">
+        <div className="shell flex flex-wrap items-center gap-x-8 gap-y-3 py-8 text-[17px] font-semibold">
+          {service ? (
+            <Link href={service.href} className="group inline-flex min-h-11 items-center gap-2 text-action">
+              Related service: {service.name}
+              <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          ) : null}
+          {next && next.slug !== p.slug ? (
+            <Link href={`/projects/${next.slug}`} className="group inline-flex min-h-11 items-center gap-2 text-ink hover:text-action">
+              Next project: {next.title}
+              <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          ) : null}
+        </div>
+      </section>
 
       <CtaBand position="project_final" service={p.service} />
       <JsonLd data={projectSchema(p)} />

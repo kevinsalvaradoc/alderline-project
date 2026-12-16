@@ -14,7 +14,7 @@
 
 @theme inline {
   --font-sans: var(--font-satoshi);
-  --font-heading: var(--font-gambetta);
+  --font-heading: var(--font-gambetta); /* brief v3: editorial serif headings */
   --font-serif: var(--font-gambetta);
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 
@@ -73,32 +73,34 @@
 }
 
 :root {
-  --ground: #f4f6f9;
+  /* Brief v2 (Dec 2026): one light theme with selective navy sections.
+     Navy #142B3D, action blue #205B91, soft grey-blue #EEF4F8. */
+  --ground: #f3f4f2;
   --surface: #ffffff;
-  --soft: #e9edf3;
-  --ink: #0c0f14;
-  --ink-2: #444d5c;
-  --ink-3: #5f6878;
-  --line: #dfe4eb;
-  --line-strong: #c7cfda;
+  --soft: #eef4f8;
+  --ink: #142b3d;
+  --ink-2: #4a5563;
+  --ink-3: #5c6673;
+  --line: #dde3e8;
+  --line-strong: #8794a1; /* field borders: 3:1 on white */
 
-  /* Night bands: deep navy from the logo */
-  --night: #08132a;
-  --night-2: #0e1d3b;
-  --night-line: #1d3157;
-  --on-night: #eef3fb;
-  --on-night-2: #b9c4d8;
+  /* Navy sections (hero panel, final band, contact panel) */
+  --night: #142b3d;
+  --night-2: #1b3a52;
+  --night-line: #2b4a63;
+  --on-night: #ffffff;
+  --on-night-2: #c4d0dc;
 
-  /* Logo blue: actions, accents, rules */
-  --brand: #2880f8;
-  --brand-ink: #0b4fb8;
-  --brand-light: #6fb1ff;
-  --action: #0b57d0;
-  --action-hover: #0846a8;
+  /* Blue: actions, links, small labels */
+  --brand: #205b91;
+  --brand-ink: #205b91;
+  --brand-light: #8fbbe6;
+  --action: #205b91;
+  --action-hover: #184a77;
   --on-action: #ffffff;
 
-  --blue: #0b57d0;
-  --link: #0b4fb8;
+  --blue: #205b91;
+  --link: #205b91;
 
   --scrim: rgba(6, 12, 26, 0.6);
   --background: var(--ground);
@@ -164,19 +166,21 @@
   }
 }
 
-/* Display voice: Gambetta, regular weight, tight but not cramped */
+/* Display voice (brief v3): Gambetta, a high-contrast editorial serif, set
+   semibold and slightly tight. Satoshi stays for body text and UI. */
 @utility font-display {
-  font-family: var(--font-gambetta);
-  font-weight: 400;
+  font-family: var(--font-gambetta), Georgia, "Times New Roman", serif;
+  font-weight: 600;
   letter-spacing: -0.015em;
+  font-optical-sizing: auto;
 }
 
 /* Small uppercase label above section titles */
 @utility eyebrow {
   font-family: var(--font-satoshi);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.22em;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 

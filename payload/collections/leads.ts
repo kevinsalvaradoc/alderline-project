@@ -4,7 +4,7 @@ import {
   CONTACT_OPTIONS,
   PROPERTY_OPTIONS,
   ROOF_OPTIONS,
-  SERVICE_OPTIONS,
+  STORED_SERVICE_OPTIONS,
 } from "@/lib/leads/validate"
 import { adminOnly, nobody, signedIn } from "../access"
 
@@ -85,7 +85,8 @@ export const Leads: CollectionConfig = {
                 { name: "email", type: "email" },
               ],
             },
-            { name: "address", type: "text", label: "Property location" },
+            { name: "zip", type: "text", label: "ZIP code" },
+            { name: "address", type: "text", label: "Property location (older leads)" },
             {
               type: "row",
               fields: [
@@ -93,7 +94,7 @@ export const Leads: CollectionConfig = {
                   name: "services",
                   type: "select",
                   hasMany: true,
-                  options: opts(SERVICE_OPTIONS),
+                  options: opts(STORED_SERVICE_OPTIONS),
                 },
                 {
                   name: "roofType",

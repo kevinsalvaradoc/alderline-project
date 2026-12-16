@@ -11,7 +11,6 @@ import { track } from "@/lib/analytics"
 import { site } from "@/lib/content/site"
 import { primaryNav, serviceMenu } from "@/lib/nav"
 import { EstimateLink } from "./cta"
-import { ThemeToggle } from "./theme-toggle"
 
 export function MobileMenu() {
   const [open, setOpen] = useState(false)
@@ -56,9 +55,8 @@ export function MobileMenu() {
   return (
     <div
       data-menu-open={open}
-      className="relative z-50 ml-auto flex items-center gap-1 lg:hidden"
+      className="relative z-50 ml-auto flex items-center gap-1 xl:hidden"
     >
-      <ThemeToggle className={cn("size-11", open && "text-on-night")} />
       <a
         href={site.phone.href}
         data-tracked
@@ -100,7 +98,7 @@ export function MobileMenu() {
               inert={!open}
               data-lenis-prevent
               className={cn(
-                "on-night fixed inset-0 z-30 overflow-y-auto bg-night text-on-night transition-[clip-path,visibility] duration-700 ease-[var(--ease-out-expo)] motion-reduce:transition-none lg:hidden",
+                "on-night fixed inset-0 z-30 overflow-y-auto bg-night text-on-night transition-[clip-path,visibility] duration-700 ease-[var(--ease-out-expo)] motion-reduce:transition-none xl:hidden",
                 open
                   ? "visible [clip-path:inset(0_0_0_0)]"
                   : "invisible [clip-path:inset(0_0_100%_0)]"
@@ -185,7 +183,7 @@ export function MobileMenu() {
                   style={{ "--i": 7 } as React.CSSProperties}
                 >
                   {site.baseLocation} ·{" "}
-                  <a href={`mailto:${site.email}`} className="underline">
+                  <a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center underline">
                     {site.email}
                   </a>
                 </p>

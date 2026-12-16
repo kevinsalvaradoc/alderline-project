@@ -104,8 +104,8 @@ export const articlesDefaults: Article[] = [
       },
     ],
     related: [
-      { name: "Roof replacement", href: "/roofing/roof-replacement" },
-      { name: "Roof repair", href: "/roofing/roof-repair" },
+      { name: "Roof replacement", href: "/roofing#shingle-roofing" },
+      { name: "Roof repair", href: "/roofing#roof-repairs" },
       { name: "Request an estimate", href: "/contact#estimate" },
     ],
   },
@@ -190,9 +190,9 @@ export const articlesDefaults: Article[] = [
       },
     ],
     related: [
-      { name: "Flat Roofing", href: "/roofing/flat-roofing" },
-      { name: "Roof Replacement", href: "/roofing/roof-replacement" },
-      { name: "Roof Repair", href: "/roofing/roof-repair" },
+      { name: "Flat Roofing", href: "/roofing#flat-roofing" },
+      { name: "Roof Replacement", href: "/roofing#shingle-roofing" },
+      { name: "Roof Repair", href: "/roofing#roof-repairs" },
     ],
   },
   {
@@ -258,12 +258,9 @@ export const articlesDefaults: Article[] = [
       },
     ],
     related: [
-      {
-        name: "Storm damage and restoration",
-        href: "/storm-damage-restoration",
-      },
-      { name: "Roof repair", href: "/roofing/roof-repair" },
+      { name: "Roof repair", href: "/roofing#roof-repairs" },
       { name: "Siding", href: "/siding" },
+      { name: "Gutters", href: "/gutters" },
     ],
   },
 ]

@@ -29,6 +29,13 @@ export const imagesDefaults: Record<ImageKey, ImageAsset> = {
     height: 1600,
     placeholder: true,
   },
+  interior: {
+    src: "/images/photos/drywall-joint-compound-taping-knives.jpg",
+    alt: "Hands holding a mud pan of joint compound and a taping knife while finishing an interior wall",
+    width: 2400,
+    height: 1600,
+    placeholder: true,
+  },
   storm: {
     src: "/images/photos/storm-clouds-over-house.jpg",
     alt: "Dark storm clouds moving over a white house on open ground",

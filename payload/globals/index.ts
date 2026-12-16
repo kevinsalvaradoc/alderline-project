@@ -30,6 +30,7 @@ const SERVICE_IDS = [
   { label: "Siding", value: "siding" },
   { label: "Gutters", value: "gutters" },
   { label: "Storm Damage & Restoration", value: "storm-damage-restoration" },
+  { label: "Interior Restoration", value: "interior-restoration" },
 ]
 
 const nullable = { custom: { keepNull: true } }
@@ -159,6 +160,7 @@ export const PHOTO_SLOTS: { key: string; label: string }[] = [
   { key: "sidingWood", label: "Wood siding" },
   { key: "sidingMetal", label: "Metal siding" },
   { key: "sidingStone", label: "Stone & brick veneer" },
+  { key: "interior", label: "Interior restoration" },
 ]
 
 export const photoLibraryFields: Field[] = [
@@ -200,15 +202,29 @@ export const homeFields: Field[] = [
     group("secondary", [text("label"), text("href")], { label: "Second button" }),
   ]),
   group("proof", [text("eyebrow"), text("heading"), area("lead"), text("projectSlug")], { label: "Real roof replacement" }),
-  sectionHead("services"),
-  sectionHead("standard", [], "The Alderline Standard"),
+  sectionHead("services", [
+    array("cards", [
+      text("title", { required: true }),
+      area("text", { required: true }),
+      text("href", { required: true }),
+      text("image", { admin: { description: 'Photo slot name, e.g. "roofing" (Photo library).' } }),
+    ], { label: "Service cards", admin: { description: "The three primary service cards." } }),
+  ]),
+  group("interior", [
+    text("heading"),
+    area("text"),
+    text("href"),
+    text("image", { admin: { description: 'Photo slot name, e.g. "roofRepair" (Photo library).' } }),
+  ], { label: "Interior Restoration band" }),
+  sectionHead("standard", [points("points")], "The Alderline difference"),
   sectionHead("process"),
   group("craft", [text("eyebrow"), text("heading"), area("text"), points("points")], { label: "In the details" }),
   sectionHead("projects"),
   group("reviews", [text("eyebrow"), text("heading")]),
-  sectionHead("areas"),
+  sectionHead("areas", [text("languages")]),
+  faqs("faqs", { label: "FAQs (up to three)", maxRows: 3 }),
   sectionHead("resources"),
-  group("cta", [area("text")], { label: "Closing call to action" }),
+  group("cta", [text("heading"), area("text")], { label: "Closing call to action" }),
 ]
 
 export const Home = contentGlobal({ slug: "home", label: "Home page", fields: homeFields })

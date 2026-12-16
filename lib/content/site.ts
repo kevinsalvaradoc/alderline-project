@@ -24,13 +24,13 @@ export const siteDefaults = {
     public: false,
   },
   /** Pending (brief 13) */
-  hours: null as string | null,
+  // Brief v2 (Dec 2026), confirmed by the owners
+  hours: "Mon to Fri, 8 AM to 4 PM CT. Limited weekend appointments." as string | null,
   /** Required on every page by 225 ILCS 335/5. Pending; the site does not go live without it. */
   licenseNumber: null as string | null,
   /** Name the license is issued to, exactly as on the license. Shown with the number. */
   licenseeName: null as string | null,
-  serviceAreaText:
-    "Chicago's north and northwest side and the nearby suburbs, including Park Ridge, Des Plaines, Skokie and Norridge.",
+  serviceAreaText: "Chicago and the surrounding north, northwest and near-west suburbs.",
   baseLocation: "Northwest side, Chicago",
   /** Pending (brief 13). The warranty block shows once this is set. */
   warrantyText: null as string | null,
@@ -59,37 +59,18 @@ export const siteDefaults = {
    * Insured" only once the license number and insurance are confirmed.
    */
   trustPoints: [
-      { icon: "doc", label: "Written estimates" },
-      { icon: "craft", label: "Shingle & flat roofing" },
-      { icon: "building", label: "Residential & commercial" },
-      { icon: "pin", label: "Chicago & surrounding suburbs" },
+      // Brief v3 trust strip. Licensing and insurance go in the footer and
+      // About page only, once verified.
+      { icon: "craft", label: "Experienced tradespeople (20+ years)" },
+      { icon: "shield", label: "Written workmanship warranty" },
+      { icon: "pin", label: "Locally owned" },
     ] as { icon: TrustIcon; label: string }[],
   /** How every project runs, from first call to final walkthrough (brief 5) */
   projectProcess: [
-    {
-      title: "Initial Consultation",
-      text: "We discuss the property, what you are seeing, and the work you are considering.",
-    },
-    {
-      title: "Inspection & Assessment",
-      text: "We evaluate accessible roofing, siding and gutter conditions and photograph what we find.",
-    },
-    {
-      title: "Written Estimate",
-      text: "Clear findings and a written estimate outlining the recommended scope of work.",
-    },
-    {
-      title: "Planning & Installation",
-      text: "Materials and scheduling are coordinated, and the approved work is completed with care.",
-    },
-    {
-      title: "Cleanup & Quality Review",
-      text: "We clean the work area and check the completed work against the approved scope.",
-    },
-    {
-      title: "Final Walkthrough",
-      text: "We walk the finished work with you and answer any remaining questions.",
-    },
+    // Brief v2: "Getting started is simple."
+    { title: "Request an estimate", text: "Tell us what you need." },
+    { title: "Review your options", text: "We assess the property and provide a written proposal." },
+    { title: "Schedule the work", text: "Once approved, we agree on timing and complete the project." },
   ] as Point[],
   /** The client's brand values (brief 12.5), shown as The Alderline Standard */
   values: [
@@ -124,28 +105,21 @@ export const siteDefaults = {
       name: "Roofing",
       href: "/roofing",
       summary:
-        "Residential and commercial roof installation, replacement, and repair, including asphalt shingles, TPO, EPDM, torch-down modified bitumen, and roof coatings.",
+        "Shingle and flat roof repair and replacement for homes and businesses, including torch-down, TPO, EPDM and PVC.",
     },
     {
       id: "siding",
       name: "Siding",
       href: "/siding",
       summary:
-        "Siding installation, replacement and repair in vinyl, fiber cement, wood, metal, and stone and brick veneer.",
+        "Siding repair and replacement in vinyl, fiber cement, engineered wood and aluminum, plus soffit, fascia and trim.",
     },
     {
       id: "gutters",
       name: "Gutters",
       href: "/gutters",
       summary:
-        "Seamless gutters, downspouts, and drainage solutions designed to manage water and help protect your property's exterior.",
-    },
-    {
-      id: "storm-damage-restoration",
-      name: "Storm Damage & Restoration",
-      href: "/storm-damage-restoration",
-      summary:
-        "Exterior inspections, damage assessments, and restoration services following wind, hail, and severe weather.",
+        "5-inch and 6-inch seamless gutters, downspouts, gutter repairs and gutter guards.",
     },
   ] as { id: ServiceId; name: string; href: string; summary: string }[],
 }
@@ -167,6 +141,7 @@ export const site = {
 }
 
 export function trustPoints() {
+  // Brief v3: licensing and insurance appear in the footer and About page, not here
   return data.trustPoints
 }
 

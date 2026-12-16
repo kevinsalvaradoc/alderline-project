@@ -13,7 +13,7 @@ const PARTS = new RegExp(
 
 /**
  * Renders content text. Two inline conventions:
- * - {label}(/path) becomes an internal link, e.g. {Flat Roofing}(/roofing/flat-roofing)
+ * - {label}(/path) becomes an internal link, e.g. {Flat Roofing}(/roofing#flat-roofing)
  * - [text] is a client placeholder, highlighted so nobody mistakes it for
  *   final copy on the preview link
  * The business phone number is always rendered as a tap-to-call link.

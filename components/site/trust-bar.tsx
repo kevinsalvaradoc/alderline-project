@@ -4,14 +4,14 @@ import {
   FileText,
   MapPin,
   ShieldCheck,
-  Ruler,
+  UsersThree,
 } from "@phosphor-icons/react/dist/ssr"
 
 import { cn } from "@/lib/utils"
 import { trustPoints } from "@/lib/content/site"
 
 const icons = {
-  craft: Ruler,
+  craft: UsersThree,
   talk: ChatsCircle,
   doc: FileText,
   shield: ShieldCheck,
@@ -19,27 +19,30 @@ const icons = {
   building: Buildings,
 }
 
-/** Four true statements under the hero. No badges we cannot back up. */
+/**
+ * Brief v3 trust strip under the home hero: three true statements with
+ * icons, on a light ground. Licensing and insurance live in the footer and
+ * About page once verified, never here.
+ */
 export function TrustBar({ className }: { className?: string }) {
   return (
     <ul
       className={cn(
-        "grid grid-cols-2 gap-x-6 gap-y-5 border-t border-on-night/15 pt-7 md:grid-cols-4",
+        "grid gap-3 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-line",
         className
       )}
     >
-      {trustPoints().map((p, i) => {
+      {trustPoints().map((p) => {
         const Icon = icons[p.icon]
         return (
           <li
             key={p.label}
-            className="hero-fade flex items-center gap-3 text-sm text-on-night-2"
-            style={{ "--i": 5 + i } as React.CSSProperties}
+            className="flex items-center gap-3 text-[15px] leading-snug font-semibold text-ink sm:justify-center sm:px-4 md:gap-4 md:text-base"
           >
             <Icon
-              weight="light"
+              weight="regular"
               aria-hidden
-              className="size-6 shrink-0 text-brand-light"
+              className="size-6 shrink-0 text-action md:size-8"
             />
             {p.label}
           </li>

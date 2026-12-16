@@ -13,6 +13,7 @@ type EventName =
   | "email_click"
   | "form_start"
   | "form_submit"
+  | "generate_lead"
   | "estimator_open"
   | "estimator_complete"
   | "cta_click"
@@ -21,6 +22,7 @@ declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void
     dataLayer?: unknown[]
+    fbq?: (...args: unknown[]) => void
   }
 }
 
@@ -49,6 +51,9 @@ export function track(
  * right before a lead conversion, with what the visitor typed into the form.
  */
 export function setUserData(data: { email?: string; phone?: string }) {
+  // Brief v2: no contact details in analytics. Only for Google Ads enhanced
+  // conversions, and only once an Ads ID is configured (owner's decision).
+  if (!ADS_ID) return
   if (typeof window === "undefined" || typeof window.gtag !== "function") return
   const digits = data.phone?.replace(/\D/g, "") ?? ""
   const e164 = digits.length === 10 ? `+1${digits}` : digits ? `+${digits}` : ""
@@ -70,4 +75,15 @@ export function adsConversion(
     send_to: `${ADS_ID}/${label}`,
     ...(transactionId ? { transaction_id: transactionId } : {}),
   })
+}
+
+/**
+ * Meta Pixel (brief v2): PageView on page views and Lead once per accepted
+ * inquiry, never on an error, a click or a refresh. No form data is sent:
+ * automatic form collection and advanced matching stay off
+ * (components/site/meta-pixel.tsx). The event ID lets Meta drop duplicates.
+ */
+export function metaLead(eventId?: string) {
+  if (typeof window === "undefined" || typeof window.fbq !== "function") return
+  window.fbq("track", "Lead", {}, eventId ? { eventID: eventId } : undefined)
 }

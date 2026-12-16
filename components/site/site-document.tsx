@@ -8,6 +8,7 @@ import { LandingFooter, LandingHeader } from "@/components/site/landing-chrome"
 import { MobileCtaBar } from "@/components/site/mobile-cta-bar"
 import { EstimatorDialog } from "@/components/site/estimator"
 import { AttributionCapture } from "@/components/site/attribution"
+import { MetaPixel } from "@/components/site/meta-pixel"
 import { ThemeProvider } from "@/components/theme-provider"
 import { MotionRoot } from "@/components/motion/motion-root"
 import { JsonLd } from "@/components/site/json-ld"
@@ -91,7 +92,7 @@ export function SiteDocument({
       <head>
         {/* Arms scroll reveals only when JS runs; disarms if the motion runtime never starts */}
         <Script id="motion-ready" strategy="beforeInteractive">
-          {motionReadyScript(!landing)}
+          {motionReadyScript(false /* brief v2: no first-visit logo curtain */)}
         </Script>
       </head>
       <body className="flex min-h-dvh flex-col pb-[calc(68px+env(safe-area-inset-bottom))] lg:pb-0">
@@ -134,6 +135,7 @@ export function SiteDocument({
           <MobileCtaBar estimateHref={landing ? "#estimate" : undefined} />
           {site.features.instantEstimator ? <EstimatorDialog /> : null}
           <AttributionCapture />
+          <MetaPixel />
           <MotionRoot />
         </ThemeProvider>
         <JsonLd data={businessSchema()} />

@@ -30,7 +30,7 @@ export function LandingHeader() {
             size="sm"
             className="hidden lg:inline-flex"
           >
-            Request an Estimate
+            Request a Free Estimate
           </EstimateLink>
         </div>
       </div>
@@ -71,9 +71,14 @@ export function LandingFooter() {
               </span>
             ) : null}
           </p>
-          <Link href="/privacy-policy" className="hover:text-on-night">
-            Privacy Policy
-          </Link>
+          <p className="flex gap-6">
+            <Link href="/" className="inline-flex min-h-6 items-center hover:text-on-night">
+              Main website
+            </Link>
+            <Link href="/privacy-policy" className="inline-flex min-h-6 items-center hover:text-on-night">
+              Privacy Policy
+            </Link>
+          </p>
         </div>
       </div>
     </footer>

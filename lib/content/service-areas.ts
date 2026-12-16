@@ -47,7 +47,7 @@ export const serviceAreasDefaults = {
       },
       {
         name: "Storm Damage & Restoration",
-        href: "/storm-damage-restoration",
+        href: "/resources/what-to-do-after-hail-or-wind-damage",
         text: "Exterior inspections and restoration services following wind, hail, and severe weather.",
       },
     ],
@@ -94,7 +94,7 @@ export const serviceAreasDefaults = {
     {
       question: "Do you install TPO, EPDM and modified bitumen roofing?",
       answer:
-        "Yes. We install TPO, EPDM and torch-down modified bitumen systems on flat and low-slope roofs, and offer roof coatings for suitable roofs. See {Flat Roofing}(/roofing/flat-roofing) for more.",
+        "Yes. We install TPO, EPDM and torch-down modified bitumen systems on flat and low-slope roofs, and offer roof coatings for suitable roofs. See {Flat Roofing}(/roofing#flat-roofing) for more.",
     },
     {
       question: "Do you serve Chicago two-flats and multi-unit buildings?",

@@ -1,367 +1,256 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr"
+import {
+  ArrowRight,
+  CaretRight,
+  ChatsCircle,
+  Handshake,
+  Plus,
+  SealCheck,
+  Stack,
+} from "@phosphor-icons/react/dist/ssr"
 
 import { home } from "@/lib/content/home"
-import { projectProcess } from "@/lib/content/site"
+import { site } from "@/lib/content/site"
 import { images } from "@/lib/content/images"
+import type { ImageKey } from "@/lib/content/types"
 import { towns } from "@/lib/content/towns"
-import { articles } from "@/lib/content/articles"
 import { featuredProjects, projects } from "@/lib/content/projects"
-import { roofingChildren } from "@/lib/content/services"
 import { publishedReviews } from "@/lib/content/reviews"
+import { faqSchema } from "@/lib/schema"
 import { pageMetadata } from "@/lib/seo"
-import { AreaMap } from "@/components/site/area-map"
-import { ArticleCards } from "@/components/site/article-cards"
-import {
-  CtaBand,
-  Eyebrow,
-  HeroTitle,
-  Photo,
-  ProcessLine,
-  SectionHeading,
-} from "@/components/site/blocks"
-import { EstimateLink } from "@/components/site/cta"
-import { HeroImage } from "@/components/site/hero-image"
+import { Eyebrow } from "@/components/site/blocks"
+import { CallLink, EstimateLink } from "@/components/site/cta"
 import { FeaturedProjects } from "@/components/site/featured-projects"
-import { Marquee } from "@/components/site/marquee"
-import { HomeServices } from "@/components/site/service-cards"
-import { ProofBlock } from "@/components/site/sales-blocks"
-import { StandardPillars } from "@/components/site/standard-pillars"
+import { JsonLd } from "@/components/site/json-ld"
+import { ShowcaseHero } from "@/components/site/showcase-hero"
 import { Testimonials } from "@/components/site/testimonials"
 import { TrustBar } from "@/components/site/trust-bar"
 
 export const metadata = pageMetadata({ ...home.seo, path: "/" })
 
+const photo = (key: string | null | undefined) => (key ? images[key as ImageKey] : undefined)
+const DIFFERENCE_ICONS = [SealCheck, Stack, Handshake]
+
+/**
+ * Homepage, brief v3 (10 Dec 2026): full-bleed hero → trust strip → three
+ * service cards → Interior Restoration band → recent work (genuine only) →
+ * the Alderline difference → reviews (genuine only) → service areas and FAQs
+ * → final navy band.
+ */
 export default function HomePage() {
-  // The proof project already shows under the hero; fill the row with the
-  // next projects, featured ones first
-  const featured = [
-    ...featuredProjects(),
-    ...projects.filter((p) => !p.featured),
-  ]
-    .filter((p, i, all) => all.indexOf(p) === i)
-    .filter((p) => p.slug !== home.proof.projectSlug)
-    .slice(0, 3)
-  const roofReplacement = roofingChildren.find(
-    (c) => c.path === "roofing/roof-replacement"
-  )!
+  const fp = featuredProjects()
+  const featured = (fp.length ? fp : projects).slice(0, 3)
   const reviews = publishedReviews()
+  const [headline, tagline] = home.hero.lines
+  const hero = photo(home.hero.image) ?? images.hero
+  const interiorPhoto = photo(home.interior.image)
+  const faqs = home.faqs.slice(0, 3)
 
   return (
     <>
-      {/* ------------------------------------------------------------ Hero */}
-      <section className="on-night relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-night text-on-night">
-        <div aria-hidden className="absolute inset-0 -z-10">
-          <div
-            data-parallax="10"
-            className="hero-media absolute -inset-x-[3%] -inset-y-[10%]"
-          >
-            <div data-pointer className="absolute inset-0">
-              <HeroImage
-                src={images.hero.src}
-                className="object-[60%_center]"
-              />
-            </div>
-          </div>
-          <div className="absolute inset-0 bg-[linear-gradient(95deg,rgba(8,19,42,0.92)_0%,rgba(8,19,42,0.7)_45%,rgba(8,19,42,0.2)_100%)]" />
-          <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night via-night/60 to-transparent" />
-          <div data-dim className="absolute inset-0 bg-night opacity-0" />
-        </div>
+      <ShowcaseHero eyebrow={home.hero.eyebrow} heading={headline} tagline={tagline} intro={home.hero.intro} image={hero} position="home_hero" />
 
-        <div className="shell flex flex-1 flex-col justify-end pt-36 pb-10 md:pb-12">
-          <div className="max-w-5xl">
-            <div
-              className="hero-fade"
-              style={{ "--i": 0 } as React.CSSProperties}
-            >
-              <Eyebrow onNight>{home.hero.eyebrow}</Eyebrow>
-            </div>
-            <HeroTitle
-              lines={home.hero.lines}
-              className="mt-6 font-display text-[2.6rem] leading-[1.06] sm:text-[3.4rem] md:text-[4.2rem] xl:text-[4.9rem] [&>span]:md:whitespace-nowrap"
-            />
-            <p
-              className="hero-fade mt-8 max-w-[56ch] text-lg leading-relaxed text-on-night-2 md:text-xl md:leading-relaxed"
-              style={{ "--i": 2 } as React.CSSProperties}
-            >
-              {home.hero.intro}
-            </p>
-            <div
-              className="hero-fade mt-10 flex flex-col gap-3 sm:flex-row"
-              style={{ "--i": 3 } as React.CSSProperties}
-            >
-              <EstimateLink
-                position="home_hero"
-                size="lg"
-                magnetic
-                service="roofing"
-              />
-              <Link
-                href={home.hero.secondary.href}
-                className="group/btn inline-flex h-14 items-center justify-center gap-2.5 rounded-xs border border-on-night/40 px-7 text-[15px] font-medium text-on-night transition-colors duration-300 hover:border-on-night hover:bg-on-night hover:text-night"
-              >
-                {home.hero.secondary.label}
-                <ArrowRight
-                  aria-hidden
-                  className="size-[17px] transition-transform duration-500 group-hover/btn:translate-x-0.5"
-                />
-              </Link>
-            </div>
-          </div>
-          <TrustBar className="mt-16 md:mt-24" />
-          <div
-            aria-hidden
-            className="hero-fade absolute right-10 bottom-36 hidden flex-col items-center gap-4 lg:flex"
-            style={{ "--i": 6 } as React.CSSProperties}
-          >
-            <span className="eyebrow text-[10px] text-on-night-2 [writing-mode:vertical-rl]">
-              Scroll
-            </span>
-            <span className="scroll-cue relative block h-16 w-px overflow-hidden bg-on-night/15" />
-          </div>
-        </div>
+      {/* Trust strip */}
+      <section aria-label="Why property owners choose Alderline" className="border-b border-line bg-surface">
+        <TrustBar className="shell py-5 md:py-7" />
       </section>
 
-      {/* ------------------------------- A real roof replacement, up front */}
-      <ProofBlock proof={home.proof} />
-
-      {/* -------------------------------------------------------- Services */}
-      <section id="services" className="border-t border-line">
-        <div className="shell py-24 md:py-32">
-          <SectionHeading
-            center
-            eyebrow={home.services.eyebrow}
-            title={home.services.heading}
-            lead={home.services.lead}
-          />
-          <div className="mt-16">
-            <HomeServices lead={roofReplacement} image="evening" />
-          </div>
-        </div>
-      </section>
-
-      {/* --------------------------------------------------- Featured work */}
-      {featured.length > 0 ? (
-        <section className="on-night bg-night text-on-night">
-          <div className="shell py-24 md:py-32">
-            <div className="flex flex-wrap items-end justify-between gap-8">
-              <SectionHeading
-                onNight
-                eyebrow={home.projects.eyebrow}
-                title={home.projects.heading}
-                lead={home.projects.lead}
-              />
-              <Link
-                data-reveal
-                href="/projects"
-                className="inline-flex h-12 items-center gap-2 rounded-xs border border-on-night/40 px-6 text-[15px] font-medium transition-colors hover:bg-on-night hover:text-night"
-              >
-                View all projects
-                <ArrowRight aria-hidden className="size-4" />
-              </Link>
-            </div>
-            <FeaturedProjects projects={featured} className="mt-14" />
-          </div>
-        </section>
-      ) : null}
-
-      {/* ------------------------------------------- The Alderline Standard */}
-      <section className="bg-surface">
-        <div className="shell py-24 md:py-32">
-          <SectionHeading
-            center
-            eyebrow={home.standard.eyebrow}
-            title={home.standard.heading}
-            lead={home.standard.lead}
-          />
-          <div className="mt-16">
-            <StandardPillars />
-          </div>
-        </div>
-      </section>
-
-      {/* ----------------------------------------------- Craft in the details */}
-      <section className="on-night overflow-hidden bg-night text-on-night">
-        <div className="shell grid gap-14 py-24 md:py-32 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-20">
-          <div className="relative">
-            <div
-              data-image-reveal
-              className="relative aspect-[4/5] overflow-hidden rounded-xs bg-night-2 md:aspect-[5/4] lg:aspect-[4/5]"
-            >
-              <div
-                data-parallax="8"
-                className="absolute inset-x-0 -inset-y-[10%]"
-              >
-                <Image
-                  src={images.roofRepair.src}
-                  alt={images.roofRepair.alt}
-                  fill
-                  sizes="(min-width: 1024px) 45vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-            </div>
-            <div
-              data-reveal
-              className="absolute -right-3 -bottom-8 hidden w-[46%] overflow-hidden rounded-xs border-4 border-night md:block lg:-right-10"
-            >
-              <Photo
-                image="gutterDetail"
-                sizes="22vw"
-                className="aspect-[4/3] rounded-none"
-              />
-            </div>
-          </div>
-          <div>
-            <SectionHeading
-              onNight
-              eyebrow={home.craft.eyebrow}
-              title={home.craft.heading}
-            />
-            <p
-              data-reveal
-              className="mt-6 max-w-[56ch] text-lg leading-relaxed text-on-night-2"
-            >
-              {home.craft.text}
-            </p>
-            <ul
-              data-reveal-stagger
-              className="mt-10 grid gap-px sm:grid-cols-2"
-            >
-              {home.craft.points.map((p, i) => (
-                <li
-                  key={p.title}
-                  className="flex gap-4 border-t border-night-line py-5 pr-4"
-                >
-                  <span className="font-display text-brand-light tabular">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span>
-                    <span className="block text-[16px] font-semibold">
-                      {p.title}
+      {/* Services */}
+      <section aria-labelledby="services-heading" className="bg-ground py-14 md:py-24">
+        <div className="shell">
+          <Eyebrow>{home.services.eyebrow}</Eyebrow>
+          <h2 id="services-heading" className="mt-3 font-display text-[2rem] leading-[1.08] text-ink md:text-[2.75rem]">
+            {home.services.heading}
+          </h2>
+          {home.services.lead && <p className="mt-4 max-w-[56ch] text-lg leading-relaxed text-ink-2">{home.services.lead}</p>}
+          <ul className="mt-10 grid gap-4 md:grid-cols-3 lg:gap-6">
+            {home.services.cards.map((c) => {
+              const img = photo(c.image)
+              return (
+                <li key={c.href}>
+                  <Link href={c.href} className="group flex h-full flex-col overflow-hidden rounded-xs border border-line bg-surface transition-colors duration-300 hover:border-action/50">
+                    <span className="relative block aspect-[16/7] overflow-hidden bg-soft md:aspect-[16/10]">
+                      {img && <Image src={img.src} alt="" fill sizes="(min-width: 768px) 31vw, 100vw" className="object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]" />}
                     </span>
-                    <span className="mt-1.5 block text-[15px] leading-relaxed text-on-night-2">
-                      {p.text}
+                    <span className="flex flex-1 flex-col p-5 md:p-7">
+                      <span className="font-display text-[1.75rem] leading-tight text-ink">{c.title}</span>
+                      <span className="mt-2 block text-[16px] leading-relaxed text-ink-2">{c.text}</span>
+                      <span className="mt-auto inline-flex items-center gap-1.5 pt-5 font-semibold text-action">
+                        Learn more<span className="sr-only"> about {c.title.toLowerCase()}</span>
+                        <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                      </span>
                     </span>
-                  </span>
+                  </Link>
                 </li>
-              ))}
-            </ul>
-            <Link
-              data-reveal
-              href="#services"
-              className="group mt-10 inline-flex items-center gap-2 text-[15px] font-medium text-brand-light"
-            >
-              Our roofing, siding and gutter services
-              <ArrowRight
-                aria-hidden
-                className="size-4 transition-transform duration-500 group-hover:translate-x-1"
-              />
+              )
+            })}
+          </ul>
+
+          {/* Interior Restoration: supporting service, a wide band under the cards */}
+          {home.interior.heading && home.interior.href && (
+            <Link href={home.interior.href} className="group mt-4 grid overflow-hidden rounded-xs bg-night text-on-night md:mt-6 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+              {interiorPhoto && (
+                <span className="relative block aspect-[16/7] overflow-hidden md:aspect-auto md:min-h-[220px]">
+                  <Image src={interiorPhoto.src} alt="" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]" />
+                </span>
+              )}
+              <span className="on-night flex flex-col justify-center border-l-4 border-action p-6 md:p-10">
+                <span className="font-display text-[1.75rem] leading-tight md:text-[2.1rem]">{home.interior.heading}</span>
+                <span className="mt-2 block max-w-[48ch] text-[16px] leading-relaxed text-on-night-2 md:text-[17px]">{home.interior.text}</span>
+                <span className="mt-5 inline-flex items-center gap-1.5 font-semibold text-on-night group-hover:text-brand-light">
+                  Learn more<span className="sr-only"> about interior restoration</span>
+                  <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </span>
+              </span>
             </Link>
-          </div>
+          )}
         </div>
       </section>
 
-      {/* ----------------------------------------------------------- Process */}
-      <section>
-        <div className="shell grid gap-16 py-24 md:py-32 lg:grid-cols-[0.9fr_1.4fr] lg:gap-20">
-          <div className="lg:sticky lg:top-36 lg:self-start">
-            <SectionHeading
-              eyebrow={home.process.eyebrow}
-              title={home.process.heading}
-              lead={home.process.lead}
-            />
-            <div data-reveal className="mt-10">
-              <EstimateLink position="home_process" size="lg" magnetic>
-                Start with an inspection
-              </EstimateLink>
+      {/* Recent work: genuine Alderline projects only; hidden when there are none */}
+      {featured.length > 0 && (
+        <section aria-labelledby="projects-heading" className="border-t border-line bg-surface py-14 md:py-24">
+          <div className="shell">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <Eyebrow>{home.projects.eyebrow}</Eyebrow>
+                <h2 id="projects-heading" className="mt-3 font-display text-[2rem] leading-[1.08] text-ink md:text-[2.75rem]">
+                  {home.projects.heading}
+                </h2>
+                {home.projects.lead && <p className="mt-3 text-lg text-ink-2">{home.projects.lead}</p>}
+              </div>
+              <Link href="/projects" className="group inline-flex min-h-11 items-center gap-1.5 font-semibold text-action">
+                View all projects
+                <CaretRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
+              </Link>
             </div>
-          </div>
-          <ProcessLine steps={projectProcess} />
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------ Testimonials */}
-      {reviews.length > 0 ? (
-        <section className="bg-surface">
-          <div className="shell py-24 md:py-32">
-            <SectionHeading
-              center
-              eyebrow={home.reviews.eyebrow}
-              title={home.reviews.heading}
-            />
-            <Testimonials reviews={reviews} className="mt-14" />
+            <FeaturedProjects projects={featured} className="mt-10" />
           </div>
         </section>
-      ) : null}
+      )}
 
-      {/* ----------------------------------------------------- Service areas */}
-      <section className="on-night overflow-hidden bg-night text-on-night">
-        <Marquee
-          items={[
-            "Chicago",
-            ...towns.filter((t) => t.slug !== "chicago-il").map((t) => t.name),
-            "Northwest side",
-            "North side",
-          ]}
-          className="border-b border-night-line py-8 font-display text-[2.6rem] text-on-night/90 md:py-10 md:text-[4.2rem]"
-        />
-        <div className="shell grid gap-14 py-24 md:py-28 lg:grid-cols-[0.9fr_1.5fr] lg:items-center lg:gap-16">
+      {/* The Alderline difference */}
+      <section aria-labelledby="why-heading" className="border-t border-line bg-ground py-14 md:py-24">
+        <div className="shell">
+          <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+            <div>
+            <Eyebrow>{home.standard.eyebrow}</Eyebrow>
+            <h2 id="why-heading" className="mt-3 font-display text-[2rem] leading-[1.08] text-ink md:text-[2.75rem]">
+              {home.standard.heading}
+            </h2>
+            </div>
+            <p className="max-w-[54ch] text-lg leading-relaxed text-ink-2">{home.standard.lead}</p>
+          </div>
+          {home.standard.points.length > 0 && (
+            <ul className="mt-10 grid gap-px overflow-hidden rounded-xs border border-line bg-line sm:grid-cols-3 md:mt-12">
+              {home.standard.points.map((p, i) => {
+                const Icon = DIFFERENCE_ICONS[i % DIFFERENCE_ICONS.length]
+                return (
+                  <li key={p.title} className="flex flex-col gap-3 bg-surface p-6 md:p-8">
+                    <Icon aria-hidden weight="regular" className="size-8 text-action" />
+                    <h3 className="font-display text-[1.5rem] leading-tight text-ink">{p.title}</h3>
+                    <p className="text-[15px] leading-relaxed text-ink-2">{p.text}</p>
+                  </li>
+                )
+              })}
+            </ul>
+          )}
+        </div>
+      </section>
+
+      {/* Customer reviews: genuine only; hidden until verified reviews exist */}
+      {reviews.length > 0 && (
+        <section aria-labelledby="reviews-heading" className="border-t border-line bg-surface py-14 md:py-24">
+          <div className="shell">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <Eyebrow>{home.reviews.eyebrow}</Eyebrow>
+                <h2 id="reviews-heading" className="mt-3 font-display text-[2rem] leading-[1.08] text-ink md:text-[2.75rem]">
+                  {home.reviews.heading}
+                </h2>
+              </div>
+              {site.googleReviewUrl && (
+                <a href={site.googleReviewUrl} target="_blank" rel="noopener" className="group inline-flex min-h-11 items-center gap-1.5 font-semibold text-action">
+                  Read our Google reviews
+                  <CaretRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
+                </a>
+              )}
+            </div>
+            <Testimonials reviews={reviews} className="mt-10" />
+          </div>
+        </section>
+      )}
+
+      {/* Service areas and FAQs */}
+      <section aria-labelledby="areas-heading" className="border-t border-line bg-surface py-14 md:py-24">
+        <div className="shell grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <SectionHeading
-              onNight
-              eyebrow={home.areas.eyebrow}
-              title={home.areas.heading}
-              lead={home.areas.lead}
-            />
-            <ul data-reveal-stagger className="mt-10 grid grid-cols-2 gap-x-6">
+            <Eyebrow>{home.areas.eyebrow}</Eyebrow>
+            <h2 id="areas-heading" className="mt-3 font-display text-[1.9rem] leading-[1.1] text-ink md:text-[2.4rem]">
+              {home.areas.heading}
+            </h2>
+            {home.areas.lead && <p className="mt-4 max-w-[48ch] text-lg leading-relaxed text-ink-2">{home.areas.lead}</p>}
+            <ul className="mt-7 flex flex-wrap gap-2">
               {towns.map((t) => (
                 <li key={t.slug}>
-                  <Link
-                    href={`/service-areas/${t.slug}`}
-                    className="group flex min-h-12 items-center justify-between border-b border-night-line text-[15px] text-on-night-2 transition-colors hover:text-on-night"
-                  >
+                  <Link href={`/service-areas/${t.slug}`} className="inline-flex min-h-11 items-center rounded-xs border border-line bg-ground px-4 text-[15px] font-medium text-ink transition-colors hover:border-action hover:text-action">
                     {t.name}
-                    <ArrowRight
-                      aria-hidden
-                      className="size-3.5 text-brand-light opacity-0 transition-[opacity,transform] duration-500 group-hover:translate-x-0.5 group-hover:opacity-100"
-                    />
                   </Link>
                 </li>
               ))}
             </ul>
+            <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3">
+              <Link href="/service-areas" className="group inline-flex min-h-11 items-center gap-1.5 font-semibold text-action">
+                View Service Areas
+                <CaretRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+              {home.areas.languages && (
+                <p className="inline-flex items-center gap-2 text-[15px] font-medium text-ink">
+                  <ChatsCircle aria-hidden className="size-5 text-action" />
+                  {home.areas.languages}
+                </p>
+              )}
+            </div>
           </div>
-          <AreaMap />
+
+          {faqs.length > 0 && (
+            <div>
+              <h2 className="eyebrow text-brand-ink">Common questions</h2>
+              <div className="mt-4 divide-y divide-line border-y border-line">
+                {faqs.map((f) => (
+                  <details key={f.question} className="group">
+                    <summary className="flex min-h-16 items-center justify-between gap-6 py-5 text-left text-[17px] font-semibold text-ink marker:content-none [&::-webkit-details-marker]:hidden">
+                      {f.question}
+                      <Plus aria-hidden className="size-4 shrink-0 text-action transition-transform duration-300 group-open:rotate-45" />
+                    </summary>
+                    <p className="max-w-[60ch] pr-10 pb-6 leading-relaxed text-ink-2">{f.answer}</p>
+                  </details>
+                ))}
+              </div>
+              <JsonLd data={faqSchema(faqs)} />
+            </div>
+          )}
         </div>
       </section>
 
-      {/* --------------------------------------------------------- Resources */}
-      <section className="bg-surface">
-        <div className="shell py-24 md:py-32">
-          <div className="flex flex-wrap items-end justify-between gap-8">
-            <SectionHeading
-              eyebrow={home.resources.eyebrow}
-              title={home.resources.heading}
-              lead={home.resources.lead}
-            />
-            <Link
-              data-reveal
-              href="/resources"
-              className="group inline-flex items-center gap-2 text-[15px] font-medium"
-            >
-              All guides
-              <ArrowRight
-                aria-hidden
-                className="size-4 text-brand-ink transition-transform duration-500 group-hover:translate-x-1"
-              />
-            </Link>
+      {/* Final call to action */}
+      <section aria-labelledby="final-heading" className="on-night bg-night text-on-night">
+        <div className="shell flex flex-col gap-8 py-14 md:py-20 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <h2 id="final-heading" className="font-display text-[2rem] leading-[1.08] md:text-[2.75rem]">
+              {home.cta.heading ?? "Planning an exterior project?"}
+            </h2>
+            <p className="mt-3 text-lg text-on-night-2">{home.cta.text}</p>
           </div>
-          <ArticleCards articles={articles.slice(0, 3)} className="mt-14" />
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <EstimateLink position="home_final" tone="white" size="lg">
+              Request a Free Estimate
+            </EstimateLink>
+            <CallLink position="home_final" tone="night" size="lg" />
+          </div>
         </div>
       </section>
-
-      <CtaBand position="home_final" text={home.cta.text} />
     </>
   )
 }

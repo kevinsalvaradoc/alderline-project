@@ -73,11 +73,7 @@ export function Eyebrow({
         className
       )}
     >
-      <span
-        aria-hidden
-        data-eyebrow-line
-        className="h-px w-8 bg-current opacity-70"
-      />
+
       <span data-eyebrow-text>{children}</span>
     </p>
   )
@@ -155,7 +151,7 @@ export function Breadcrumbs({
                     <Link
                       href={c.path}
                       className={cn(
-                        "transition-colors",
+                        "inline-flex min-h-6 items-center transition-colors",
                         onNight ? "hover:text-on-night" : "hover:text-ink"
                       )}
                     >
@@ -288,74 +284,53 @@ export function PageHero({
   children?: React.ReactNode
   actions?: boolean
 }) {
+  // Brief v2: navy panel with the page's own text, the photograph beside it
+  // (no backdrop, parallax or pointer effects). Pages with an aside keep a
+  // single navy band.
+  const split = Boolean(image) && !aside
+  const img = image ? imageOf(image) : null
   return (
-    <section className="on-night relative isolate overflow-hidden bg-night text-on-night">
-      {image ? <HeroBackdrop image={image} /> : null}
+    <section className={cn("on-night bg-night text-on-night", split && "grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]")}>
       <div
         className={cn(
-          "shell grid gap-12 pt-36 pb-16 md:pt-44 md:pb-24",
-          aside && "lg:grid-cols-[1.15fr_1fr] lg:items-end lg:gap-20"
+          split
+            ? "flex flex-col justify-center px-5 pt-28 pb-12 md:px-10 md:pt-32 md:pb-16 lg:pt-36 lg:pb-20 xl:pl-[max(2.5rem,calc((100vw-1320px)/2+2.5rem))] xl:pr-14"
+            : "shell grid gap-12 pt-32 pb-14 md:pt-40 md:pb-20",
+          !split && aside && "lg:grid-cols-[1.15fr_1fr] lg:items-end lg:gap-20"
         )}
       >
         <div className="max-w-3xl">
-          <div
-            className="hero-fade"
-            style={{ "--i": 0 } as React.CSSProperties}
-          >
-            <Breadcrumbs items={crumbs} onNight />
-          </div>
+          <Breadcrumbs items={crumbs} onNight />
           {eyebrow ? (
-            <div
-              className="hero-fade mt-10"
-              style={{ "--i": 1 } as React.CSSProperties}
-            >
+            <div className="mt-8">
               <Eyebrow onNight>{eyebrow}</Eyebrow>
             </div>
           ) : null}
-          <HeroTitle
-            lines={[heading]}
-            className={cn(
-              "font-display text-[2.6rem] leading-[1.06] text-balance md:text-[4rem] lg:text-[4.6rem]",
-              eyebrow ? "mt-5" : "mt-10"
-            )}
-          />
-          <p
-            className="hero-fade mt-7 max-w-[54ch] text-lg leading-relaxed text-on-night-2"
-            style={{ "--i": 2 } as React.CSSProperties}
-          >
+          <h1 className={cn("font-display text-[2.3rem] leading-[1.08] text-balance md:text-[3.2rem]", eyebrow ? "mt-4" : "mt-8")}>
+            {heading}
+          </h1>
+          <p className="mt-6 max-w-[54ch] text-lg leading-relaxed text-on-night-2">
             <Text>{intro}</Text>
           </p>
           {stops?.length ? (
-            <div
-              className="hero-fade mt-7"
-              style={{ "--i": 3 } as React.CSSProperties}
-            >
+            <div className="mt-6">
               <ScopeLine stops={stops} label={stopsLabel} onNight />
             </div>
           ) : null}
           {actions ? (
-            <div
-              className="hero-fade mt-10"
-              style={{ "--i": 4 } as React.CSSProperties}
-            >
-              <RouteCta
-                position={`${position}_hero`}
-                service={service}
-                onNight
-              />
+            <div className="mt-8">
+              <RouteCta position={`${position}_hero`} service={service} onNight />
             </div>
           ) : null}
           {children}
         </div>
-        {aside ? (
-          <div
-            className="hero-fade"
-            style={{ "--i": 4 } as React.CSSProperties}
-          >
-            {aside}
-          </div>
-        ) : null}
+        {aside ? <div>{aside}</div> : null}
       </div>
+      {split && img ? (
+        <div className="relative min-h-[260px] sm:min-h-[340px] lg:min-h-full">
+          <Image src={img.src} alt={img.alt} fill preload fetchPriority="high" sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+        </div>
+      ) : null}
     </section>
   )
 }
@@ -618,9 +593,8 @@ export function FaqList({
 /** Closing band on every page, over a night photograph */
 export function CtaBand({
   position,
-  title = "Let’s Elevate Your Exterior.",
-  text = "Whether it is a new roof, siding, gutters or a repair after a storm, start with an inspection and a written estimate you can read line by line.",
-  image = "evening",
+  title = "Planning an exterior project?",
+  text = "Get a clear estimate from our local team.",
   service,
 }: {
   position: string
@@ -631,20 +605,8 @@ export function CtaBand({
 }) {
   return (
     <section className="on-night relative isolate overflow-hidden bg-night text-on-night">
-      <div aria-hidden className="absolute inset-0 -z-10">
-        <div data-parallax="12" className="absolute inset-x-0 -inset-y-[14%]">
-          <Image
-            src={imageOf(image).src}
-            alt=""
-            fill
-            sizes="100vw"
-            quality={50}
-            className="object-cover"
-          />
-        </div>
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,19,42,0.95)_0%,rgba(8,19,42,0.82)_50%,rgba(8,19,42,0.55)_100%)]" />
-      </div>
-      <div className="shell grid gap-12 py-24 md:py-36 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+      {/* Brief v2: plain navy band, no photo or parallax */}
+      <div className="shell grid gap-10 py-16 md:py-20 lg:grid-cols-[1.3fr_1fr] lg:items-center">
         <div>
           <Eyebrow onNight>Start your project</Eyebrow>
           <h2

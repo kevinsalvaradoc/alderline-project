@@ -49,10 +49,6 @@ export async function POST(request: NextRequest) {
     return respond(200, { ok: true }, "/thank-you")
   }
 
-  // Too fast to be a person (JS submissions only; no-JS posts have no timer)
-  if (typeof body.elapsedMs === "number" && body.elapsedMs < 2500) {
-    return respond(200, { ok: true }, "/thank-you")
-  }
 
   const ip =
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
@@ -72,6 +68,17 @@ export async function POST(request: NextRequest) {
       400,
       { ok: false, errors: parsed.errors },
       "/contact?error=invalid#estimate"
+    )
+  }
+
+  // Too fast to be a person (JS submissions only; no-JS posts have no timer).
+  // Never a silent fake success: a person who autofilled quickly just sends
+  // again (the timer has passed by then); a bot gets no success.
+  if (typeof body.elapsedMs === "number" && body.elapsedMs < 2500) {
+    return respond(
+      400,
+      { ok: false, message: "Please try again." },
+      "/contact?error=send#estimate"
     )
   }
 

@@ -1,6 +1,6 @@
 import type { CollectionConfig, Field } from "payload"
 
-import { ROOF_OPTIONS, SERVICE_OPTIONS } from "@/lib/leads/validate"
+import { ROOF_OPTIONS, STORED_SERVICE_OPTIONS } from "@/lib/leads/validate"
 import { adminOnly, anyone, nobody, signedIn } from "../access"
 import {
   area,
@@ -33,6 +33,7 @@ const SERVICE_IDS = [
   { label: "Siding", value: "siding" },
   { label: "Gutters", value: "gutters" },
   { label: "Storm Damage & Restoration", value: "storm-damage-restoration" },
+  { label: "Interior Restoration", value: "interior-restoration" },
 ]
 
 function contentCollection(
@@ -106,7 +107,14 @@ export const serviceFields: Field[] = [
         fields: [
           array(
             "sections",
-            [text("heading", { required: true }), paras("body"), points("points"), image("image")],
+            [
+              text("anchor", { admin: { description: 'In-page link id, e.g. "shingle-roofing". Sections with one get a quick link at the top of the page.' } }),
+              text("roofType", { admin: { description: 'Roofing only. Estimate button pre-selects this roof type: "Roof Replacement", "Roof Repair" or "Flat Roofing".' } }),
+              text("heading", { required: true }),
+              paras("body"),
+              points("points"),
+              image("image"),
+            ],
             { admin: { description: COPY_HELP } }
           ),
           group("materials", [text("eyebrow"), text("heading"), area("intro"), points("items")], {
@@ -256,11 +264,13 @@ export const projectFields: Field[] = [
   select("propertyType", ["Residential", "Commercial"], { admin: { position: "sidebar" } }),
   bool("featured", { admin: { position: "sidebar", description: "Show on the home page." } }),
   area("summary", { required: true }),
+  area("condition", { label: "Original condition", admin: { description: "The verified issue or the customer's objective (brief v2). Leave empty if not documented." } }),
   paras("description"),
   image("cover", { required: true }),
   list("scope", { admin: { description: "What was done, e.g. Full tear-off." } }),
   list("materials"),
   points("challenges", { admin: { description: "What made the job difficult and how it was handled." } }),
+  area("result", { admin: { description: "The documented outcome (brief v2). Leave empty if not documented." } }),
   array("beforeAfter", [
     image("before", { required: true }),
     image("after", { required: true }),
@@ -348,7 +358,7 @@ export const Articles = contentCollection({
 /* -------------------------------------------------------- Landing pages */
 
 export const landingFields: Field[] = [
-  slugField("Address after /lp/, e.g. roof-replacement. Use this URL in Google Ads."),
+  slugField("Address after /estimate/, e.g. roofing. Use this URL in ads."),
   seo(),
   text("servicePath", {
     required: true,
@@ -357,7 +367,7 @@ export const landingFields: Field[] = [
     },
   }),
   group("formPreset", [
-    select("service", SERVICE_OPTIONS, { required: true }),
+    select("service", STORED_SERVICE_OPTIONS, { required: true }),
     select("roofType", ROOF_OPTIONS),
   ], { label: "Form service (fixed)" }),
   group("hero", [
@@ -378,7 +388,7 @@ export const LandingPages = contentCollection({
   admin: {
     group: "Advertising",
     useAsTitle: "slug",
-    description: "Pages for Google Ads at /lp/…. Never indexed by Google and not linked from the site.",
+    description: "Ad landing pages at /estimate/…. Never indexed by Google and not linked from the site.",
   },
   fields: landingFields,
 })

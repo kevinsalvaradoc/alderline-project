@@ -3,7 +3,7 @@ import type { ImageRef, Seo } from "./types"
 import cms_landingPages from "./cms/landing.json"
 
 /**
- * Google Ads landing pages (/lp/[slug]). Noindex, kept out of the sitemap,
+ * Ad landing pages (/estimate/[slug]; old /lp/ links redirect). Noindex, kept out of the sitemap,
  * with no navigation out. The proof, deliverables, protection, process and
  * FAQs come from the matching service page (`servicePath`), so a fact is only
  * ever written once. Becomes the Payload `landing-pages` collection.
@@ -33,39 +33,84 @@ export type LandingPage = {
   closing: { heading: string; text: string }
 }
 
+const trustPoints = [
+  "Our team includes tradespeople with 20+ years of industry experience.",
+  "Written estimates",
+  "English & Spanish",
+]
+const form = {
+  heading: "Request a Free Estimate",
+  text: "Tell us about the property and how to reach you. We’ll contact you to discuss your project.",
+}
+const closing = {
+  heading: "Planning an exterior project?",
+  text: "Get a clear estimate from our local team.",
+}
+
+/** Brief v2 (Dec 2026): /estimate/roofing, /estimate/siding, /estimate/gutters */
 export const landingPagesDefaults: LandingPage[] = [
   {
-    slug: "roof-replacement",
+    slug: "roofing",
     seo: {
-      title: "Shingle Roof Replacement in Chicago | Alderline Exteriors",
+      title: "Roof Estimate in Chicago & Suburbs | Alderline Exteriors",
       description:
-        "Shingle roof replacement in Chicago and nearby suburbs: tear-off to the deck, a complete roof system and a written estimate before work begins.",
+        "Planning a roof replacement or dealing with visible damage? Request a free estimate from Alderline Exteriors in Chicago and the surrounding suburbs.",
     },
-    servicePath: "roofing/roof-replacement",
-    formPreset: { service: "Roofing", roofType: "Roof Replacement" },
+    servicePath: "roofing",
+    formPreset: { service: "Roofing" },
     hero: {
-      eyebrow: "Roof replacement in Chicago & suburbs",
-      lines: ["Replace your roof", "once, and properly."],
+      eyebrow: "Roofing in Chicago & suburbs",
+      lines: ["Need a New Roof?", "Get a Clear Estimate."],
       intro:
-        "Alderline Exteriors replaces shingle roofs across Chicago's north and northwest side and the nearby suburbs. You get the findings, the scope and the price in writing before any work begins.",
-      image: "hero",
-      points: [
-        "Inspection with photos",
-        "Written estimate first",
-        "Tear-off to the deck",
-        "Permits taken care of",
-        "Cleanup and final walkthrough",
-      ],
+        "Planning a roof replacement or dealing with visible damage? Our local team can assess the property and explain the next steps.",
+      image: "roofReplacement",
+      points: trustPoints,
     },
-    form: {
-      heading: "Request your roof estimate.",
-      text: "Tell us where the property is and how to reach you. We'll follow up to set a time for the inspection.",
+    form,
+    faqCount: 4,
+    closing,
+  },
+  {
+    slug: "siding",
+    seo: {
+      title: "Siding Estimate in Chicago & Suburbs | Alderline Exteriors",
+      description:
+        "Planning new siding or replacing damaged siding? Request a free written estimate from Alderline Exteriors in Chicago and the surrounding suburbs.",
     },
-    faqCount: 5,
-    closing: {
-      heading: "Ready to talk about your roof?",
-      text: "Request an estimate or call us. We'll inspect the roof, explain what we find and put the recommended scope in writing.",
+    servicePath: "siding",
+    formPreset: { service: "Siding" },
+    hero: {
+      eyebrow: "Siding in Chicago & suburbs",
+      lines: ["Refresh and Protect", "Your Exterior."],
+      intro:
+        "Planning new siding or replacing damaged siding? We can review your options and prepare a written estimate.",
+      image: "siding",
+      points: trustPoints,
     },
+    form,
+    faqCount: 4,
+    closing,
+  },
+  {
+    slug: "gutters",
+    seo: {
+      title: "Gutter Estimate in Chicago & Suburbs | Alderline Exteriors",
+      description:
+        "Replace aging gutters and downspouts with a layout suited to your property. Request a free estimate from Alderline Exteriors.",
+    },
+    servicePath: "gutters",
+    formPreset: { service: "Gutters" },
+    hero: {
+      eyebrow: "Gutters in Chicago & suburbs",
+      lines: ["Better Drainage Starts", "with the Right Gutters."],
+      intro:
+        "Replace aging gutters and downspouts with a layout suited to your property. Request an estimate from our local team.",
+      image: "gutters",
+      points: trustPoints,
+    },
+    form,
+    faqCount: 4,
+    closing,
   },
 ]
 

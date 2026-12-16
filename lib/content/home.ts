@@ -1,5 +1,5 @@
 import cms_home from "./cms/home.json"
-/** homePage singleton (brief section 6) */
+/** homePage singleton. Copy and order from brief v3 (10 Dec 2026). */
 export const homeDefaults = {
   seo: {
     title: "Roofing, Siding & Gutters in Chicago | Alderline Exteriors",
@@ -7,17 +7,13 @@ export const homeDefaults = {
       "Roofing, siding and gutters for homes and businesses in Chicago and nearby suburbs: shingle and flat roofs (TPO, EPDM, torch-down), siding, seamless gutters.",
   },
   hero: {
-    eyebrow: "Roofing, siding & gutters in Chicago",
-    /**
-     * Each entry is one line of the H1; lines rise in sequence. Leads with
-     * shingle roof replacement (client request 1, Nov 2026). Draft from
-     * confirmed facts; swap in the client's own wording when it arrives.
-     */
-    lines: ["Shingle Roof Replacement", "in Chicago & the Suburbs."],
+    eyebrow: "Chicago & surrounding suburbs",
+    /** Brief v2: line 1 is the H1, line 2 the tagline */
+    lines: ["Roofing, Siding & Gutters", "Built Right. Made to Last."],
     intro:
-      "Tear-off to the deck, a complete roof system underneath and a written estimate before work begins. Alderline also handles flat roofs, siding, gutters and storm damage for homes and commercial buildings.",
+      "Roofing, siding and gutter repairs and replacements for Chicago-area homes and businesses. Clear estimates, dependable communication and attention to the details that protect your property.",
     image: "hero",
-    secondary: { label: "How a roof replacement works", href: "/roofing/roof-replacement" },
+    secondary: { label: "How a roof replacement works", href: "/roofing#shingle-roofing" },
   },
   /** A real roof replacement, right under the hero */
   proof: {
@@ -28,18 +24,36 @@ export const homeDefaults = {
   },
   services: {
     eyebrow: "Our services",
-    heading: "Roof replacement first. The whole exterior when you need it.",
-    lead: "Roofing, siding and gutters for homes and commercial buildings, from a single repair to a complete exterior.",
+    heading: "Complete Exterior Solutions.",
+    lead: "Repairs and replacements that protect, restore and improve your property.",
+    /** Brief v3: three primary service cards, each linking to its page */
+    cards: [
+      { title: "Roofing", text: "Shingle and flat roof repair and replacement.", href: "/roofing", image: "roofing" },
+      { title: "Siding", text: "Siding repair and replacement.", href: "/siding", image: "siding" },
+      { title: "Gutters", text: "Seamless gutters and downspouts.", href: "/gutters", image: "gutters" },
+    ],
+  },
+  /** Brief v3: Interior Restoration as a supporting band under the cards */
+  interior: {
+    heading: "Interior Restoration",
+    text: "Repair ceilings, walls and finishes affected by exterior water intrusion.",
+    href: "/interior-restoration",
+    image: "interior",
   },
   standard: {
-    eyebrow: "The Alderline Standard",
-    heading: "A better experience from start to finish.",
-    lead: "What you can expect on every job, whatever its size.",
+    eyebrow: "Why Alderline",
+    heading: "The Alderline Difference.",
+    lead: "Our team includes skilled tradespeople with over 20 years of hands-on industry experience. We bring experienced craftsmanship, attention to detail and clear communication to each project.",
+    points: [
+      { title: "Quality Workmanship", text: "Careful, detail-oriented work on every project." },
+      { title: "Durable Materials", text: "Materials suited to the property and to Chicago weather." },
+      { title: "Dependable Service", text: "Clear communication and honest recommendations." },
+    ],
   },
   process: {
-    eyebrow: "How a project runs",
-    heading: "Six steps, and you know each one before it happens.",
-    lead: "No surprises on scope, schedule or price. You see the findings, approve the plan, and walk the finished work with us.",
+    eyebrow: "How it works",
+    heading: "Getting started is simple.",
+    lead: "Three steps from your first call to the finished work.",
   },
   craft: {
     eyebrow: "In the details",
@@ -66,25 +80,45 @@ export const homeDefaults = {
   },
   projects: {
     eyebrow: "Featured projects",
-    heading: "Recent work.",
-    lead: "Real projects from our own job sites. No stock photos.",
+    heading: "Our Recent Work.",
+    lead: "See our roofing, siding and gutter work.",
   },
   reviews: {
     eyebrow: "What our clients say",
     heading: "Trusted by property owners across Chicago.",
   },
   areas: {
-    eyebrow: "Where we work",
-    heading: "Chicago's north and northwest side, and the suburbs next door.",
-    lead: "Chicago's north and northwest side, Park Ridge, Norridge, Skokie, Des Plaines and nearby suburbs, close enough to inspect quickly and to come back when you need us.",
+    eyebrow: "Service areas",
+    heading: "Serving Chicago and the surrounding suburbs.",
+    lead: "Find your community, or contact us to confirm availability for your property.",
+    languages: "English and Spanish service available.",
   },
   resources: {
     eyebrow: "Exterior Insights",
     heading: "Know More. Plan With Confidence.",
     lead: "Practical guidance on roofing, siding, gutters, and exterior maintenance to help residential and commercial property owners make informed decisions.",
   },
+  /** Brief v3: up to three general FAQs (approved answers) */
+  faqs: [
+    {
+      question: "Do you offer free estimates?",
+      answer:
+        "We offer free estimates and initial inspections for eligible projects throughout Chicago and the surrounding suburbs. Appointment availability depends on location, project scope and our seasonal schedule. Any applicable charge is disclosed and agreed before scheduling.",
+    },
+    {
+      question: "Do you offer a warranty?",
+      answer:
+        "We stand behind our workmanship. Qualifying installations are backed by a written workmanship warranty. Applicable manufacturer warranties and workmanship coverage are outlined in your project agreement.",
+    },
+    {
+      question: "What payment methods do you accept?",
+      answer:
+        "We accept cash, checks, Zelle, credit cards and ACH bank transfers. Any applicable payment fees are disclosed before payment.",
+    },
+  ] as { question: string; answer: string; pending?: boolean }[],
   cta: {
-    text: "Whether you're planning a roof replacement, updating your siding, improving drainage, or addressing storm damage, Alderline Exteriors is ready to discuss your project and help you understand the next steps.",
+    heading: "Planning an exterior project?",
+    text: "Get a clear estimate from our local team.",
   },
 } as const
 

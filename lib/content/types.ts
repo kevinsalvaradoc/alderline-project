@@ -10,7 +10,12 @@
  */
 
 export type ServiceId =
-  "roofing" | "siding" | "gutters" | "storm-damage-restoration"
+  | "roofing"
+  | "siding"
+  | "gutters"
+  | "storm-damage-restoration"
+  /** Supporting service, brief v2 (Dec 2026) */
+  | "interior-restoration"
 
 export type ImageKey =
   | "hero"
@@ -34,6 +39,7 @@ export type ImageKey =
   | "sidingWood"
   | "sidingMetal"
   | "sidingStone"
+  | "interior"
 
 /** A photo slot name (lib/content/images.ts) or a photo chosen in the CMS */
 export type ImageRef = ImageKey | ImageAsset
@@ -65,6 +71,10 @@ export type Point = {
 }
 
 export type ContentSection = {
+  /** In-page anchor id (brief v3, e.g. "shingle-roofing"); the section gets a quick link */
+  anchor?: string
+  /** Roofing only: the roof type its estimate button pre-selects (a ROOF_OPTIONS value) */
+  roofType?: string
   heading: string
   body: string[]
   points?: Point[]
@@ -205,6 +215,12 @@ export type TownSlug =
   | "des-plaines-il"
   | "skokie-il"
   | "norridge-il"
+  // Brief v2 (Dec 2026): five more approved markets
+  | "niles-il"
+  | "glenview-il"
+  | "mount-prospect-il"
+  | "arlington-heights-il"
+  | "elmhurst-il"
 
 export type TownPage = {
   slug: TownSlug
@@ -231,7 +247,7 @@ export type TownPage = {
     body: string[]
   }
   /** One town-specific sentence per core service */
-  serviceNotes: Record<ServiceId, string>
+  serviceNotes: Partial<Record<ServiceId, string>>
   faqs: Faq[]
   nearby: TownSlug[]
 }
@@ -260,6 +276,8 @@ export type Project = {
   /** Residential or commercial, when known */
   propertyType?: "Residential" | "Commercial"
   summary: string
+  /** Original condition: the verified issue or customer objective (brief v2) */
+  condition?: string
   description: string[]
   cover: ImageAsset
   /** What was done, e.g. "Full tear-off", "Ice and water shield" */
@@ -272,6 +290,8 @@ export type Project = {
   duration?: string
   /** What made the job difficult and how it was handled. Only as described by the client. */
   challenges?: Point[]
+  /** Documented outcome (brief v2) */
+  result?: string
   /** Shown on the home page */
   featured?: boolean
 }

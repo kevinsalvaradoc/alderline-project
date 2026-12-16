@@ -10,11 +10,9 @@ import {
 } from "@phosphor-icons/react"
 
 import { cn } from "@/lib/utils"
-import { adsConversion, setUserData, track } from "@/lib/analytics"
+import { adsConversion, metaLead, setUserData, track } from "@/lib/analytics"
 import { site } from "@/lib/content/site"
 import {
-  CONTACT_OPTIONS,
-  PROPERTY_OPTIONS,
   ROOF_OPTIONS,
   SERVICE_BY_ID,
   SERVICE_OPTIONS,
@@ -94,7 +92,8 @@ const noJsErrors: Record<string, string> = {
   invalid:
     "Your request was not submitted. Some details were missing; please check the form and try again, or call us at",
   rate: "Your request was not submitted because of too many attempts. Please call us at",
-  send: "Your request was not submitted. Please try again, or call us at",
+  // Brief v2 error copy; entered values stay in the form
+  send: "We couldn’t submit your request. Please try again or call",
 }
 
 /** Large, tappable tile for a radio or checkbox */
@@ -175,7 +174,8 @@ export function EstimateForm({
   /*
    * Read the URL after mount, not during render: useSearchParams would make
    * the static HTML ship without the form (it bails out to client rendering).
-   * ?service= pre-checks a service.
+   * ?service= pre-checks a service; ?roof= (roofing section buttons, brief
+   * v3) pre-selects the roof type when it is one of the offered options.
    */
   useEffect(() => {
     const q = new URLSearchParams(window.location.search)
@@ -186,6 +186,13 @@ export function EstimateForm({
         )
       : null
     if (input) input.checked = true
+    const roof = q.get("roof") ?? ""
+    if (input && service === "Roofing" && (ROOF_OPTIONS as readonly string[]).includes(roof)) {
+      const roofInput = formRef.current?.querySelector<HTMLInputElement>(
+        `input[name="roofType"][value="${roof}"]`
+      )
+      if (roofInput) roofInput.checked = true
+    }
   }, [])
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -214,13 +221,16 @@ export function EstimateForm({
         track("form_submit", {
           position,
           services: data.services.join(", "),
-          property_type: String(form.get("propertyType") ?? ""),
         })
         setUserData({
           email: String(form.get("email") ?? ""),
           phone: String(form.get("phone") ?? ""),
         })
-        adsConversion("lead", typeof json.id === "string" ? json.id : undefined)
+        const leadId = typeof json.id === "string" ? json.id : undefined
+        // GA4 recommended event; only ever after the server accepted the lead
+        track("generate_lead", { position, services: data.services.join(", ") })
+        adsConversion("lead", leadId)
+        metaLead(leadId)
         router.push("/thank-you")
         return
       }
@@ -321,40 +331,30 @@ export function EstimateForm({
       </div>
 
       <div className={cn("grid gap-10", !preset && "sm:grid-cols-2")}>
-        <Field
-          id={id("email")}
-          label="Email address"
-          error={errors.email}
-          required
-        >
+        <Field id={id("zip")} label="ZIP code" error={errors.zip} required>
+          <input
+            id={id("zip")}
+            name="zip"
+            inputMode="numeric"
+            autoComplete="postal-code"
+            maxLength={5}
+            pattern="[0-9]{5}"
+            required
+            aria-required
+            aria-invalid={Boolean(errors.zip)}
+            aria-describedby={describe("zip")}
+            className={cn(inputClass, "tabular")}
+          />
+        </Field>
+        <Field id={id("email")} label="Email" error={errors.email}>
           <input
             id={id("email")}
             name="email"
             type="email"
             inputMode="email"
             autoComplete="email"
-            required
-            aria-required
             aria-invalid={Boolean(errors.email)}
             aria-describedby={describe("email")}
-            className={inputClass}
-          />
-        </Field>
-        <Field
-          id={id("address")}
-          label="Property address or ZIP"
-          error={errors.address}
-          required
-        >
-          <input
-            id={id("address")}
-            name="address"
-            autoComplete="street-address"
-            required
-            aria-required
-            placeholder="e.g. 1234 W Belmont Ave or 60634"
-            aria-invalid={Boolean(errors.address)}
-            aria-describedby={describe("address")}
             className={inputClass}
           />
         </Field>
@@ -369,33 +369,14 @@ export function EstimateForm({
         </>
       ) : (
         <>
-          <fieldset className="grid gap-4">
-            <legend className={cn(labelClass, "mb-4 w-full")}>
-              Property type
-              <span className="tracking-normal text-ink-3 normal-case">
-                Optional
-              </span>
-            </legend>
-            <div className="grid grid-cols-2 gap-2.5">
-              {PROPERTY_OPTIONS.map((p) => (
-                <Choice key={p} name="propertyType" value={p}>
-                  {p}
-                </Choice>
-              ))}
-            </div>
-          </fieldset>
-
           <fieldset
             className="grid gap-4"
             aria-describedby={describe("services")}
           >
             <legend className={cn(labelClass, "mb-4 w-full")}>
               <span>
-                Service needed
+                Service
                 <Required />
-              </span>
-              <span className="tracking-normal text-ink-3 normal-case">
-                Select all that apply
               </span>
             </legend>
             <div
@@ -406,7 +387,6 @@ export function EstimateForm({
               {SERVICE_OPTIONS.map((s) => (
                 <Choice
                   key={s}
-                  type="checkbox"
                   name="services"
                   value={s}
                   marker={s === "Roofing" ? "roofing" : undefined}
@@ -440,51 +420,17 @@ export function EstimateForm({
 
       <Field
         id={id("message")}
-        label="Project description"
-        hint={
-          preset
-            ? undefined
-            : "Residential roofing, a commercial TPO roof, siding, gutters or anything else."
-        }
+        label="Project details"
       >
         <textarea
           id={id("message")}
           name="message"
           rows={4}
           placeholder="Tell us about your project, any issues you've noticed, or the work you're considering."
-          aria-describedby={describe("message", !preset)}
+          aria-describedby={describe("message")}
           className={cn(inputClass, "resize-y leading-relaxed")}
         />
       </Field>
-
-      {preset ? null : (
-        <fieldset className="grid gap-4">
-          <legend className={cn(labelClass, "mb-4 w-full")}>
-            Preferred contact method
-            <span className="tracking-normal text-ink-3 normal-case">
-              Optional
-            </span>
-          </legend>
-          <div className="grid grid-cols-3 gap-2.5">
-            {CONTACT_OPTIONS.map((c) => (
-              <Choice
-                key={c}
-                name="contactBy"
-                value={c}
-                marker={c === "Text message" ? "sms" : undefined}
-              >
-                {c}
-              </Choice>
-            ))}
-          </div>
-          {/* Text consent: shown only when Text message is selected */}
-          <p className="hidden text-sm leading-relaxed text-ink-2 group-has-[[data-choice=sms]:checked]/form:block">
-            By choosing text message, you agree that Alderline Exteriors may
-            text the number above about this request. These are not marketing
-            messages. Message and data rates may apply; reply STOP to opt out.
-          </p>
-        </fieldset>
-      )}
 
       {/* Honeypot */}
       <div
@@ -506,11 +452,10 @@ export function EstimateForm({
         <p className="flex items-start gap-2 text-sm text-ink-3">
           <Lock className="mt-0.5 size-4 shrink-0" aria-hidden />
           <span>
-            Used only to respond to this request. See our{" "}
+            We&apos;ll use your details to respond to your inquiry.{" "}
             <a href="/privacy-policy" className="underline underline-offset-2">
               Privacy Policy
             </a>
-            .
           </span>
         </p>
         <button
@@ -529,7 +474,7 @@ export function EstimateForm({
             </>
           ) : (
             <>
-              Request an Estimate
+              Request a Free Estimate
               <ArrowRight
                 aria-hidden
                 className="transition-transform duration-500 group-hover/btn:translate-x-1"

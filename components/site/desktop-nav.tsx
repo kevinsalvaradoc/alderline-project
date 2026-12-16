@@ -66,7 +66,7 @@ export function DesktopNav() {
     "group/link relative flex h-full items-center px-3 text-[15px] font-medium text-ink-2 transition-colors duration-300 hover:text-ink aria-[current=page]:text-ink group-data-[solid=false]/header:text-on-night/80 group-data-[solid=false]/header:hover:text-on-night group-data-[solid=false]/header:aria-[current=page]:text-on-night"
 
   return (
-    <nav aria-label="Main" className="hidden h-full items-stretch lg:flex">
+    <nav aria-label="Main" className="hidden h-full items-stretch xl:flex">
       <div
         ref={wrapRef}
         className="flex"
@@ -125,20 +125,9 @@ export function DesktopNav() {
                 <p className="mt-4 font-display text-[1.9rem] leading-[1.1]">
                   Complete exterior solutions.
                 </p>
-                <ul className="mt-6 space-y-1 border-l border-line pl-4">
-                  {serviceMenu[0].children.map((c) => (
-                    <li key={c.href}>
-                      <Link
-                        href={c.href}
-                        onClick={() => setOpen(false)}
-                        aria-current={pathname === c.href ? "page" : undefined}
-                        className="block py-1.5 text-[15px] text-ink-2 transition-colors hover:text-ink aria-[current=page]:text-ink"
-                      >
-                        {c.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+                <p className="mt-4 max-w-[30ch] text-[15px] leading-relaxed text-ink-2">
+                  Repairs and replacements for homes and businesses across Chicago and the surrounding suburbs.
+                </p>
               </div>
               <ul className="grid grid-cols-4 gap-5">
                 {serviceMenu.map((s, i) => (

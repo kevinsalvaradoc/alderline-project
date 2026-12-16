@@ -6,13 +6,15 @@ import { cn } from "@/lib/utils"
 import type { Project } from "@/lib/content/types"
 import { projectMeta } from "./project-grid"
 
-/** Horizontal, snap-scrolling row of project covers on night bands */
+/** Horizontal, snap-scrolling row of project covers (light grounds by default) */
 export function FeaturedProjects({
   projects,
   className,
+  onNight = false,
 }: {
   projects: Project[]
   className?: string
+  onNight?: boolean
 }) {
   if (projects.length === 0) return null
   return (
@@ -27,7 +29,7 @@ export function FeaturedProjects({
       {projects.map((p) => (
         <li key={p.slug} className="w-[82%] shrink-0 snap-start md:w-auto">
           <Link href={`/projects/${p.slug}`} className="group block">
-            <span className="relative block aspect-[4/3] overflow-hidden rounded-xs bg-night-2">
+            <span className="relative block aspect-[4/3] overflow-hidden rounded-xs bg-soft">
               <Image
                 src={p.cover.src}
                 alt={p.cover.alt}
@@ -36,16 +38,16 @@ export function FeaturedProjects({
                 className="object-cover transition-transform duration-[1400ms] ease-[var(--ease-out-expo)] group-hover:scale-105"
               />
             </span>
-            <span className="mt-4 flex items-start justify-between gap-4 border-b border-night-line pb-4">
+            <span className={cn("mt-4 flex items-start justify-between gap-4 border-b pb-4", onNight ? "border-night-line" : "border-line")}>
               <span>
-                <span className="block font-semibold">{p.title}</span>
-                <span className="mt-1 block text-sm text-on-night-2">
+                <span className={cn("block font-semibold", onNight ? "text-on-night" : "text-ink group-hover:text-action")}>{p.title}</span>
+                <span className={cn("mt-1 block text-sm", onNight ? "text-on-night-2" : "text-ink-3")}>
                   {projectMeta(p, false)}
                 </span>
               </span>
               <ArrowRight
                 aria-hidden
-                className="mt-1 size-4 shrink-0 text-brand-light transition-transform duration-500 group-hover:translate-x-1"
+                className={cn("mt-1 size-4 shrink-0 transition-transform duration-500 group-hover:translate-x-1", onNight ? "text-brand-light" : "text-action")}
               />
             </span>
           </Link>

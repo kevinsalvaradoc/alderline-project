@@ -46,3 +46,6 @@ next-env.d.ts
 
 # Payload local uploads (production uses Vercel Blob)
 /media
+
+# Client brief materials (originals, mockups): kept locally, not in the repo
+docs/brief/

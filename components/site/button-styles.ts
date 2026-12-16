@@ -5,17 +5,12 @@ export const actionStyles = cva(
   {
     variants: {
       tone: {
-        /** Logo blue: the one action color */
-        // Shine sweeps across on hover
-        action:
-          "bg-action text-on-action shadow-[0_10px_30px_-14px_rgba(11,87,208,0.65)] hover:bg-action-hover after:absolute after:inset-y-0 after:-left-1/2 after:-z-10 after:w-1/3 after:-translate-x-full after:skew-x-[-20deg] after:bg-white/25 after:transition-transform after:duration-[900ms] after:ease-[var(--ease-out-expo)] hover:after:translate-x-[520%]",
+        /** Action blue (brief v2): solid, no effects */
+        action: "bg-action text-on-action hover:bg-action-hover",
         /** Hairline on light grounds */
-        // Fill rises from the bottom on hover
-        outline:
-          "border border-ink/25 text-ink before:absolute before:inset-0 before:-z-10 before:origin-bottom before:scale-y-0 before:bg-ink before:transition-transform before:duration-500 before:ease-[var(--ease-out-expo)] hover:border-ink hover:text-ground hover:before:scale-y-100",
+        outline: "border border-ink/30 text-ink hover:border-ink hover:bg-ink hover:text-surface",
         /** Hairline on night bands and photos */
-        night:
-          "border border-on-night/40 text-on-night before:absolute before:inset-0 before:-z-10 before:origin-bottom before:scale-y-0 before:bg-on-night before:transition-transform before:duration-500 before:ease-[var(--ease-out-expo)] hover:border-on-night hover:text-night hover:before:scale-y-100",
+        night: "border border-on-night/50 text-on-night hover:border-on-night hover:bg-on-night hover:text-night",
         ink: "bg-ink text-ground hover:opacity-90",
         white: "bg-surface text-ink hover:bg-soft",
         quiet: "text-ink-2 hover:text-ink",

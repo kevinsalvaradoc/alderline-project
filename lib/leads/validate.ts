@@ -1,7 +1,18 @@
+/** The services a visitor can choose (brief v2, Dec 2026) */
 export const SERVICE_OPTIONS = [
   "Roofing",
   "Siding",
   "Gutters",
+  "Interior Restoration",
+  "Not Sure",
+] as const
+
+/**
+ * Every value a stored lead may hold: the current options plus earlier ones,
+ * so older leads stay valid. Used by the CMS select fields.
+ */
+export const STORED_SERVICE_OPTIONS = [
+  ...SERVICE_OPTIONS,
   "Storm Damage & Restoration",
   "Other / Not Sure",
 ] as const
@@ -23,13 +34,18 @@ export const SERVICE_BY_ID: Record<string, (typeof SERVICE_OPTIONS)[number]> = {
   roofing: "Roofing",
   siding: "Siding",
   gutters: "Gutters",
-  "storm-damage-restoration": "Storm Damage & Restoration",
+  "interior-restoration": "Interior Restoration",
+  // Storm content is a resource now; those visitors usually need roofing
+  "storm-damage-restoration": "Roofing",
 }
 
 export type Lead = {
   name: string
   phone: string
   email: string
+  /** 5-digit ZIP (brief v2). Required. */
+  zip: string
+  /** Older leads only; the v2 form does not ask for it */
   address: string
   propertyType: (typeof PROPERTY_OPTIONS)[number] | ""
   services: (typeof SERVICE_OPTIONS)[number][]
@@ -53,7 +69,7 @@ export type Lead = {
 
 export type FieldErrors = Partial<
   Record<
-    "name" | "phone" | "email" | "address" | "services" | "message",
+    "name" | "phone" | "email" | "zip" | "address" | "services" | "message",
     string
   >
 >
@@ -79,6 +95,7 @@ export function parseLead(
     name: str(input.name, 120),
     phone: str(input.phone, 40),
     email: str(input.email, 160),
+    zip: str(input.zip, 10).replace(/\D/g, ""),
     address: str(input.address, 200),
     propertyType: (PROPERTY_OPTIONS as readonly string[]).includes(propertyType)
       ? (propertyType as Lead["propertyType"])
@@ -110,11 +127,11 @@ export function parseLead(
   const digits = lead.phone.replace(/\D/g, "")
   if (digits.length < 10 || digits.length > 11)
     errors.phone = "Enter a 10-digit phone number, including the area code."
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email))
-    errors.email = "Enter a valid email address."
-  if (lead.address.length < 5)
-    errors.address = "Enter the property address or ZIP code."
-  if (lead.services.length === 0)
-    errors.services = "Choose at least one service, or Other / Not Sure."
+  // Email is optional; validate it only when entered (brief v2)
+  if (lead.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email))
+    errors.email = "Enter a valid email address, or leave it blank."
+  // Any 5-digit ZIP is accepted; areas outside the listed cities are reviewed, not rejected
+  if (!/^\d{5}$/.test(lead.zip)) errors.zip = "Enter a 5-digit ZIP code."
+  if (lead.services.length === 0) errors.services = "Choose a service, or Not Sure."
   return Object.keys(errors).length ? { ok: false, errors } : { ok: true, lead }
 }

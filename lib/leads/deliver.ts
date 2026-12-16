@@ -45,7 +45,7 @@ async function createRoofrLead(lead: Lead) {
       name: lead.name,
       phone: lead.phone,
       email: lead.email,
-      address: lead.address,
+      address: lead.address || lead.zip,
       service: serviceLine(lead),
       notes: [
         lead.propertyType ? `Property: ${lead.propertyType}` : "",
@@ -109,7 +109,8 @@ async function sendAlert(
     ["Name", lead.name],
     ["Phone", lead.phone],
     ["Email", lead.email || "(not given)"],
-    ["Property location", lead.address],
+    ["ZIP code", lead.zip || "(not given)"] as [string, string],
+    ...(lead.address ? [["Property location", lead.address] as [string, string]] : []),
     ["Property type", lead.propertyType || "(not given)"],
     ["Services", serviceLine(lead)],
     ["Prefers", lead.contactBy || "(no preference)"],
@@ -154,7 +155,8 @@ async function sendConfirmation(lead: Lead) {
   const first = lead.name.split(/\s+/)[0] ?? ""
   const rows: [string, string][] = [
     ["Services", serviceLine(lead)],
-    ["Property location", lead.address],
+    ["ZIP code", lead.zip || "(not given)"] as [string, string],
+    ...(lead.address ? [["Property location", lead.address] as [string, string]] : []),
     ["Phone", lead.phone],
     ...(lead.message ? ([["Message", lead.message]] as [string, string][]) : []),
   ]

@@ -178,8 +178,19 @@ export interface Lead {
   name: string;
   phone: string;
   email?: string | null;
+  zip?: string | null;
   address?: string | null;
-  services?: ('Roofing' | 'Siding' | 'Gutters' | 'Storm Damage & Restoration' | 'Other / Not Sure')[] | null;
+  services?:
+    | (
+        | 'Roofing'
+        | 'Siding'
+        | 'Gutters'
+        | 'Interior Restoration'
+        | 'Not Sure'
+        | 'Storm Damage & Restoration'
+        | 'Other / Not Sure'
+      )[]
+    | null;
   roofType?: ('Roof Replacement' | 'Roof Repair' | 'Flat Roofing' | 'Not Sure') | null;
   propertyType?: ('Residential' | 'Commercial') | null;
   contactBy?: ('Phone call' | 'Text message' | 'Email') | null;
@@ -218,7 +229,7 @@ export interface Service {
    * The page address. Fixed: service pages are part of the site's structure.
    */
   path: string;
-  serviceId: 'roofing' | 'siding' | 'gutters' | 'storm-damage-restoration';
+  serviceId: 'roofing' | 'siding' | 'gutters' | 'storm-damage-restoration' | 'interior-restoration';
   /**
    * Short name used in menus and breadcrumbs.
    */
@@ -588,7 +599,7 @@ export interface Project {
    */
   slug: string;
   title: string;
-  service: 'roofing' | 'siding' | 'gutters' | 'storm-damage-restoration';
+  service: 'roofing' | 'siding' | 'gutters' | 'storm-damage-restoration' | 'interior-restoration';
   /**
    * Town page slug. Only when confirmed.
    */
@@ -607,6 +618,10 @@ export interface Project {
    */
   featured?: boolean | null;
   summary: string;
+  /**
+   * The verified issue or the customer's objective (brief v2). Leave empty if not documented.
+   */
+  condition?: string | null;
   description?:
     | {
         p: string;
@@ -629,6 +644,10 @@ export interface Project {
         id?: string | null;
       }[]
     | null;
+  /**
+   * The documented outcome (brief v2). Leave empty if not documented.
+   */
+  result?: string | null;
   beforeAfter?:
     | {
         before: number | Media;
@@ -672,7 +691,7 @@ export interface Review {
    * Link to the original review, when there is one.
    */
   url?: string | null;
-  service?: ('roofing' | 'siding' | 'gutters' | 'storm-damage-restoration') | null;
+  service?: ('roofing' | 'siding' | 'gutters' | 'storm-damage-restoration' | 'interior-restoration') | null;
   /**
    * Town page slug, only if known.
    */
@@ -763,7 +782,7 @@ export interface Article {
   createdAt: string;
 }
 /**
- * Pages for Google Ads at /lp/…. Never indexed by Google and not linked from the site. Saved changes go live on the website in about two minutes.
+ * Ad landing pages at /estimate/…. Never indexed by Google and not linked from the site. Saved changes go live on the website in about two minutes.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "landing-pages".
@@ -772,7 +791,7 @@ export interface LandingPage {
   id: number;
   _order?: string | null;
   /**
-   * Address after /lp/, e.g. roof-replacement. Use this URL in Google Ads.
+   * Address after /estimate/, e.g. roofing. Use this URL in ads.
    */
   slug: string;
   seo: {
@@ -790,7 +809,14 @@ export interface LandingPage {
    */
   servicePath: string;
   formPreset: {
-    service: 'Roofing' | 'Siding' | 'Gutters' | 'Storm Damage & Restoration' | 'Other / Not Sure';
+    service:
+      | 'Roofing'
+      | 'Siding'
+      | 'Gutters'
+      | 'Interior Restoration'
+      | 'Not Sure'
+      | 'Storm Damage & Restoration'
+      | 'Other / Not Sure';
     roofType?: ('Roof Replacement' | 'Roof Repair' | 'Flat Roofing' | 'Not Sure') | null;
   };
   hero: {
@@ -1130,6 +1156,7 @@ export interface LeadsSelect<T extends boolean = true> {
   name?: T;
   phone?: T;
   email?: T;
+  zip?: T;
   address?: T;
   services?: T;
   roofType?: T;
@@ -1499,6 +1526,7 @@ export interface ProjectsSelect<T extends boolean = true> {
   propertyType?: T;
   featured?: T;
   summary?: T;
+  condition?: T;
   description?:
     | T
     | {
@@ -1515,6 +1543,7 @@ export interface ProjectsSelect<T extends boolean = true> {
         text?: T;
         id?: T;
       };
+  result?: T;
   beforeAfter?:
     | T
     | {
@@ -1930,7 +1959,7 @@ export interface SiteSetting {
     | null;
   coreServices?:
     | {
-        serviceId: 'roofing' | 'siding' | 'gutters' | 'storm-damage-restoration';
+        serviceId: 'roofing' | 'siding' | 'gutters' | 'storm-damage-restoration' | 'interior-restoration';
         name: string;
         href: string;
         summary: string;
@@ -1969,10 +1998,11 @@ export interface PhotoLibrary {
   sidingWood?: (number | null) | Media;
   sidingMetal?: (number | null) | Media;
   sidingStone?: (number | null) | Media;
+  interior?: (number | null) | Media;
   workPhotos?:
     | {
         photo: number | Media;
-        service: 'roofing' | 'siding' | 'gutters' | 'storm-damage-restoration';
+        service: 'roofing' | 'siding' | 'gutters' | 'storm-damage-restoration' | 'interior-restoration';
         id?: string | null;
       }[]
     | null;
@@ -2023,11 +2053,42 @@ export interface Home {
     eyebrow?: string | null;
     heading?: string | null;
     lead?: string | null;
+    /**
+     * The three primary service cards.
+     */
+    cards?:
+      | {
+          title: string;
+          text: string;
+          href: string;
+          /**
+           * Photo slot name, e.g. "roofing" (Photo library).
+           */
+          image?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  interior?: {
+    heading?: string | null;
+    text?: string | null;
+    href?: string | null;
+    /**
+     * Photo slot name, e.g. "roofRepair" (Photo library).
+     */
+    image?: string | null;
   };
   standard?: {
     eyebrow?: string | null;
     heading?: string | null;
     lead?: string | null;
+    points?:
+      | {
+          title: string;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
   };
   process?: {
     eyebrow?: string | null;
@@ -2059,13 +2120,26 @@ export interface Home {
     eyebrow?: string | null;
     heading?: string | null;
     lead?: string | null;
+    languages?: string | null;
   };
+  faqs?:
+    | {
+        question: string;
+        answer: string;
+        /**
+         * Answer still waiting on confirmation: shown, but kept out of Google's FAQ data.
+         */
+        pending?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
   resources?: {
     eyebrow?: string | null;
     heading?: string | null;
     lead?: string | null;
   };
   cta?: {
+    heading?: string | null;
     text?: string | null;
   };
   updatedAt?: string | null;
@@ -2442,6 +2516,7 @@ export interface PhotoLibrarySelect<T extends boolean = true> {
   sidingWood?: T;
   sidingMetal?: T;
   sidingStone?: T;
+  interior?: T;
   workPhotos?:
     | T
     | {
@@ -2492,6 +2567,23 @@ export interface HomeSelect<T extends boolean = true> {
         eyebrow?: T;
         heading?: T;
         lead?: T;
+        cards?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              href?: T;
+              image?: T;
+              id?: T;
+            };
+      };
+  interior?:
+    | T
+    | {
+        heading?: T;
+        text?: T;
+        href?: T;
+        image?: T;
       };
   standard?:
     | T
@@ -2499,6 +2591,13 @@ export interface HomeSelect<T extends boolean = true> {
         eyebrow?: T;
         heading?: T;
         lead?: T;
+        points?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              id?: T;
+            };
       };
   process?:
     | T
@@ -2540,6 +2639,15 @@ export interface HomeSelect<T extends boolean = true> {
         eyebrow?: T;
         heading?: T;
         lead?: T;
+        languages?: T;
+      };
+  faqs?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        pending?: T;
+        id?: T;
       };
   resources?:
     | T
@@ -2551,6 +2659,7 @@ export interface HomeSelect<T extends boolean = true> {
   cta?:
     | T
     | {
+        heading?: T;
         text?: T;
       };
   updatedAt?: T;

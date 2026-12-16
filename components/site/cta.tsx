@@ -57,9 +57,12 @@ export function EstimateLink({
   icon = true,
   magnetic,
   service,
+  roofType,
   href,
 }: CtaProps & {
   service?: ServiceId
+  /** Roofing section buttons (brief v3): pre-selects the roof type on the form */
+  roofType?: string
   /** Overrides the contact page, e.g. "#estimate" on a landing page */
   href?: string
 }) {
@@ -67,7 +70,9 @@ export function EstimateLink({
     <Link
       href={
         href ??
-        (service ? `/contact?service=${service}#estimate` : "/contact#estimate")
+        (service
+          ? `/contact?service=${service}${roofType ? `&roof=${encodeURIComponent(roofType)}` : ""}#estimate`
+          : "/contact#estimate")
       }
       data-magnetic={magnetic || undefined}
       onClick={() =>
@@ -75,7 +80,7 @@ export function EstimateLink({
       }
       className={cn(actionStyles({ tone, size }), className)}
     >
-      {children ?? "Request an Estimate"}
+      {children ?? "Request a Free Estimate"}
       {icon ? (
         <ArrowRight
           weight="regular"
