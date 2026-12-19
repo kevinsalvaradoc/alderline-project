@@ -27,5 +27,5 @@ Images are from Unsplash under the [Unsplash License](https://unsplash.com/licen
 | finished-bedroom-tray-ceiling-hardwood.jpg | https://www.pexels.com/photo/ceiling-fan-inside-a-room-7601158/ | Curtis Adams (Pexels License) |
 | water-damaged-collapsed-plaster-ceiling.jpg | https://unsplash.com/photos/CNkOUScVCqE | Brett Jordan |
 | paint-roller-fresh-white-wall.jpg | https://unsplash.com/photos/rMVjOX8nm2U | Andrew Itaga |
-| installing-laminate-plank-flooring.jpg | https://www.pexels.com/photo/crop-man-installing-laminate-flooring-4263067/ | Kelly (@kelly) (Pexels License) |
 | white-crown-molding-ceiling-detail.jpg | https://unsplash.com/photos/k4Cc8ORw8_w | Kelsey Weinkauf |
+| measuring-marking-vinyl-plank-flooring.jpg | https://www.pexels.com/photo/person-holding-pencil-1388944/ | ClickerHappy (Pexels License) |

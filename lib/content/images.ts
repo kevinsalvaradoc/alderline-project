@@ -101,10 +101,10 @@ export const imagesDefaults: Record<ImageKey, ImageAsset> = {
     placeholder: true,
   },
   flooring: {
-    src: "/images/photos/installing-laminate-plank-flooring.jpg",
-    alt: "An installer taps a laminate plank into place over underlayment with a wood block",
+    src: "/images/photos/measuring-marking-vinyl-plank-flooring.jpg",
+    alt: "An installer kneeling on a partly laid light oak plank floor marks a plank with a pencil, with a mallet and plank offcut nearby",
     width: 2400,
-    height: 1600,
+    height: 1441,
     placeholder: true,
   },
   trimCarpentry: {
