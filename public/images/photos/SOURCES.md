@@ -1,10 +1,10 @@
 # Photo sources
 
-**Licensed stock, kept only where Alderline has no real photo yet** (storm, gutters, roof repair, non-vinyl siding materials; `placeholder: true` in `lib/content/images.ts`). Replace each with the client's own photo when one arrives.
+**Licensed stock, kept only where Alderline has no real photo yet** (roof repair, gutters, fascia and soffit, interior restoration, non-vinyl siding materials; `placeholder: true` in `lib/content/images.ts`). Replace each with the client's own photo when one arrives.
 
 Alderline's own project photos (client, Nov 2026) are in `public/images/work/` and registered in `lib/content/photos.ts`. They were resized to at most 2400px and stripped of all EXIF/GPS metadata. The originals and the videos are not in the repo.
 
-All images are from Unsplash under the [Unsplash License](https://unsplash.com/license): free for commercial use, no attribution required (credited here as a courtesy). Each was checked as a free photo, not Unsplash+. Downloaded at 2400px wide (q80 JPEG); `next/image` serves resized AVIF/WebP.
+Images are from Unsplash under the [Unsplash License](https://unsplash.com/license) or from Pexels under the [Pexels License](https://www.pexels.com/license/) (marked per row): both free for commercial use with no attribution required (credited here as a courtesy). Each was checked as a free photo, not Unsplash+. Downloaded at 2400px wide (q80 JPEG); `next/image` serves resized AVIF/WebP.
 
 | File | Source page | Photographer |
 |---|---|---|
@@ -19,3 +19,13 @@ All images are from Unsplash under the [Unsplash License](https://unsplash.com/l
 | metal-panel-siding.jpg | https://unsplash.com/photos/slz_zkbzAP0 | Peter Beke |
 | stone-veneer-and-siding-home.jpg | https://unsplash.com/photos/ARO5hEGDHzg | Jonathan Neely |
 | drywall-joint-compound-taping-knives.jpg | https://unsplash.com/photos/Re1O5byZ8bY | Sasun Bughdaryan |
+| roofer-sealing-shingle-roof-caulk-gun.jpg | https://unsplash.com/photos/ACnFSTBlnts | Raze Solar |
+| house-roofline-brown-gutters-downspout.jpg | https://unsplash.com/photos/RykkS_DVhPQ | QY Liu |
+| white-gutter-run-shingle-roof-rain.jpg | https://unsplash.com/photos/fKUCSDnAJuE | Koushalya Karthikeyan |
+| painted-fascia-rake-trim-gable-gutter.jpg | https://unsplash.com/photos/D9HRdbtKc9A | Zachary Keimig |
+| vented-white-soffit-panels-eave.jpg | https://unsplash.com/photos/uCbeIT_Ng1o | Erik Mclean |
+| finished-bedroom-tray-ceiling-hardwood.jpg | https://www.pexels.com/photo/ceiling-fan-inside-a-room-7601158/ | Curtis Adams (Pexels License) |
+| water-damaged-collapsed-plaster-ceiling.jpg | https://unsplash.com/photos/CNkOUScVCqE | Brett Jordan |
+| paint-roller-fresh-white-wall.jpg | https://unsplash.com/photos/rMVjOX8nm2U | Andrew Itaga |
+| installing-laminate-plank-flooring.jpg | https://www.pexels.com/photo/crop-man-installing-laminate-flooring-4263067/ | Kelly (@kelly) (Pexels License) |
+| white-crown-molding-ceiling-detail.jpg | https://unsplash.com/photos/k4Cc8ORw8_w | Kelsey Weinkauf |

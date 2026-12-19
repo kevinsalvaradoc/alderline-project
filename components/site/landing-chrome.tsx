@@ -1,6 +1,6 @@
 import Link from "next/link"
 
-import { site } from "@/lib/content/site"
+import { licenseLine, site } from "@/lib/content/site"
 import { CallLink, EstimateLink } from "./cta"
 import { HeaderShell } from "./header-shell"
 import { Logo } from "./logo"
@@ -61,15 +61,7 @@ export function LandingFooter() {
         <div className="shell flex flex-col gap-3 py-6 text-[13px] text-on-night-2 md:flex-row md:items-center md:justify-between">
           <p>
             &copy; {year} {site.legalName}.{" "}
-            {site.licenseNumber ? (
-              <span className="whitespace-nowrap">
-                Illinois roofing license{" "}
-                <span className="text-on-night tabular">
-                  #{site.licenseNumber}
-                </span>
-                {site.licenseeName ? ` (${site.licenseeName})` : null}
-              </span>
-            ) : null}
+            {licenseLine() ? <span className="text-on-night">{licenseLine()}</span> : null}
           </p>
           <p className="flex gap-6">
             <Link href="/" className="inline-flex min-h-6 items-center hover:text-on-night">

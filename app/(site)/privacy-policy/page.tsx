@@ -14,9 +14,14 @@ const sections: { heading: string; body: string[] }[] = [
   {
     heading: "What we collect",
     body: [
-      "When you request an estimate we collect the details you enter: your name, phone number, email address, property address or ZIP code, whether the property is residential or commercial, the services you are interested in, how you prefer to be contacted and any project description. We record the date and time of the request. We also record the page you first landed on, the campaign tags in that link (UTM source, medium and campaign) and the referring website, so we know how people find us.",
-      "Estimate requests are stored in Roofr, the estimating and customer management software we use, under its own privacy policy.",
-      "Like most websites, we use Google Analytics to understand how the site is used. It collects information such as pages viewed, device type and approximate location, using cookies.",
+      "When you request an estimate we collect the details you enter: your name, phone number, ZIP code, the services you are interested in (and, for roofing, the type of work), your email address if you give one, and any project details. We record the date and time of the request. We also record the page you first landed on, the campaign tags and ad click identifiers in that link (such as UTM source, medium and campaign, or a Google click ID) and the referring website, so we know how people find us. To prevent spam we keep a one-way scrambled (hashed) version of your IP address, not the address itself.",
+      "Like most websites, we use Google Analytics to understand how the site is used. It collects information such as pages viewed, device type and approximate location, using cookies. If we advertise online, we may also use Google and Meta measurement tags to see which ads lead to estimate requests.",
+    ],
+  },
+  {
+    heading: "Where your request is stored",
+    body: [
+      "Your request is saved in the website's secure admin system, which only our team can access, and sent to our team by email. If you gave an email address, you receive a confirmation email. The website and its database are hosted by Vercel and Neon, and emails are sent through Resend. If we connect an estimating or customer management system (such as Roofr), your request is also sent there, and we will update this policy when we do.",
     ],
   },
   {
@@ -26,15 +31,9 @@ const sections: { heading: string; body: string[] }[] = [
     ],
   },
   {
-    heading: "Text messages",
-    body: [
-      "If you choose text message as your preferred contact method, we use your number only to text you about your request. Choosing text does not sign you up for marketing messages. Message and data rates may apply, and you can reply STOP at any time to stop texts.",
-    ],
-  },
-  {
     heading: "Who we share it with",
     body: [
-      "Your request is stored in Roofr, our customer management system, and sent to our team by email through Resend. These providers process information on our behalf. We may also disclose information when the law requires it.",
+      "We share your information only with the service providers that run the website and send its emails (Vercel, Neon and Resend), which process it on our behalf, with Google for website analytics and, if we advertise online, with Google and Meta for ad measurement. We do not sell your information. We may also disclose information when the law requires it.",
     ],
   },
   {
@@ -47,7 +46,7 @@ const sections: { heading: string; body: string[] }[] = [
     heading: "Contact",
     body: [
       `${site.legalName}. Email ${site.email} or call ${site.phone.display}.`,
-      "Effective October 30, 2026.",
+      "Effective December 18, 2026.",
     ],
   },
 ]

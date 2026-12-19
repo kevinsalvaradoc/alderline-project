@@ -9,7 +9,7 @@ export const contactDefaults = {
   seo: {
     title: "Request a Free Estimate | Alderline Exteriors, Chicago",
     description:
-      "Contact Alderline Exteriors for residential and commercial roofing, siding, gutters, and storm restoration in Chicago and nearby suburbs.",
+      "Contact Alderline Exteriors for residential and commercial roofing, siding, gutters and interior restoration in Chicago and nearby suburbs.",
   },
   // Brief v2 (Dec 2026)
   heading: "Request a Free Estimate",
@@ -79,7 +79,7 @@ export const aboutDefaults = {
   // Brief v2 (Dec 2026)
   heading: "A Local Team. A Clear Approach.",
   intro:
-    "Alderline Exteriors provides roofing, siding and gutter solutions for residential and commercial properties throughout Chicago and the surrounding suburbs. Our team includes skilled tradespeople with over 20 years of hands-on industry experience.",
+    "Alderline Exteriors provides roofing, siding and gutter solutions for residential and commercial properties throughout Chicago and the surrounding suburbs. Our installation crews include skilled tradespeople with over 20 years of hands-on industry experience.",
   story: {
     eyebrow: "Our story",
     heading: "Built Around a Better Way of Doing Business.",
@@ -104,7 +104,6 @@ export const aboutDefaults = {
       { name: "Roof painting and coatings", href: "/roofing" },
       { name: "Siding installation and replacement", href: "/siding" },
       { name: "Seamless gutter systems", href: "/gutters" },
-      { name: "Storm damage restoration", href: "/resources/what-to-do-after-hail-or-wind-damage" },
       { name: "Interior restoration after roof leaks", href: "/interior-restoration" },
     ],
   },
@@ -155,7 +154,7 @@ export const insightsDefaults = {
   },
   heading: "Know More. Plan With Confidence.",
   intro:
-    "Explore practical guidance on roofing, siding, gutters, storm restoration, and exterior maintenance. Alderline Exteriors provides straightforward information to help residential and commercial property owners understand their options and make informed decisions.",
+    "Explore practical guidance on roofing, siding, gutters, interior restoration and exterior maintenance. Alderline Exteriors provides straightforward information to help residential and commercial property owners understand their options and make informed decisions.",
   /** Category order. A category shows only once it has a published article. */
   categories: [
     "Roofing",

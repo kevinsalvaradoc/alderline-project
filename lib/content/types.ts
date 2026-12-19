@@ -40,6 +40,22 @@ export type ImageKey =
   | "sidingMetal"
   | "sidingStone"
   | "interior"
+  | "homeRoofing"
+  | "homeSiding"
+  | "sidingHero"
+  | "sidingInstall"
+  | "sidingRepair"
+  | "projectsHero"
+  | "roofRepairWork"
+  | "guttersHero"
+  | "gutterSeamless"
+  | "fascia"
+  | "soffit"
+  | "interiorRoom"
+  | "ceilingRepair"
+  | "painting"
+  | "flooring"
+  | "trimCarpentry"
 
 /** A photo slot name (lib/content/images.ts) or a photo chosen in the CMS */
 export type ImageRef = ImageKey | ImageAsset

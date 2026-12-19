@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, Check } from "@phosphor-icons/react/dist/ssr"
 
 import { cn } from "@/lib/utils"
 import { serviceMenu } from "@/lib/nav"
-import { imageOf } from "@/lib/content/images"
+import { imageOf, images } from "@/lib/content/images"
 import { projectsByService } from "@/lib/content/projects"
 import { towns } from "@/lib/content/towns"
 import type { ServicePage } from "@/lib/content/types"
@@ -134,7 +134,8 @@ export function ServiceView({ page }: { page: ServicePage }) {
 function ServiceShowcase({ page }: { page: ServicePage }) {
   const sections = page.sections.filter((x) => x.anchor)
   const evidence = projectsByService(page.serviceId).slice(0, 3)
-  const hero = imageOf(page.hero.image)
+  // An unknown photo slot falls back to the site hero rather than breaking the page
+  const hero = imageOf(page.hero.image) ?? images.hero
   return (
     <>
       <ShowcaseHero

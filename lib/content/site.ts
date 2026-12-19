@@ -37,8 +37,10 @@ export const siteDefaults = {
   mission:
     "An exterior company property owners can rely on: straight answers, honest recommendations and work done right, from the first inspection to the final walkthrough.",
   social: [] as { label: string; href: string }[],
-  /** Google Business Profile review link. Shows "Leave us a review" once set. */
+  /** Google Business Profile reviews page. Shows "Read Google Reviews" once set. */
   googleReviewUrl: null as string | null,
+  /** Google's "write a review" link for the profile. Shows "Leave a Review" once set. */
+  googleWriteReviewUrl: null as string | null,
   /**
    * Verified credentials. Each line renders only once it is filled in and
    * checked against the source document. Never fill these with guesses.
@@ -61,7 +63,7 @@ export const siteDefaults = {
   trustPoints: [
       // Brief v3 trust strip. Licensing and insurance go in the footer and
       // About page only, once verified.
-      { icon: "craft", label: "Experienced tradespeople (20+ years)" },
+      { icon: "craft", label: "Installation crews with 20+ years of experience" },
       { icon: "shield", label: "Written workmanship warranty" },
       { icon: "pin", label: "Locally owned" },
     ] as { icon: TrustIcon; label: string }[],
@@ -143,6 +145,17 @@ export const site = {
 export function trustPoints() {
   // Brief v3: licensing and insurance appear in the footer and About page, not here
   return data.trustPoints
+}
+
+/**
+ * Roofing license line in the brief v3 format, or null until the official
+ * license number is entered in Site settings (no placeholder is ever shown).
+ */
+export function licenseLine(): string | null {
+  const number = data.licenseNumber?.trim()
+  const name = data.licenseeName?.trim()
+  if (!number) return null
+  return `Illinois roofing contractor${name ? `: ${name}` : ""} | License No. ${number}`
 }
 
 export const projectProcess = data.projectProcess

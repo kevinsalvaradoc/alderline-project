@@ -34,7 +34,7 @@ export type LandingPage = {
 }
 
 const trustPoints = [
-  "Our team includes tradespeople with 20+ years of industry experience.",
+  "Our installation crews include tradespeople with 20+ years of industry experience.",
   "Written estimates",
   "English & Spanish",
 ]

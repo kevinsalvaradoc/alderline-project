@@ -12,13 +12,13 @@ export const serviceAreasDefaults = {
   seo: {
     title: "Roofing, Siding & Gutters in Chicago & Suburbs | Alderline",
     description:
-      "Residential and commercial roofing, siding, gutters and storm restoration across Chicago, Park Ridge, Norridge, Skokie and nearby suburbs.",
+      "Residential and commercial roofing, siding, gutters and interior restoration across Chicago, Park Ridge, Norridge, Skokie and nearby suburbs.",
   },
   hero: {
     eyebrow: "Where we work",
     heading: "Roofing, Siding & Gutters Across Chicago & Nearby Suburbs.",
     intro:
-      "Alderline Exteriors provides residential and commercial roofing, siding, gutters and storm restoration throughout Chicago's north and northwest side and surrounding suburbs, from roof replacements on homes to flat roofs on commercial buildings.",
+      "Alderline Exteriors provides residential and commercial roofing, siding, gutters and interior restoration throughout Chicago's north and northwest side and surrounding suburbs, from roof replacements on homes to flat roofs on commercial buildings.",
   },
   cities: {
     eyebrow: "Cities & communities",
@@ -28,7 +28,7 @@ export const serviceAreasDefaults = {
   },
   services: {
     eyebrow: "Services throughout our area",
-    heading: "Roofing, siding and gutters, plus storm restoration.",
+    heading: "Roofing, siding and gutters, plus interior restoration.",
     items: [
       {
         name: "Roofing",
@@ -46,9 +46,9 @@ export const serviceAreasDefaults = {
         text: "Seamless gutter installation, replacement, downspouts, and drainage solutions.",
       },
       {
-        name: "Storm Damage & Restoration",
-        href: "/resources/what-to-do-after-hail-or-wind-damage",
-        text: "Exterior inspections and restoration services following wind, hail, and severe weather.",
+        name: "Interior Restoration",
+        href: "/interior-restoration",
+        text: "Repairs to ceilings, walls and finishes damaged by exterior water intrusion.",
       },
     ],
   },
@@ -84,7 +84,7 @@ export const serviceAreasDefaults = {
     {
       question: "Do you provide roofing, siding, and gutter services in Park Ridge?",
       answer:
-        "Yes. We provide roofing, siding, gutters and storm restoration in Park Ridge for residential and commercial properties. See our {Park Ridge page}(/service-areas/park-ridge-il) for local details.",
+        "Yes. We provide roofing, siding, gutters and interior restoration in Park Ridge for residential and commercial properties. See our {Park Ridge page}(/service-areas/park-ridge-il) for local details.",
     },
     {
       question: "Do you work on commercial properties?",

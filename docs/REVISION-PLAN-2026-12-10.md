@@ -158,3 +158,75 @@ Deployed from `redesign-v2` (uncommitted working tree) to alderlineexteriors.com
 - QA at 320 to 1440: no overflow, axe clean. The only failure is local `_next/image` of a remote blob, which works on live.
 
 **To deploy:** `vercel deploy --prod`. The build runs the two migrations.
+
+## Final delivery (16 Dec 2026): deployed to production
+
+Commit `577b407` on `redesign-v2` (local; push pending). Backup before deploy: `alderline-backups/prod-before-final-2026-12-16.dump`.
+
+**Service pages:** Roofing, Siding, Gutters and Interior Restoration are one-page layouts with brief v3 copy:
+- anchored sections and quick links;
+- estimate buttons that pre-select the service (and the roof type on Roofing);
+- genuine projects, v3 FAQs and the closing CTA.
+
+**Redirects:** retired roofing sub-pages and the storm page redirect (308). The Services menu is single level.
+
+**Leadership:** "Kevin A." and "Jeffry V." in every collection, global and photo description.
+
+**Core service summaries:** updated to v3.
+
+**Interior Restoration photo:** uploaded to the live library.
+
+**Migrations:**
+- `20261210_191130_roofing_sections`, `20261213_155100_roofing_v3` and `20261216_100000_services_v3` ran in production exactly as rehearsed on a restored copy.
+- Data steps replace only untouched defaults and skip on an unseeded database.
+
+**Editing guide:** `docs/handover-guide.md`, plus PDF `docs/Alderline-Exteriors-Website-Editing-Guide.pdf`.
+
+**Still from Kevin:**
+- license name and number, and insurance wording;
+- headshots of Kevin A. and Jeffry V.;
+- real project photos;
+- Google Business Profile link;
+- Meta Pixel ID;
+- Roofr decision;
+- checks of the 5 new city pages.
+
+**Not matched to mockups yet (layout polish, optional):** About, Projects, Service Areas and Contact. Their content is current.
+
+## Final revisions (Kevin's brief, 17 Dec 2026): photo plan
+
+**Rule:**
+- No photo appears twice on a page, and no section photo repeats a project cover shown on the same page.
+- Across pages, each photo is used once. The only repeats are towns and ad pages, which keep their existing images.
+- Real Alderline photos come first; licensed stock fills the gaps (`placeholder: true`, credited in SOURCES.md).
+
+| Page | Slot | Photo | Source |
+|---|---|---|---|
+| Home | Hero | `hero` → shingle ridge at sunset | real |
+| Home | Roofing card | `homeRoofing` → garage roof from above | real |
+| Home | Siding card | `homeSiding` → installer fitting siding over house wrap | real |
+| Home | Gutters card | `gutterHome` → white gutters on a brick home | stock (existing) |
+| Home | Interior band | `ceilingRepair` → ceiling repair | stock (new) |
+| Home | Recent Work | project covers: new roof, sage home, garage after | real (projects) |
+| Roofing | Hero | `roofing` → shingle ridge from above | real |
+| Roofing | Shingle Roofing | `evening` → light gray shingles with gutter | real |
+| Roofing | Flat Roofing | `flatParapet` → reflective commercial flat roof | real |
+| Roofing | Roof Repairs | `roofRepairWork` → roofer repairing shingles or flashing | stock (new) |
+| Roofing | Projects | new roof, flat roof (covers) | real |
+| Siding | Hero | `sidingHero` → blue-gray home finished | real |
+| Siding | Installation | `sidingInstall` → new siding going up beside a window | real |
+| Siding | Repairs | `sidingRepair` → worn, damaged siding (before) | real |
+| Siding | Soffit, Fascia & Trim | `soffit` → soffit under the overhang | stock (new) |
+| Siding | Projects | sage home, garage after, blue-gray in progress | real |
+| Gutters | Hero | `guttersHero` → roofline with gutters | stock (new) |
+| Gutters | Installation | `gutterSeamless` → seamless gutter run | stock (new) |
+| Gutters | Repairs & Downspouts | `gutterDownspout` → downspout and drainage | stock (new) |
+| Gutters | Gutter Guards | `gutterGuard` → guard over a gutter | stock (new) |
+| Gutters | Fascia | `fascia` → fascia board at the roof edge | stock (new) |
+| Interior | Hero | `interiorRoom` → finished restored room | stock (new) |
+| Interior | Drywall & Ceilings | `interior` → drywall finishing | stock (existing) |
+| Interior | Painting & Insulation | `painting` → wall painting | stock (new) |
+| Interior | Flooring | `flooring` → flooring installation | stock (new) |
+| Interior | Trim & Finish Carpentry | `trimCarpentry` → trim install | stock (new) |
+| About | Hero | `about` → sage siding in progress | real |
+| Contact | Hero | `contact` → tan garage siding | real |

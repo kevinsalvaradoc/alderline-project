@@ -22,10 +22,10 @@ export const metadata = pageMetadata({ ...about.seo, path: "/about" })
 function credentialLines() {
   const c = site.credentials
   return [
-    site.licenseNumber
+    site.licenseNumber?.trim()
       ? {
-          title: "Illinois roofing license",
-          text: `License #${site.licenseNumber}${site.licenseeName ? `, issued to ${site.licenseeName}` : ""}`,
+          title: "Illinois roofing contractor",
+          text: `${site.licenseeName?.trim() ? `${site.licenseeName.trim()} | ` : ""}License No. ${site.licenseNumber.trim()}`,
         }
       : null,
     c.insured && c.insuranceText

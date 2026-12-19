@@ -263,6 +263,14 @@ export interface Service {
    */
   sections?:
     | {
+        /**
+         * In-page link id, e.g. "shingle-roofing". Sections with one get a quick link at the top of the page.
+         */
+        anchor?: string | null;
+        /**
+         * Roofing only. Estimate button pre-selects this roof type: "Roof Replacement", "Roof Repair" or "Flat Roofing".
+         */
+        roofType?: string | null;
         heading: string;
         body?:
           | {
@@ -1209,6 +1217,8 @@ export interface ServicesSelect<T extends boolean = true> {
   sections?:
     | T
     | {
+        anchor?: T;
+        roofType?: T;
         heading?: T;
         body?:
           | T
@@ -1899,11 +1909,11 @@ export interface SiteSetting {
   baseLocation?: string | null;
   mission?: string | null;
   /**
-   * Shows in the footer of every page once set.
+   * Leave empty until the official license is issued. Once set, every page footer, the About page and the roofing ad pages show "Illinois roofing contractor: [licensee] | License No. [number]".
    */
   licenseNumber?: string | null;
   /**
-   * Name exactly as on the license.
+   * Exactly as on the license. Shown with the license number; never shown on its own.
    */
   licenseeName?: string | null;
   /**
@@ -1924,9 +1934,13 @@ export interface SiteSetting {
       }[]
     | null;
   /**
-   * Shows "Leave us a review" once set.
+   * Your Google Business Profile reviews link. Shows the "Read Google Reviews" button once set.
    */
   googleReviewUrl?: string | null;
+  /**
+   * The "Ask for reviews" link from your Google Business Profile. Shows the "Leave a Review" button once set.
+   */
+  googleWriteReviewUrl?: string | null;
   features?: {
     /**
      * Turn on once Roofr pricing is set up.
@@ -1999,6 +2013,22 @@ export interface PhotoLibrary {
   sidingMetal?: (number | null) | Media;
   sidingStone?: (number | null) | Media;
   interior?: (number | null) | Media;
+  homeRoofing?: (number | null) | Media;
+  homeSiding?: (number | null) | Media;
+  sidingHero?: (number | null) | Media;
+  sidingInstall?: (number | null) | Media;
+  sidingRepair?: (number | null) | Media;
+  projectsHero?: (number | null) | Media;
+  roofRepairWork?: (number | null) | Media;
+  guttersHero?: (number | null) | Media;
+  gutterSeamless?: (number | null) | Media;
+  fascia?: (number | null) | Media;
+  soffit?: (number | null) | Media;
+  interiorRoom?: (number | null) | Media;
+  ceilingRepair?: (number | null) | Media;
+  painting?: (number | null) | Media;
+  flooring?: (number | null) | Media;
+  trimCarpentry?: (number | null) | Media;
   workPhotos?:
     | {
         photo: number | Media;
@@ -2115,6 +2145,7 @@ export interface Home {
   reviews?: {
     eyebrow?: string | null;
     heading?: string | null;
+    lead?: string | null;
   };
   areas?: {
     eyebrow?: string | null;
@@ -2451,6 +2482,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         id?: T;
       };
   googleReviewUrl?: T;
+  googleWriteReviewUrl?: T;
   features?:
     | T
     | {
@@ -2517,6 +2549,22 @@ export interface PhotoLibrarySelect<T extends boolean = true> {
   sidingMetal?: T;
   sidingStone?: T;
   interior?: T;
+  homeRoofing?: T;
+  homeSiding?: T;
+  sidingHero?: T;
+  sidingInstall?: T;
+  sidingRepair?: T;
+  projectsHero?: T;
+  roofRepairWork?: T;
+  guttersHero?: T;
+  gutterSeamless?: T;
+  fascia?: T;
+  soffit?: T;
+  interiorRoom?: T;
+  ceilingRepair?: T;
+  painting?: T;
+  flooring?: T;
+  trimCarpentry?: T;
   workPhotos?:
     | T
     | {
@@ -2632,6 +2680,7 @@ export interface HomeSelect<T extends boolean = true> {
     | {
         eyebrow?: T;
         heading?: T;
+        lead?: T;
       };
   areas?:
     | T

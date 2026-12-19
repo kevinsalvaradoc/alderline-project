@@ -1,6 +1,6 @@
 import Link from "next/link"
 
-import { site } from "@/lib/content/site"
+import { licenseLine, site } from "@/lib/content/site"
 import { primaryNav, serviceMenu } from "@/lib/nav"
 import { towns } from "@/lib/content/towns"
 import { Logo } from "./logo"
@@ -99,16 +99,8 @@ export function SiteFooter() {
         <div className="shell flex flex-col gap-3 py-7 text-[13px] text-on-night-2 md:flex-row md:items-center md:justify-between">
           <p>
             &copy; {year} {site.legalName}.{" "}
-            {/* Required by 225 ILCS 335/5; shows as soon as the number is set */}
-            {site.licenseNumber ? (
-              <span className="whitespace-nowrap">
-                Illinois roofing license{" "}
-                <span className="text-on-night tabular">
-                  #{site.licenseNumber}
-                </span>
-                {site.licenseeName ? ` (${site.licenseeName})` : null}
-              </span>
-            ) : null}
+            {/* Required by 225 ILCS 335/5; shows only once the official number is set */}
+            {licenseLine() ? <span className="text-on-night">{licenseLine()}</span> : null}
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {site.social.map((l) => (

@@ -8,6 +8,7 @@ import * as migration_20261209_174953_project_condition_result from './20261209_
 import * as migration_20261209_175859_lead_form_v2 from './20261209_175859_lead_form_v2';
 import * as migration_20261210_191129_home_v3 from './20261210_191129_home_v3';
 import * as migration_20261210_191130_roofing_sections from './20261210_191130_roofing_sections';
+import * as migration_20261210_191131_final_fields from './20261210_191131_final_fields';
 import * as migration_20261210_191140_redesign_v2_copy from './20261210_191140_redesign_v2_copy';
 import * as migration_20261210_191141_interior_restoration_page from './20261210_191141_interior_restoration_page';
 import * as migration_20261210_191142_services_v2_copy from './20261210_191142_services_v2_copy';
@@ -17,6 +18,8 @@ import * as migration_20261210_191145_landing_pages_v2 from './20261210_191145_l
 import * as migration_20261210_191200_home_v3_copy from './20261210_191200_home_v3_copy';
 import * as migration_20261213_155100_roofing_v3 from './20261213_155100_roofing_v3';
 import * as migration_20261216_100000_services_v3 from './20261216_100000_services_v3';
+import * as migration_20261218_120100_final_wording from './20261218_120100_final_wording';
+import * as migration_20261218_120200_final_photos from './20261218_120200_final_photos';
 
 export const migrations = [
   {
@@ -70,6 +73,11 @@ export const migrations = [
     name: '20261210_191130_roofing_sections',
   },
   {
+    up: migration_20261210_191131_final_fields.up,
+    down: migration_20261210_191131_final_fields.down,
+    name: '20261210_191131_final_fields',
+  },
+  {
     up: migration_20261210_191140_redesign_v2_copy.up,
     down: migration_20261210_191140_redesign_v2_copy.down,
     name: '20261210_191140_redesign_v2_copy',
@@ -113,5 +121,15 @@ export const migrations = [
     up: migration_20261216_100000_services_v3.up,
     down: migration_20261216_100000_services_v3.down,
     name: '20261216_100000_services_v3',
+  },
+  {
+    up: migration_20261218_120100_final_wording.up,
+    down: migration_20261218_120100_final_wording.down,
+    name: '20261218_120100_final_wording',
+  },
+  {
+    up: migration_20261218_120200_final_photos.up,
+    down: migration_20261218_120200_final_photos.down,
+    name: '20261218_120200_final_photos',
   },
 ];

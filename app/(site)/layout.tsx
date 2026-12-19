@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description:
-    "Roofing, siding, gutters and storm damage restoration on Chicago's northwest side. Written estimates, clean job sites, one team for the whole exterior.",
+    "Roofing, siding, gutters and interior restoration on Chicago's northwest side. Written estimates, clean job sites and clear communication.",
   applicationName: site.name,
   robots: isIndexable ? undefined : { index: false, follow: false },
   openGraph: {

@@ -245,7 +245,7 @@ export default async function TownPage({
 
       <JsonLd
         data={serviceSchema({
-          name: `Roofing, siding, gutters and storm restoration in ${town.name}, IL`,
+          name: `Roofing, siding, gutters and interior restoration in ${town.name}, IL`,
           description: town.seo.description,
           path: `/service-areas/${town.slug}`,
           town,

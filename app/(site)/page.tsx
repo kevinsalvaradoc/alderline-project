@@ -6,6 +6,7 @@ import {
   ChatsCircle,
   Handshake,
   Plus,
+  GoogleLogo,
   SealCheck,
   Stack,
 } from "@phosphor-icons/react/dist/ssr"
@@ -21,6 +22,7 @@ import { faqSchema } from "@/lib/schema"
 import { pageMetadata } from "@/lib/seo"
 import { Eyebrow } from "@/components/site/blocks"
 import { CallLink, EstimateLink } from "@/components/site/cta"
+import { actionStyles } from "@/components/site/button-styles"
 import { FeaturedProjects } from "@/components/site/featured-projects"
 import { JsonLd } from "@/components/site/json-ld"
 import { ShowcaseHero } from "@/components/site/showcase-hero"
@@ -35,7 +37,7 @@ const DIFFERENCE_ICONS = [SealCheck, Stack, Handshake]
 /**
  * Homepage, brief v3 (10 Dec 2026): full-bleed hero → trust strip → three
  * service cards → Interior Restoration band → recent work (genuine only) →
- * the Alderline difference → reviews (genuine only) → service areas and FAQs
+ * customer reviews (genuine only) → the Alderline difference → service areas and FAQs
  * → final navy band.
  */
 export default function HomePage() {
@@ -130,6 +132,43 @@ export default function HomePage() {
         </section>
       )}
 
+      {/* Customer reviews (brief, 17 Dec): genuine reviews only, plus the Google review links.
+          Hidden until there is a published review or a review link. No ratings or counts are invented. */}
+      {(reviews.length > 0 || site.googleReviewUrl || site.googleWriteReviewUrl) && (
+        <section aria-labelledby="reviews-heading" className="border-t border-line bg-ground py-14 md:py-24">
+          <div className="shell">
+            <div className="mx-auto max-w-[44rem] text-center">
+              <Eyebrow className="justify-center">{home.reviews.eyebrow}</Eyebrow>
+              <h2 id="reviews-heading" className="mt-3 font-display text-[2rem] leading-[1.08] text-ink md:text-[2.75rem]">
+                {home.reviews.heading}
+              </h2>
+              {home.reviews.lead ? <p className="mt-4 text-lg leading-relaxed text-ink-2">{home.reviews.lead}</p> : null}
+            </div>
+            <Testimonials reviews={reviews} className="mt-10" links={false} />
+            {site.googleReviewUrl || site.googleWriteReviewUrl ? (
+              <div className="mx-auto mt-10 flex max-w-[44rem] flex-col items-center gap-5 border-t border-line pt-8">
+                <p className="inline-flex items-center gap-2 text-lg font-semibold text-ink">
+                  <GoogleLogo aria-hidden weight="bold" className="size-5 text-action" />
+                  Google Reviews
+                </p>
+                <div className="flex flex-wrap justify-center gap-3">
+                  {site.googleReviewUrl ? (
+                    <a href={site.googleReviewUrl} target="_blank" rel="noopener" className={actionStyles({ tone: "outline", size: "md" })}>
+                      Read Google Reviews
+                    </a>
+                  ) : null}
+                  {site.googleWriteReviewUrl ? (
+                    <a href={site.googleWriteReviewUrl} target="_blank" rel="noopener" className={actionStyles({ tone: "outline", size: "md" })}>
+                      Leave a Review
+                    </a>
+                  ) : null}
+                </div>
+              </div>
+            ) : null}
+          </div>
+        </section>
+      )}
+
       {/* The Alderline difference */}
       <section aria-labelledby="why-heading" className="border-t border-line bg-ground py-14 md:py-24">
         <div className="shell">
@@ -158,29 +197,6 @@ export default function HomePage() {
           )}
         </div>
       </section>
-
-      {/* Customer reviews: genuine only; hidden until verified reviews exist */}
-      {reviews.length > 0 && (
-        <section aria-labelledby="reviews-heading" className="border-t border-line bg-surface py-14 md:py-24">
-          <div className="shell">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <Eyebrow>{home.reviews.eyebrow}</Eyebrow>
-                <h2 id="reviews-heading" className="mt-3 font-display text-[2rem] leading-[1.08] text-ink md:text-[2.75rem]">
-                  {home.reviews.heading}
-                </h2>
-              </div>
-              {site.googleReviewUrl && (
-                <a href={site.googleReviewUrl} target="_blank" rel="noopener" className="group inline-flex min-h-11 items-center gap-1.5 font-semibold text-action">
-                  Read our Google reviews
-                  <CaretRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
-                </a>
-              )}
-            </div>
-            <Testimonials reviews={reviews} className="mt-10" />
-          </div>
-        </section>
-      )}
 
       {/* Service areas and FAQs */}
       <section aria-labelledby="areas-heading" className="border-t border-line bg-surface py-14 md:py-24">

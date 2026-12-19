@@ -1,5 +1,7 @@
 import { coreServices } from "@/lib/content/site"
 import { projects, workPhotos } from "@/lib/content/projects"
+import { imageOf } from "@/lib/content/images"
+import type { ImageKey } from "@/lib/content/types"
 import { towns } from "@/lib/content/towns"
 import { pageMetadata } from "@/lib/seo"
 import { CtaBand, PageHero, SectionHeading } from "@/components/site/blocks"
@@ -16,8 +18,16 @@ export const metadata = pageMetadata({
   noindex: projects.length === 0,
 })
 
+/** Its own photo slot (real roof-replacement photo), so it never repeats the homepage hero */
+const HERO: ImageKey = "projectsHero"
+/** File name without the upload suffix ("roof-1.jpg" and "roof.jpg" are the same photo) */
+const photoFile = (src: string) => decodeURIComponent(src.split("?")[0].split("/").pop() ?? src).replace(/-[1-9]\d?(\.\w+)$/, "$1")
+
 export default function ProjectsPage() {
   const hasProjects = projects.length > 0
+  // The job-site wall never repeats the photo shown in the hero (Kevin, 17 Dec)
+  const heroName = photoFile(imageOf(HERO).src)
+  const wall = workPhotos.map((w) => w.photo).filter((p) => photoFile(p.src) !== heroName)
   return (
     <>
       <PageHero
@@ -25,7 +35,7 @@ export default function ProjectsPage() {
         eyebrow="Our work"
         heading="Real projects, from our own job sites."
         intro="Roofing and siding work by Alderline Exteriors, photographed on the job. Every photo on this page is ours, not stock."
-        image="hero"
+        image={HERO}
         position="projects"
         actions={!hasProjects}
       />
@@ -53,7 +63,7 @@ export default function ProjectsPage() {
           </div>
         </section>
       )}
-      {workPhotos.length ? (
+      {wall.length ? (
         <section className="border-t border-line bg-surface">
           <div className="shell py-20 md:py-28">
             <SectionHeading
@@ -62,7 +72,7 @@ export default function ProjectsPage() {
               lead="Roofs and walls we have worked on, in progress and finished."
             />
             <div className="mt-12">
-              <Gallery photos={workPhotos.map((w) => w.photo)} />
+              <Gallery photos={wall} />
             </div>
           </div>
         </section>

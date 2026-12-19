@@ -12,7 +12,7 @@ import cms_servicePages from "./cms/services.json"
  *   a public adjuster, or pay, waive or rebate a deductible. Do not mention
  *   meeting adjusters until the client confirms wording reviewed for
  *   compliance.
- * - Services are roofing, siding and gutters (and storm restoration of those).
+ * - Services are roofing, siding, gutters and interior restoration.
  *   Windows, tuckpointing and interior repairs are not advertised unless the
  *   client confirms them (client, Oct 2026).
  */
@@ -51,7 +51,7 @@ export const servicePagesDefaults: ServicePage[] = [
           { title: "3-tab shingles", text: "Flat, single-layer shingles with a uniform look." },
           { title: "Designer and luxury shingles", text: "Heavier profiles with the look of slate or wood shake." },
         ],
-        image: "roofReplacement",
+        image: "evening",
       },
       {
         anchor: "flat-roofing",
@@ -67,7 +67,7 @@ export const servicePagesDefaults: ServicePage[] = [
           { title: "PVC", text: "A single-ply membrane with heat-welded seams." },
           { title: "Roof coatings", text: "For suitable roofs, once we have confirmed the material and its condition." },
         ],
-        image: "flatRoofing",
+        image: "flatParapet",
       },
       {
         anchor: "roof-repairs",
@@ -83,7 +83,7 @@ export const servicePagesDefaults: ServicePage[] = [
           { title: "Flashing and roof penetrations", text: "Walls, chimneys, vents and other roof transitions." },
           { title: "Emergency repairs", text: "Subject to crew availability. Call for urgent requests." },
         ],
-        image: "roofRepair",
+        image: "roofRepairWork",
       },
     ],
     faqTitle: "Roofing Questions",
@@ -105,7 +105,7 @@ export const servicePagesDefaults: ServicePage[] = [
       {
         question: "Do you offer a warranty?",
         answer:
-          "We stand behind our workmanship. Qualifying installations are backed by a written workmanship warranty. Applicable manufacturer warranties and workmanship coverage are outlined in your project agreement.",
+          "We stand behind our workmanship. Qualifying installations are backed by a written workmanship warranty. Warranty duration, coverage, exclusions and any applicable manufacturer warranties are outlined in the project agreement.",
       },
     ],
     cta: {
@@ -129,7 +129,7 @@ export const servicePagesDefaults: ServicePage[] = [
       heading: "Siding Built for Lasting Curb Appeal.",
       intro:
         "Refresh your exterior and protect your property with siding repair or replacement. We review the existing siding, discuss suitable materials and finishes, and outline the work in a written estimate.",
-      image: "siding",
+      image: "sidingHero",
     },
     stops: [],
     sections: [
@@ -145,7 +145,7 @@ export const servicePagesDefaults: ServicePage[] = [
           { title: "Engineered wood siding", text: "The look of natural wood in a manufactured product." },
           { title: "Aluminum siding", text: "A lightweight metal option." },
         ],
-        image: "siding",
+        image: "sidingInstall",
       },
       {
         anchor: "siding-repairs",
@@ -157,7 +157,7 @@ export const servicePagesDefaults: ServicePage[] = [
           { title: "Damaged or missing panels", text: "Replaced where matching material is available." },
           { title: "Loose sections", text: "Re-secured, with the surrounding siding checked." },
         ],
-        image: "sidingVinyl",
+        image: "sidingRepair",
       },
       {
         anchor: "soffit-fascia-trim",
@@ -170,7 +170,7 @@ export const servicePagesDefaults: ServicePage[] = [
           { title: "Fascia", text: "The board along the roof edge that carries the gutters." },
           { title: "Trim and related flashing", text: "Corners, windows and other exterior details." },
         ],
-        image: "sidingFiberCement",
+        image: "soffit",
       },
     ],
     faqTitle: "Siding Questions",
@@ -186,7 +186,7 @@ export const servicePagesDefaults: ServicePage[] = [
       {
         question: "Do you offer a warranty?",
         answer:
-          "We stand behind our workmanship. Qualifying installations are backed by a written workmanship warranty. Applicable manufacturer warranties and workmanship coverage are outlined in your project agreement.",
+          "We stand behind our workmanship. Qualifying installations are backed by a written workmanship warranty. Warranty duration, coverage, exclusions and any applicable manufacturer warranties are outlined in the project agreement.",
       },
     ],
     cta: {
@@ -209,7 +209,7 @@ export const servicePagesDefaults: ServicePage[] = [
       heading: "Gutters Built for Lasting Protection.",
       intro:
         "Protect your roofline and foundation with gutters and downspouts designed to direct rainwater away from your property. We evaluate existing drainage and recommend the right layout for your building.",
-      image: "gutters",
+      image: "guttersHero",
     },
     stops: [],
     sections: [
@@ -221,7 +221,7 @@ export const servicePagesDefaults: ServicePage[] = [
           { title: "5-inch and 6-inch options", text: "Sized for the roof area and how much water it sheds." },
           { title: "Seamless runs", text: "Formed to length, with fewer joints along the roof edge." },
         ],
-        image: "gutters",
+        image: "gutterSeamless",
       },
       {
         anchor: "repairs-downspouts",
@@ -238,12 +238,12 @@ export const servicePagesDefaults: ServicePage[] = [
         heading: "Gutter Guards",
         body: ["Help reduce debris buildup; maintenance may still be needed."],
         points: [{ title: "Less debris in the gutters", text: "Fewer clogs from leaves and seed pods." }],
-        image: "gutterHome",
       },
       {
         anchor: "fascia",
         heading: "Fascia",
         body: ["Discuss damaged wood repairs if identified."],
+        image: "fascia",
       },
     ],
     faqTitle: "Gutter Questions",
@@ -259,7 +259,7 @@ export const servicePagesDefaults: ServicePage[] = [
       {
         question: "Do you offer a warranty?",
         answer:
-          "We stand behind our workmanship. Qualifying installations are backed by a written workmanship warranty. Applicable manufacturer warranties and workmanship coverage are outlined in your project agreement.",
+          "We stand behind our workmanship. Qualifying installations are backed by a written workmanship warranty. Warranty duration, coverage, exclusions and any applicable manufacturer warranties are outlined in the project agreement.",
       },
     ],
     cta: {
@@ -285,7 +285,7 @@ export const servicePagesDefaults: ServicePage[] = [
       heading: "Restore Your Interior.",
       intro:
         "When water enters through a roof or exterior, ceilings, walls and interior finishes can be damaged. Alderline Exteriors helps restore affected areas once the source is resolved and the property is ready for repairs.",
-      image: "interior",
+      image: "interiorRoom",
     },
     stops: [],
     sections: [
@@ -307,15 +307,27 @@ export const servicePagesDefaults: ServicePage[] = [
           { title: "Insulation", text: "Replaced in the affected areas." },
           { title: "Painting", text: "Walls and ceilings finished to match." },
         ],
+        image: "painting",
       },
       {
-        anchor: "flooring-trim",
-        heading: "Flooring, Trim & Finish Carpentry",
-        body: ["Restore affected finishes and materials as defined in the written scope."],
+        anchor: "flooring",
+        heading: "Flooring",
+        body: ["Repair or replace flooring damaged by water intrusion, as defined in the written scope."],
         points: [
-          { title: "Flooring", text: "Repair or replacement of water-damaged flooring." },
-          { title: "Trim and finish carpentry", text: "Baseboards, casings and other interior trim." },
+          { title: "Damaged flooring", text: "Repaired or replaced to suit the room." },
+          { title: "Transitions", text: "Finished cleanly where new flooring meets existing floors." },
         ],
+        image: "flooring",
+      },
+      {
+        anchor: "trim-carpentry",
+        heading: "Trim & Finish Carpentry",
+        body: ["Restore interior trim, baseboards and other finish carpentry for a clean, finished look."],
+        points: [
+          { title: "Baseboards and trim", text: "Repaired or replaced where water damaged them." },
+          { title: "Door and window casings", text: "Restored to match the surrounding trim." },
+        ],
+        image: "trimCarpentry",
       },
       {
         anchor: "our-approach",
@@ -340,7 +352,7 @@ export const servicePagesDefaults: ServicePage[] = [
       {
         question: "Do you offer a warranty?",
         answer:
-          "We stand behind our workmanship. Qualifying installations are backed by a written workmanship warranty. Applicable manufacturer warranties and workmanship coverage are outlined in your project agreement.",
+          "We stand behind our workmanship. Qualifying installations are backed by a written workmanship warranty. Warranty duration, coverage, exclusions and any applicable manufacturer warranties are outlined in the project agreement.",
       },
     ],
     cta: {

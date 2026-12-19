@@ -29,7 +29,7 @@ const SERVICE_IDS = [
   { label: "Roofing", value: "roofing" },
   { label: "Siding", value: "siding" },
   { label: "Gutters", value: "gutters" },
-  { label: "Storm Damage & Restoration", value: "storm-damage-restoration" },
+  { label: "Storm Damage (retired)", value: "storm-damage-restoration" },
   { label: "Interior Restoration", value: "interior-restoration" },
 ]
 
@@ -81,8 +81,8 @@ export const siteFields: Field[] = [
         description:
           "Only enter what is verified in writing. Illinois law (225 ILCS 335/5) requires the roofing license number on advertising.",
         fields: [
-          text("licenseNumber", { ...nullable, admin: { description: "Shows in the footer of every page once set." } }),
-          text("licenseeName", { ...nullable, admin: { description: "Name exactly as on the license." } }),
+          text("licenseNumber", { ...nullable, label: "Roofing license number", admin: { description: 'Leave empty until the official license is issued. Once set, every page footer, the About page and the roofing ad pages show "Illinois roofing contractor: [licensee] | License No. [number]".' } }),
+          text("licenseeName", { ...nullable, label: "Registered licensee name", admin: { description: "Exactly as on the license. Shown with the license number; never shown on its own." } }),
           area("warrantyText", { ...nullable, admin: { description: "Shows on About and the roof replacement page once set." } }),
           group("credentials", [
             bool("insured"),
@@ -96,7 +96,8 @@ export const siteFields: Field[] = [
         label: "Links & features",
         fields: [
           array("social", [text("label", { required: true }), text("href", { required: true })]),
-          text("googleReviewUrl", { ...nullable, admin: { description: 'Shows "Leave us a review" once set.' } }),
+          text("googleReviewUrl", { ...nullable, label: "Google reviews page", admin: { description: 'Your Google Business Profile reviews link. Shows the "Read Google Reviews" button once set.' } }),
+          text("googleWriteReviewUrl", { ...nullable, label: "Google write-a-review link", admin: { description: 'The "Ask for reviews" link from your Google Business Profile. Shows the "Leave a Review" button once set.' } }),
           group("features", [
             bool("instantEstimator", {
               label: "Instant Roof Estimate (Roofr)",
@@ -161,6 +162,22 @@ export const PHOTO_SLOTS: { key: string; label: string }[] = [
   { key: "sidingMetal", label: "Metal siding" },
   { key: "sidingStone", label: "Stone & brick veneer" },
   { key: "interior", label: "Interior restoration" },
+  { key: "homeRoofing", label: "Home: roofing card" },
+  { key: "homeSiding", label: "Home: siding card" },
+  { key: "sidingHero", label: "Siding hero" },
+  { key: "sidingInstall", label: "Siding: installation section" },
+  { key: "sidingRepair", label: "Siding: repairs section" },
+  { key: "projectsHero", label: "Projects page hero" },
+  { key: "roofRepairWork", label: "Roofing: roof repairs section" },
+  { key: "guttersHero", label: "Gutters hero" },
+  { key: "gutterSeamless", label: "Gutters: installation section" },
+  { key: "fascia", label: "Gutters: fascia section" },
+  { key: "soffit", label: "Siding: soffit, fascia and trim section" },
+  { key: "interiorRoom", label: "Interior restoration hero" },
+  { key: "ceilingRepair", label: "Home: interior restoration band" },
+  { key: "painting", label: "Interior: painting and insulation section" },
+  { key: "flooring", label: "Interior: flooring section" },
+  { key: "trimCarpentry", label: "Interior: trim and finish carpentry section" },
 ]
 
 export const photoLibraryFields: Field[] = [
@@ -220,7 +237,7 @@ export const homeFields: Field[] = [
   sectionHead("process"),
   group("craft", [text("eyebrow"), text("heading"), area("text"), points("points")], { label: "In the details" }),
   sectionHead("projects"),
-  group("reviews", [text("eyebrow"), text("heading")]),
+  group("reviews", [text("eyebrow"), text("heading"), area("lead")], { label: "Customer reviews" }),
   sectionHead("areas", [text("languages")]),
   faqs("faqs", { label: "FAQs (up to three)", maxRows: 3 }),
   sectionHead("resources"),

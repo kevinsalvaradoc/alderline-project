@@ -40,7 +40,7 @@ export function businessSchema() {
       "@type": "City",
       name: `${name}, IL`,
     })),
-    knowsAbout: ["Roofing", "Siding", "Gutters", "Storm damage restoration"],
+    knowsAbout: ["Roofing", "Siding", "Gutters", "Interior restoration"],
     ...(site.social.length ? { sameAs: site.social.map((s) => s.href) } : {}),
     ...reviewRating(),
   }

@@ -28,9 +28,9 @@ export const homeDefaults = {
     lead: "Repairs and replacements that protect, restore and improve your property.",
     /** Brief v3: three primary service cards, each linking to its page */
     cards: [
-      { title: "Roofing", text: "Shingle and flat roof repair and replacement.", href: "/roofing", image: "roofing" },
-      { title: "Siding", text: "Siding repair and replacement.", href: "/siding", image: "siding" },
-      { title: "Gutters", text: "Seamless gutters and downspouts.", href: "/gutters", image: "gutters" },
+      { title: "Roofing", text: "Shingle and flat roof repair and replacement.", href: "/roofing", image: "homeRoofing" },
+      { title: "Siding", text: "Siding repair and replacement.", href: "/siding", image: "homeSiding" },
+      { title: "Gutters", text: "Seamless gutters and downspouts.", href: "/gutters", image: "gutterHome" },
     ],
   },
   /** Brief v3: Interior Restoration as a supporting band under the cards */
@@ -38,12 +38,12 @@ export const homeDefaults = {
     heading: "Interior Restoration",
     text: "Repair ceilings, walls and finishes affected by exterior water intrusion.",
     href: "/interior-restoration",
-    image: "interior",
+    image: "ceilingRepair",
   },
   standard: {
     eyebrow: "Why Alderline",
     heading: "The Alderline Difference.",
-    lead: "Our team includes skilled tradespeople with over 20 years of hands-on industry experience. We bring experienced craftsmanship, attention to detail and clear communication to each project.",
+    lead: "Our installation crews include skilled tradespeople with over 20 years of hands-on industry experience. We bring experienced craftsmanship, attention to detail and clear communication to each project.",
     points: [
       { title: "Quality Workmanship", text: "Careful, detail-oriented work on every project." },
       { title: "Durable Materials", text: "Materials suited to the property and to Chicago weather." },
@@ -84,8 +84,9 @@ export const homeDefaults = {
     lead: "See our roofing, siding and gutter work.",
   },
   reviews: {
-    eyebrow: "What our clients say",
-    heading: "Trusted by property owners across Chicago.",
+    eyebrow: "Customer experiences",
+    heading: "What Our Customers Say.",
+    lead: "See what our customers have to say about their experience working with Alderline Exteriors.",
   },
   areas: {
     eyebrow: "Service areas",
@@ -108,7 +109,7 @@ export const homeDefaults = {
     {
       question: "Do you offer a warranty?",
       answer:
-        "We stand behind our workmanship. Qualifying installations are backed by a written workmanship warranty. Applicable manufacturer warranties and workmanship coverage are outlined in your project agreement.",
+        "We stand behind our workmanship. Qualifying installations are backed by a written workmanship warranty. Warranty duration, coverage, exclusions and any applicable manufacturer warranties are outlined in the project agreement.",
     },
     {
       question: "What payment methods do you accept?",

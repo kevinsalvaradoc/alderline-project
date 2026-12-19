@@ -32,7 +32,7 @@ const SERVICE_IDS = [
   { label: "Roofing", value: "roofing" },
   { label: "Siding", value: "siding" },
   { label: "Gutters", value: "gutters" },
-  { label: "Storm Damage & Restoration", value: "storm-damage-restoration" },
+  { label: "Storm Damage (retired)", value: "storm-damage-restoration" },
   { label: "Interior Restoration", value: "interior-restoration" },
 ]
 

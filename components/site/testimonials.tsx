@@ -12,9 +12,12 @@ import type { Review } from "@/lib/content/types"
 export function Testimonials({
   reviews,
   className,
+  links = true,
 }: {
   reviews: Review[]
   className?: string
+  /** Show the "Leave us a review" line (off where the page shows its own review buttons) */
+  links?: boolean
 }) {
   if (reviews.length === 0) return null
   return (
@@ -66,11 +69,11 @@ export function Testimonials({
           </li>
         ))}
       </ul>
-      {site.googleReviewUrl ? (
+      {links && (site.googleWriteReviewUrl ?? site.googleReviewUrl) ? (
         <p className={cn("mt-8 text-[15px] text-ink-2")}>
           Worked with us?{" "}
           <a
-            href={site.googleReviewUrl}
+            href={(site.googleWriteReviewUrl ?? site.googleReviewUrl) as string}
             className="font-medium text-ink underline decoration-brand underline-offset-4"
           >
             Leave us a review on Google
