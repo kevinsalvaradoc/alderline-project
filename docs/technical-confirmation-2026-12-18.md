@@ -4,13 +4,22 @@ Prepared for Kevin, December 2026. Every result below was checked on the live we
 
 ## 1. Estimate forms
 
-[[FORMS]]
+We sent one clearly labelled test request from each form on the live site, then deleted them:
+
+| Form | Saved in Leads | Team alert email | Customer confirmation |
+|---|---|---|---|
+| Contact page | Yes | Delivered | Delivered |
+| Roofing ad page (/estimate/roofing) | Yes | Delivered | Delivered |
+| Siding ad page (/estimate/siding) | Yes | Delivered | Delivered |
+| Gutters ad page (/estimate/gutters) | Yes | Delivered | Delivered |
+
+Each request recorded the correct service and the page it came from.
 
 Every request is saved in the website's admin dashboard (**Leads**) before any email is sent, so a request is never lost if an email is delayed. A form with missing or invalid details shows a clear message under each field and is not sent.
 
 ## 2. Emails
 
-[[EMAILS]]
+Both emails were confirmed as delivered in the email service's log for every test above.
 
 - **To your team:** a notification with the customer's details, the service and the page they came from.
 - **To the customer:** a confirmation email when they include an email address.
@@ -53,11 +62,17 @@ All old addresses forward permanently (308) to their new page:
 - **Google Search Console:** not verified yet. Give access to your Search Console account, or we can verify the domain with a DNS record. Then we'll submit the sitemap.
 - **Meta Pixel:** ready, turned on once you send your Pixel ID.
 
-[[TRACKING]]
+We tested these events in a browser with a test ID, so nothing was sent to a real account:
+- a phone tap sends `call_click`;
+- an empty form, or a request the server rejects, sends no `generate_lead`, and the visitor sees "We couldn't submit your request. Please try again or call (773) 453-4770.";
+- a successful request sends `generate_lead` and opens the thank-you page.
+
+**Spam protection:** the forms block repeated attempts from the same visitor (5 per 10 minutes) and submissions filled in faster than a person could type, with a message asking the visitor to call instead.
 
 ## 7. Admin access and ownership
 
-[[ACCESS]]
+- **Admin dashboard:** no user accounts exist yet. Send us the email address you'd like to use, and we'll create your administrator login; you'll set your own password with "Forgot password". Until the first account exists, the admin setup screen is open, so please let us know soon.
+- **Code and hosting:** in your accounts, listed below.
 
 | Service | Used for | Account |
 |---|---|---|

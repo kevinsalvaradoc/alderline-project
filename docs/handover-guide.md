@@ -56,7 +56,7 @@ Roofing, Siding, Gutters and Interior Restoration each live on one page. Every p
 
 - All photos live in **Photos**. Upload new ones there or straight from any photo field.
 - Every photo needs a **Description (alt text)** that says only what's visible. Don't name a town or date you can't confirm.
-- **Photo library** holds the photos the page layouts use, such as the home page photo and the service photos. Some are still licensed stock (marked **Stock placeholder**). Replace them with your own photos when you can.
+- **Photo library** holds the photos the page layouts use, such as the home page photo and the service photos, one slot per place so no page repeats a photo. Some are licensed stock (marked **Stock placeholder**). Replace them with your own photos when you can, using a different photo for each slot.
 - Stock photos are never shown as projects.
 
 ## Adding a project
@@ -84,11 +84,13 @@ Roofing, Siding, Gutters and Interior Restoration each live on one page. Every p
 
 The first published review switches on the reviews sections on the home page, the About page and the matching town pages. Never edit, combine or invent a review.
 
+**Google review buttons:** in **Site settings**, add your **Google reviews page** link (shows "Read Google Reviews") and your **Google write-a-review link** (shows "Leave a Review"; in your Google Business Profile, use "Ask for reviews" to copy it). The home page shows the customer reviews section, after Recent Work, as soon as there is a published review or one of these links.
+
 ## License, insurance and warranty
 
 In **Site settings > License & credentials**:
 
-- **License number** and **licensee name**: shown in the footer of every page as soon as they're saved. Illinois law requires the roofing license number on advertising.
+- **Roofing license number** and **registered licensee name**: leave them empty until the official license is issued. Once the number is saved, every page footer, the About page and the roofing ad pages show "Illinois roofing contractor: [licensee] | License No. [number]". Nothing shows while the number is empty. Illinois law requires the roofing license number on advertising.
 - **Insurance**, **certifications**, **manufacturers** and **warranty**: only enter what you have in writing. Each one appears on the site once it's filled in.
 
 ## Team members

@@ -230,3 +230,22 @@ Commit `577b407` on `redesign-v2` (local; push pending). Backup before deploy: `
 | Interior | Trim & Finish Carpentry | `trimCarpentry` → trim install | stock (new) |
 | About | Hero | `about` → sage siding in progress | real |
 | Contact | Hero | `contact` → tan garage siding | real |
+
+## Final revisions deployed (19 Dec 2026)
+
+Commits `fd33942`, `c54e4e5`, `58e1afc`; deployed to production after the backup `alderline-backups/prod-before-deploy-2026-12-19.dump`. The build log matched the rehearsal exactly.
+
+**Live checks:**
+- 4 forms (Contact and 3 ad pages): saved in Leads; alert and confirmation emails delivered; test leads deleted.
+- Redirects, robots, sitemap, noindex and canonical URLs pass. No old wording and no photo repeats on any page.
+- `call_click` and `generate_lead` were verified in a browser with a dummy GA ID: `generate_lead` fires only after a successful request.
+- Rate limit (5 per 10 minutes) and the minimum-fill-time spam check behave correctly.
+
+**Open (client):**
+- **GA4 and Search Console:** the IDs in Vercel are empty.
+- **Meta Pixel:** no ID set.
+- **Admin:** production has NO admin users (`/api/users/init` gives `initialized: false`), so the create-first-user screen is open. Malik chose to leave it until Kevin sends his admin email.
+
+**Reports:**
+- `docs/technical-confirmation-2026-12-18.md` and its PDF.
+- Editing guide updated, with its PDF.
