@@ -114,6 +114,13 @@ export const imagesDefaults: Record<ImageKey, ImageAsset> = {
     height: 1600,
     placeholder: true,
   },
+  gutterGuard: {
+    src: "/images/photos/perforated-gutter-guard-leaves-shingle-roof.jpg",
+    alt: "Perforated metal gutter guard panels on an aluminum gutter at the edge of an asphalt shingle roof, with dry leaves resting on the guard",
+    width: 1280,
+    height: 960,
+    placeholder: true,
+  },
   storm: {
     src: "/images/photos/storm-clouds-over-house.jpg",
     alt: "Dark storm clouds moving over a white house on open ground",

@@ -46,6 +46,7 @@ export type ImageKey =
   | "sidingInstall"
   | "sidingRepair"
   | "projectsHero"
+  | "gutterGuard"
   | "roofRepairWork"
   | "guttersHero"
   | "gutterSeamless"

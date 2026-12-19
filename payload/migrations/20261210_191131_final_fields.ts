@@ -9,6 +9,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   ALTER TABLE "photo_library" ADD COLUMN "siding_install_id" integer;
   ALTER TABLE "photo_library" ADD COLUMN "siding_repair_id" integer;
   ALTER TABLE "photo_library" ADD COLUMN "projects_hero_id" integer;
+  ALTER TABLE "photo_library" ADD COLUMN "gutter_guard_id" integer;
   ALTER TABLE "photo_library" ADD COLUMN "roof_repair_work_id" integer;
   ALTER TABLE "photo_library" ADD COLUMN "gutters_hero_id" integer;
   ALTER TABLE "photo_library" ADD COLUMN "gutter_seamless_id" integer;
@@ -26,6 +27,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   ALTER TABLE "photo_library" ADD CONSTRAINT "photo_library_siding_install_id_media_id_fk" FOREIGN KEY ("siding_install_id") REFERENCES "public"."media"("id") ON DELETE set null ON UPDATE no action;
   ALTER TABLE "photo_library" ADD CONSTRAINT "photo_library_siding_repair_id_media_id_fk" FOREIGN KEY ("siding_repair_id") REFERENCES "public"."media"("id") ON DELETE set null ON UPDATE no action;
   ALTER TABLE "photo_library" ADD CONSTRAINT "photo_library_projects_hero_id_media_id_fk" FOREIGN KEY ("projects_hero_id") REFERENCES "public"."media"("id") ON DELETE set null ON UPDATE no action;
+  ALTER TABLE "photo_library" ADD CONSTRAINT "photo_library_gutter_guard_id_media_id_fk" FOREIGN KEY ("gutter_guard_id") REFERENCES "public"."media"("id") ON DELETE set null ON UPDATE no action;
   ALTER TABLE "photo_library" ADD CONSTRAINT "photo_library_roof_repair_work_id_media_id_fk" FOREIGN KEY ("roof_repair_work_id") REFERENCES "public"."media"("id") ON DELETE set null ON UPDATE no action;
   ALTER TABLE "photo_library" ADD CONSTRAINT "photo_library_gutters_hero_id_media_id_fk" FOREIGN KEY ("gutters_hero_id") REFERENCES "public"."media"("id") ON DELETE set null ON UPDATE no action;
   ALTER TABLE "photo_library" ADD CONSTRAINT "photo_library_gutter_seamless_id_media_id_fk" FOREIGN KEY ("gutter_seamless_id") REFERENCES "public"."media"("id") ON DELETE set null ON UPDATE no action;
@@ -42,6 +44,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   CREATE INDEX "photo_library_siding_install_idx" ON "photo_library" USING btree ("siding_install_id");
   CREATE INDEX "photo_library_siding_repair_idx" ON "photo_library" USING btree ("siding_repair_id");
   CREATE INDEX "photo_library_projects_hero_idx" ON "photo_library" USING btree ("projects_hero_id");
+  CREATE INDEX "photo_library_gutter_guard_idx" ON "photo_library" USING btree ("gutter_guard_id");
   CREATE INDEX "photo_library_roof_repair_work_idx" ON "photo_library" USING btree ("roof_repair_work_id");
   CREATE INDEX "photo_library_gutters_hero_idx" ON "photo_library" USING btree ("gutters_hero_id");
   CREATE INDEX "photo_library_gutter_seamless_idx" ON "photo_library" USING btree ("gutter_seamless_id");
@@ -67,6 +70,8 @@ export async function down({ db, payload, req }: MigrateDownArgs): Promise<void>
   ALTER TABLE "photo_library" DROP CONSTRAINT "photo_library_siding_repair_id_media_id_fk";
   
   ALTER TABLE "photo_library" DROP CONSTRAINT "photo_library_projects_hero_id_media_id_fk";
+  
+  ALTER TABLE "photo_library" DROP CONSTRAINT "photo_library_gutter_guard_id_media_id_fk";
   
   ALTER TABLE "photo_library" DROP CONSTRAINT "photo_library_roof_repair_work_id_media_id_fk";
   
@@ -94,6 +99,7 @@ export async function down({ db, payload, req }: MigrateDownArgs): Promise<void>
   DROP INDEX "photo_library_siding_install_idx";
   DROP INDEX "photo_library_siding_repair_idx";
   DROP INDEX "photo_library_projects_hero_idx";
+  DROP INDEX "photo_library_gutter_guard_idx";
   DROP INDEX "photo_library_roof_repair_work_idx";
   DROP INDEX "photo_library_gutters_hero_idx";
   DROP INDEX "photo_library_gutter_seamless_idx";
@@ -111,6 +117,7 @@ export async function down({ db, payload, req }: MigrateDownArgs): Promise<void>
   ALTER TABLE "photo_library" DROP COLUMN "siding_install_id";
   ALTER TABLE "photo_library" DROP COLUMN "siding_repair_id";
   ALTER TABLE "photo_library" DROP COLUMN "projects_hero_id";
+  ALTER TABLE "photo_library" DROP COLUMN "gutter_guard_id";
   ALTER TABLE "photo_library" DROP COLUMN "roof_repair_work_id";
   ALTER TABLE "photo_library" DROP COLUMN "gutters_hero_id";
   ALTER TABLE "photo_library" DROP COLUMN "gutter_seamless_id";

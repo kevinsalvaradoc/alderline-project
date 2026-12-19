@@ -2019,6 +2019,7 @@ export interface PhotoLibrary {
   sidingInstall?: (number | null) | Media;
   sidingRepair?: (number | null) | Media;
   projectsHero?: (number | null) | Media;
+  gutterGuard?: (number | null) | Media;
   roofRepairWork?: (number | null) | Media;
   guttersHero?: (number | null) | Media;
   gutterSeamless?: (number | null) | Media;
@@ -2555,6 +2556,7 @@ export interface PhotoLibrarySelect<T extends boolean = true> {
   sidingInstall?: T;
   sidingRepair?: T;
   projectsHero?: T;
+  gutterGuard?: T;
   roofRepairWork?: T;
   guttersHero?: T;
   gutterSeamless?: T;

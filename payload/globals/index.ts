@@ -168,6 +168,7 @@ export const PHOTO_SLOTS: { key: string; label: string }[] = [
   { key: "sidingInstall", label: "Siding: installation section" },
   { key: "sidingRepair", label: "Siding: repairs section" },
   { key: "projectsHero", label: "Projects page hero" },
+  { key: "gutterGuard", label: "Gutters: gutter guards section" },
   { key: "roofRepairWork", label: "Roofing: roof repairs section" },
   { key: "guttersHero", label: "Gutters hero" },
   { key: "gutterSeamless", label: "Gutters: installation section" },

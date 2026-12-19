@@ -4,7 +4,7 @@
 
 Alderline's own project photos (client, Nov 2026) are in `public/images/work/` and registered in `lib/content/photos.ts`. They were resized to at most 2400px and stripped of all EXIF/GPS metadata. The originals and the videos are not in the repo.
 
-Images are from Unsplash under the [Unsplash License](https://unsplash.com/license) or from Pexels under the [Pexels License](https://www.pexels.com/license/) (marked per row): both free for commercial use with no attribution required (credited here as a courtesy). Each was checked as a free photo, not Unsplash+. Downloaded at 2400px wide (q80 JPEG); `next/image` serves resized AVIF/WebP.
+Images are from Unsplash under the [Unsplash License](https://unsplash.com/license), from Pexels under the [Pexels License](https://www.pexels.com/license/) or from Pixabay under the [Pixabay Content License](https://pixabay.com/service/license-summary/) (marked per row): all free for commercial use with no attribution required (credited here as a courtesy). Each was checked as a free photo, not Unsplash+. Downloaded at 2400px wide (q80 JPEG); `next/image` serves resized AVIF/WebP.
 
 | File | Source page | Photographer |
 |---|---|---|
@@ -29,3 +29,4 @@ Images are from Unsplash under the [Unsplash License](https://unsplash.com/licen
 | paint-roller-fresh-white-wall.jpg | https://unsplash.com/photos/rMVjOX8nm2U | Andrew Itaga |
 | white-crown-molding-ceiling-detail.jpg | https://unsplash.com/photos/k4Cc8ORw8_w | Kelsey Weinkauf |
 | measuring-marking-vinyl-plank-flooring.jpg | https://www.pexels.com/photo/person-holding-pencil-1388944/ | ClickerHappy (Pexels License) |
+| perforated-gutter-guard-leaves-shingle-roof.jpg | https://pixabay.com/photos/gutter-guard-ipswich-2434467/ | 123switch (Pixabay Content License) |

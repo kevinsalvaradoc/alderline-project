@@ -238,6 +238,7 @@ export const servicePagesDefaults: ServicePage[] = [
         heading: "Gutter Guards",
         body: ["Help reduce debris buildup; maintenance may still be needed."],
         points: [{ title: "Less debris in the gutters", text: "Fewer clogs from leaves and seed pods." }],
+        image: "gutterGuard",
       },
       {
         anchor: "fascia",

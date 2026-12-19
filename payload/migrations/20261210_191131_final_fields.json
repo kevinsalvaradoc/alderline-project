@@ -8182,6 +8182,12 @@
           "primaryKey": false,
           "notNull": false
         },
+        "gutter_guard_id": {
+          "name": "gutter_guard_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
         "roof_repair_work_id": {
           "name": "roof_repair_work_id",
           "type": "integer",
@@ -8666,6 +8672,21 @@
           "columns": [
             {
               "expression": "projects_hero_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "photo_library_gutter_guard_idx": {
+          "name": "photo_library_gutter_guard_idx",
+          "columns": [
+            {
+              "expression": "gutter_guard_id",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -9185,6 +9206,19 @@
           "tableTo": "media",
           "columnsFrom": [
             "projects_hero_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "photo_library_gutter_guard_id_media_id_fk": {
+          "name": "photo_library_gutter_guard_id_media_id_fk",
+          "tableFrom": "photo_library",
+          "tableTo": "media",
+          "columnsFrom": [
+            "gutter_guard_id"
           ],
           "columnsTo": [
             "id"
@@ -11848,6 +11882,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "b6406fcf-62d6-4b21-8287-ac7be49bf39c",
+  "id": "fc663eb9-7c92-40ff-a06c-4117c7ca10d0",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }
