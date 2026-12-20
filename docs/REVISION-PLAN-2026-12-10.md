@@ -249,3 +249,13 @@ Commits `fd33942`, `c54e4e5`, `58e1afc`; deployed to production after the backup
 **Reports:**
 - `docs/technical-confirmation-2026-12-18.md` and its PDF.
 - Editing guide updated, with its PDF.
+
+## Incident fixed (20 Dec 2026): new photos missing from Blob storage
+
+**Problem:** after the 19 Dec deploy, the live mobile check found that 9 of the 11 photos the `final_photos` migration uploaded during the Vercel build returned 404. Their media records (ids 33 to 41) had correct URLs, but the files were never written to Blob.
+
+**Cause:** `toCms` resolves fields with `Promise.all`, so the migration uploaded several files in parallel during the build. Only the first upload of each burst (roofer, drywall) landed.
+
+**Fix:** uploaded the 9 files from `public/images/photos/` to Blob one at a time, under the exact stored file names (no database or code change). Then verified all images on /siding, /gutters and /interior-restoration (direct and `/_next/image`) return 200 and render on mobile.
+
+**Rule for future migrations:** upload media one at a time (resolve photos before `toCms`, or never upload inside a resolver), then HEAD-check every new Blob URL after the deploy.
