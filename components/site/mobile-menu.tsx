@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useEffect, useState, useSyncExternalStore } from "react"
+import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { createPortal } from "react-dom"
 import { Phone } from "@phosphor-icons/react"
 
@@ -16,6 +16,7 @@ export function MobileMenu() {
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
   const [lastPath, setLastPath] = useState(pathname)
+  const toggleRef = useRef<HTMLButtonElement>(null)
 
   // Close the sheet after navigating
   if (pathname !== lastPath) {
@@ -40,7 +41,24 @@ export function MobileMenu() {
     document.body.style.overflow = "hidden"
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false)
     document.addEventListener("keydown", onKey)
+    // Keep keyboard focus inside the open menu: the page behind it is inert,
+    // so Tab moves between the header controls and the menu links only
+    const behind = Array.from(
+      document.querySelectorAll<HTMLElement>("main, footer, .mobile-cta-bar, [data-skip-link]")
+    ).filter((el) => !el.inert)
+    behind.forEach((el) => (el.inert = true))
+    const toggle = toggleRef.current
+    const focusFirst = window.setTimeout(() => {
+      document.querySelector<HTMLElement>("#mobile-menu a[href]")?.focus({ preventScroll: true })
+    }, 50)
     return () => {
+      window.clearTimeout(focusFirst)
+      behind.forEach((el) => (el.inert = false))
+      const menu = document.getElementById("mobile-menu")
+      // Back to the menu button, unless the visitor followed a link
+      if (menu?.contains(document.activeElement) || document.activeElement === document.body) {
+        toggle?.focus({ preventScroll: true })
+      }
       delete root.dataset.menu
       window.dispatchEvent(new CustomEvent("alderline:menu", { detail: false }))
       window.__lenis?.start()
@@ -67,6 +85,7 @@ export function MobileMenu() {
         <span className="sr-only">Call {site.phone.display}</span>
       </a>
       <button
+        ref={toggleRef}
         type="button"
         aria-expanded={open}
         aria-controls="mobile-menu"
@@ -182,7 +201,7 @@ export function MobileMenu() {
                   className="mt-8 text-sm text-on-night-2"
                   style={{ "--i": 7 } as React.CSSProperties}
                 >
-                  {site.baseLocation} ·{" "}
+                  <span className="block">{site.baseLocation}</span>
                   <a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center underline">
                     {site.email}
                   </a>

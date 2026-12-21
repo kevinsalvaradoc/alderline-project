@@ -81,7 +81,7 @@ export const siteFields: Field[] = [
         description:
           "Only enter what is verified in writing. Illinois law (225 ILCS 335/5) requires the roofing license number on advertising.",
         fields: [
-          text("licenseNumber", { ...nullable, label: "Roofing license number", admin: { description: 'Leave empty until the official license is issued. Once set, every page footer, the About page and the roofing ad pages show "Illinois roofing contractor: [licensee] | License No. [number]".' } }),
+          text("licenseNumber", { ...nullable, label: "Roofing license number", admin: { description: 'Leave empty until the official license is issued. Once set, every page footer, the About page and the roofing ad pages show "Illinois roofing contractor: [licensee] | License No. [number]". It also switches on the roofing offers: the roofing page\'s "Request a Free Estimate" buttons and the /estimate/roofing ad page (while empty they read "Ask About Roofing" and the ad page redirects to /roofing). Consider updating the Roofing page SEO title at the same time.' } }),
           text("licenseeName", { ...nullable, label: "Registered licensee name", admin: { description: "Exactly as on the license. Shown with the license number; never shown on its own." } }),
           area("warrantyText", { ...nullable, admin: { description: "Shows on About and the roof replacement page once set." } }),
           group("credentials", [
@@ -114,7 +114,7 @@ export const siteFields: Field[] = [
             select("icon", ["craft", "talk", "doc", "shield", "pin", "building"], { required: true }),
             text("label", { required: true }),
           ], { admin: { description: "Short statements under the home hero. Never claim what isn't true yet." } }),
-          points("projectProcess", { label: "How a project runs" }),
+          points("projectProcess", { label: "How It Works steps (homepage)" }),
           points("values", { label: "The Alderline Standard" }),
           array("coreServices", [
             // "id" is reserved for Payload's row id
@@ -235,12 +235,12 @@ export const homeFields: Field[] = [
     text("image", { admin: { description: 'Photo slot name, e.g. "roofRepair" (Photo library).' } }),
   ], { label: "Interior Restoration band" }),
   sectionHead("standard", [points("points")], "The Alderline difference"),
-  sectionHead("process"),
+  sectionHead("process", [], "How it works (the steps are in Site settings > How It Works steps)"),
   group("craft", [text("eyebrow"), text("heading"), area("text"), points("points")], { label: "In the details" }),
   sectionHead("projects"),
   group("reviews", [text("eyebrow"), text("heading"), area("lead")], { label: "Customer reviews" }),
   sectionHead("areas", [text("languages")]),
-  faqs("faqs", { label: "FAQs (up to three)", maxRows: 3 }),
+  faqs("faqs", { label: "FAQs (up to five)", maxRows: 5 }),
   sectionHead("resources"),
   group("cta", [text("heading"), area("text")], { label: "Closing call to action" }),
 ]

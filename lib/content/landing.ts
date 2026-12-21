@@ -34,13 +34,13 @@ export type LandingPage = {
 }
 
 const trustPoints = [
-  "Our installation crews include tradespeople with 20+ years of industry experience.",
+  "Experienced installation crews",
   "Written estimates",
   "English & Spanish",
 ]
 const form = {
   heading: "Request a Free Estimate",
-  text: "Tell us about the property and how to reach you. We’ll contact you to discuss your project.",
+  text: "Tell us about the property and how to reach you. We'll contact you to discuss your project.",
 }
 const closing = {
   heading: "Planning an exterior project?",
@@ -67,7 +67,7 @@ export const landingPagesDefaults: LandingPage[] = [
       points: trustPoints,
     },
     form,
-    faqCount: 4,
+    faqCount: 5,
     closing,
   },
   {
@@ -104,12 +104,12 @@ export const landingPagesDefaults: LandingPage[] = [
       eyebrow: "Gutters in Chicago & suburbs",
       lines: ["Better Drainage Starts", "with the Right Gutters."],
       intro:
-        "Replace aging gutters and downspouts with a layout suited to your property. Request an estimate from our local team.",
+        "Replace aging gutters and downspouts with a layout suited to your property. Request a free estimate from our local team.",
       image: "gutters",
       points: trustPoints,
     },
     form,
-    faqCount: 4,
+    faqCount: 6,
     closing,
   },
 ]

@@ -20,6 +20,7 @@ import * as migration_20261213_155100_roofing_v3 from './20261213_155100_roofing
 import * as migration_20261216_100000_services_v3 from './20261216_100000_services_v3';
 import * as migration_20261218_120100_final_wording from './20261218_120100_final_wording';
 import * as migration_20261218_120200_final_photos from './20261218_120200_final_photos';
+import * as migration_20261220_120000_dec20_revisions from './20261220_120000_dec20_revisions';
 
 export const migrations = [
   {
@@ -131,5 +132,10 @@ export const migrations = [
     up: migration_20261218_120200_final_photos.up,
     down: migration_20261218_120200_final_photos.down,
     name: '20261218_120200_final_photos',
+  },
+  {
+    up: migration_20261220_120000_dec20_revisions.up,
+    down: migration_20261220_120000_dec20_revisions.down,
+    name: '20261220_120000_dec20_revisions',
   },
 ];

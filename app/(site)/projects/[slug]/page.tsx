@@ -4,7 +4,7 @@ import { notFound } from "next/navigation"
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr"
 
 import { getProject, projects } from "@/lib/content/projects"
-import { coreServices } from "@/lib/content/site"
+import { coreServices, offerService } from "@/lib/content/site"
 import { pageMetadata } from "@/lib/seo"
 import { projectSchema } from "@/lib/schema"
 import { BeforeAfterSlider } from "@/components/site/before-after"
@@ -169,7 +169,7 @@ export default async function ProjectPage({
         </div>
       </section>
 
-      <CtaBand position="project_final" service={p.service} />
+      <CtaBand position="project_final" service={offerService(p.service)} />
       <JsonLd data={projectSchema(p)} />
     </>
   )

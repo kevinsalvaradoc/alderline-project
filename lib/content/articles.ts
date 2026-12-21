@@ -106,7 +106,7 @@ export const articlesDefaults: Article[] = [
     related: [
       { name: "Roof replacement", href: "/roofing#shingle-roofing" },
       { name: "Roof repair", href: "/roofing#roof-repairs" },
-      { name: "Request an estimate", href: "/contact#estimate" },
+      { name: "Request a Free Estimate", href: "/contact#estimate" },
     ],
   },
   {

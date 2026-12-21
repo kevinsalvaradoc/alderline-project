@@ -1,10 +1,11 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, ArrowUpRight, Check } from "@phosphor-icons/react/dist/ssr"
+import { ArrowRight, ArrowUpRight, Check, ClipboardText, HouseLine, MagnifyingGlass } from "@phosphor-icons/react/dist/ssr"
 
 import { cn } from "@/lib/utils"
 import { serviceMenu } from "@/lib/nav"
 import { imageOf, images } from "@/lib/content/images"
+import { offerService } from "@/lib/content/site"
 import { projectsByService } from "@/lib/content/projects"
 import { towns } from "@/lib/content/towns"
 import type { ServicePage } from "@/lib/content/types"
@@ -50,7 +51,7 @@ export function ServiceView({ page }: { page: ServicePage }) {
         intro={page.hero.intro}
         image={page.hero.image}
         position={page.serviceId}
-        service={page.serviceId}
+        service={offerService(page.serviceId)}
       />
 
       {/* Scope and benefits */}
@@ -118,7 +119,7 @@ export function ServiceView({ page }: { page: ServicePage }) {
         ]}
       />
 
-      <CtaBand position={`${page.serviceId}_final`} title={page.cta?.title} text={page.cta?.text} service={page.serviceId} />
+      <CtaBand position={`${page.serviceId}_final`} title={page.cta?.title} text={page.cta?.text} service={offerService(page.serviceId)} />
       <JsonLd data={serviceSchema({ name: page.name, description: page.seo.description, path: `/${page.path}` })} />
     </>
   )
@@ -131,8 +132,13 @@ export function ServiceView({ page }: { page: ServicePage }) {
  * content section (photo, copy, checklist, estimate button that pre-selects
  * the service and roof type) → genuine projects → FAQs → final CTA.
  */
+const PROCESS_ICONS = [MagnifyingGlass, ClipboardText, HouseLine]
+
 function ServiceShowcase({ page }: { page: ServicePage }) {
   const sections = page.sections.filter((x) => x.anchor)
+  // Roofing offers stay off until the roofing license number is set (Site settings)
+  const service = offerService(page.serviceId)
+  const offersOff = service !== page.serviceId
   const evidence = projectsByService(page.serviceId).slice(0, 3)
   // An unknown photo slot falls back to the site hero rather than breaking the page
   const hero = imageOf(page.hero.image) ?? images.hero
@@ -145,7 +151,7 @@ function ServiceShowcase({ page }: { page: ServicePage }) {
         intro={page.hero.intro}
         image={hero}
         position={page.serviceId}
-        service={page.serviceId}
+        service={service}
       />
 
       <section aria-label="Why property owners choose Alderline" className="border-b border-line bg-surface">
@@ -154,10 +160,10 @@ function ServiceShowcase({ page }: { page: ServicePage }) {
 
       {/* In-page links */}
       <nav aria-label={`${page.name} services on this page`} className="border-b border-line bg-surface">
-        <ul className="shell flex flex-wrap items-center justify-center gap-x-2 gap-y-1 py-3 md:gap-x-4 md:py-4">
-          {sections.map((x, i) => (
-            <li key={x.anchor} className="flex items-center gap-2 md:gap-4">
-              {i > 0 ? <span aria-hidden className="h-4 w-px bg-line-strong" /> : null}
+        {/* No divider rules: when the list wraps they would start a line */}
+        <ul className="shell flex flex-wrap items-center justify-center gap-x-5 py-3 md:gap-x-8 md:py-4">
+          {sections.map((x) => (
+            <li key={x.anchor}>
               <a
                 href={`#${x.anchor}`}
                 className="inline-flex min-h-11 items-center px-1 text-[15px] font-semibold text-action underline-offset-4 hover:underline md:text-[17px]"
@@ -177,7 +183,7 @@ function ServiceShowcase({ page }: { page: ServicePage }) {
             key={x.anchor}
             id={x.anchor}
             aria-labelledby={`${x.anchor}-heading`}
-            className={cn("scroll-mt-24 border-b border-line", flip ? "bg-ground" : "bg-surface")}
+            className={cn("border-b border-line", flip ? "bg-ground" : "bg-surface")}
           >
             <div className={cn("shell grid items-center gap-8 py-14 md:py-20", img && "lg:grid-cols-2 lg:gap-16")}>
               {img ? (
@@ -208,17 +214,46 @@ function ServiceShowcase({ page }: { page: ServicePage }) {
                 ) : null}
                 <EstimateLink
                   position={`${page.serviceId}_${x.anchor}`}
-                  service={page.serviceId}
-                  roofType={x.roofType}
+                  service={service}
+                  roofType={offersOff ? undefined : x.roofType}
                   className="mt-8"
                 >
-                  Request a Free Estimate
+                  {offersOff ? "Ask About Roofing" : "Request a Free Estimate"}
                 </EstimateLink>
               </div>
             </div>
           </section>
         )
       })}
+
+      {/* Step-by-step process, shown only when the page has a process heading
+          (Interior Restoration: "Our Restoration Process."). Older process steps
+          left on other pages stay hidden, as before. */}
+      {page.processHeading?.title && page.process?.length ? (
+        <section aria-labelledby="service-process-heading" className="border-b border-line bg-surface">
+          <div className="shell py-14 md:py-20">
+            <h2 id="service-process-heading" className="border-l-4 border-action pl-4 font-display text-[1.9rem] leading-[1.1] text-ink md:text-[2.5rem]">
+              {page.processHeading.title}
+            </h2>
+            {page.processHeading?.lead ? <p className="mt-4 max-w-[58ch] text-lg leading-relaxed text-ink-2">{page.processHeading.lead}</p> : null}
+            <ol className="mt-8 grid gap-4 md:mt-10 md:grid-cols-3 lg:gap-6">
+              {page.process.map((step, i) => {
+                const Icon = PROCESS_ICONS[i % PROCESS_ICONS.length]
+                return (
+                  <li key={step.title} className="flex flex-col gap-4 rounded-xs border border-line bg-ground p-6 md:p-8">
+                    <span className="flex items-center justify-between gap-4">
+                      <span className="eyebrow text-brand-ink">{String(i + 1).padStart(2, "0")}</span>
+                      <Icon aria-hidden weight="regular" className="size-8 text-action" />
+                    </span>
+                    <h3 className="font-display text-[1.5rem] leading-tight text-ink">{step.title}</h3>
+                    <p className="text-[15px] leading-relaxed text-ink-2">{step.text}</p>
+                  </li>
+                )
+              })}
+            </ol>
+          </div>
+        </section>
+      ) : null}
 
       {/* Genuine projects only; hidden when there are none */}
       {evidence.length ? (
@@ -235,7 +270,7 @@ function ServiceShowcase({ page }: { page: ServicePage }) {
 
       {page.faqs.length ? <FaqList faqs={page.faqs} title={page.faqTitle} /> : null}
 
-      <CtaBand position={`${page.serviceId}_final`} title={page.cta?.title} text={page.cta?.text} service={page.serviceId} />
+      <CtaBand position={`${page.serviceId}_final`} title={page.cta?.title} text={page.cta?.text} service={service} />
       <JsonLd data={serviceSchema({ name: page.name, description: page.seo.description, path: `/${page.path}` })} />
     </>
   )

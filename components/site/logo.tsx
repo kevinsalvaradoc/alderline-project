@@ -46,8 +46,9 @@ export function Logo({
         <Image
           src={logo}
           alt=""
-          // The header shows this one only after scrolling: never a first-paint asset
-          loading={priority && variant !== "header" ? "eager" : undefined}
+          // The header is always white (brief v2): this is its first-paint logo
+          loading={priority ? "eager" : undefined}
+          fetchPriority={priority ? "high" : undefined}
           sizes="120px"
           className={cn("h-full w-auto", standardClass)}
         />
@@ -55,8 +56,9 @@ export function Logo({
       <Image
         src={logoReverse}
         alt=""
-        loading={priority ? "eager" : undefined}
-        fetchPriority={priority ? "high" : undefined}
+        // In the header this one shows only while the mobile menu is open
+        loading={priority && variant !== "header" ? "eager" : undefined}
+        fetchPriority={priority && variant !== "header" ? "high" : undefined}
         sizes="120px"
         className={cn("h-full w-auto", reverseClass)}
       />

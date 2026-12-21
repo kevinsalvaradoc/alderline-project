@@ -36,9 +36,13 @@ export const siteDefaults = {
   warrantyText: null as string | null,
   mission:
     "An exterior company property owners can rely on: straight answers, honest recommendations and work done right, from the first inspection to the final walkthrough.",
-  social: [] as { label: string; href: string }[],
+  social: [
+    { label: "Google", href: "https://maps.app.goo.gl/qVuxHhPoqB4mgv1Q6" },
+    { label: "Facebook", href: "https://www.facebook.com/AlderlineExteriors/" },
+    { label: "Instagram", href: "https://www.instagram.com/alderlineexteriors" },
+  ] as { label: string; href: string }[],
   /** Google Business Profile reviews page. Shows "Read Google Reviews" once set. */
-  googleReviewUrl: null as string | null,
+  googleReviewUrl: "https://maps.app.goo.gl/qVuxHhPoqB4mgv1Q6" as string | null,
   /** Google's "write a review" link for the profile. Shows "Leave a Review" once set. */
   googleWriteReviewUrl: null as string | null,
   /**
@@ -63,16 +67,16 @@ export const siteDefaults = {
   trustPoints: [
       // Brief v3 trust strip. Licensing and insurance go in the footer and
       // About page only, once verified.
-      { icon: "craft", label: "Installation crews with 20+ years of experience" },
-      { icon: "shield", label: "Written workmanship warranty" },
-      { icon: "pin", label: "Locally owned" },
+      { icon: "craft", label: "Experienced Installation Crews" },
+      { icon: "shield", label: "Written Workmanship Warranty" },
+      { icon: "pin", label: "Locally Owned & Operated" },
     ] as { icon: TrustIcon; label: string }[],
   /** How every project runs, from first call to final walkthrough (brief 5) */
   projectProcess: [
-    // Brief v2: "Getting started is simple."
-    { title: "Request an estimate", text: "Tell us what you need." },
-    { title: "Review your options", text: "We assess the property and provide a written proposal." },
-    { title: "Schedule the work", text: "Once approved, we agree on timing and complete the project." },
+    // Kevin, 20 Dec 2026: homepage "How It Works"
+    { title: "Request an Estimate", text: "Tell us about your project and schedule a property assessment." },
+    { title: "Review Your Options", text: "Receive clear recommendations, a written estimate and answers to your questions." },
+    { title: "Enjoy the Results", text: "Our team completes the agreed work and reviews the finished project with you." },
   ] as Point[],
   /** The client's brand values (brief 12.5), shown as The Alderline Standard */
   values: [
@@ -156,6 +160,23 @@ export function licenseLine(): string | null {
   const name = data.licenseeName?.trim()
   if (!number) return null
   return `Illinois roofing contractor${name ? `: ${name}` : ""} | License No. ${number}`
+}
+
+/**
+ * Roofing offers switch (Kevin, 20 Dec 2026: "keep regulated roofing offers
+ * and solicitations unpublished" until the Illinois roofing license is
+ * issued). Off while the license number is empty: the roofing page stays up
+ * as information, its buttons read "Ask About Roofing" without pre-selecting
+ * roofing, and the /estimate/roofing ad page redirects to /roofing. Entering
+ * the number in Site settings switches all of it on at the next rebuild.
+ */
+export function roofingOffersLive(): boolean {
+  return Boolean(data.licenseNumber?.trim())
+}
+
+/** The service an estimate button may pre-select: never roofing while roofing offers are off */
+export function offerService<T extends ServiceId | undefined>(service: T): T | undefined {
+  return service === "roofing" && !roofingOffersLive() ? undefined : service
 }
 
 export const projectProcess = data.projectProcess

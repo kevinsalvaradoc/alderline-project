@@ -14,50 +14,31 @@ type Stop = {
 
 /*
  * Schematic, not to scale: transit-map grammar (45 and 90 degree segments)
- * over the real relative positions of each town.
+ * over the real relative positions of all ten service-area cities. Four
+ * lines leave the home base: northwest (Norridge to Arlington Heights),
+ * north (Niles, Glenview), northeast (Skokie) and west (Elmhurst).
  */
 const stops: Stop[] = [
-  {
-    slug: "chicago-il",
-    name: "Chicago",
-    note: "Northwest side · home base",
-    x: 600,
-    y: 330,
-    label: { dx: 0, dy: 50, anchor: "middle" },
-  },
-  {
-    slug: "norridge-il",
-    name: "Norridge",
-    note: "IL 60706",
-    x: 400,
-    y: 330,
-    label: { dx: 0, dy: 50, anchor: "middle" },
-  },
-  {
-    slug: "park-ridge-il",
-    name: "Park Ridge",
-    note: "IL 60068",
-    x: 320,
-    y: 190,
-    label: { dx: 26, dy: 6, anchor: "start" },
-  },
-  {
-    slug: "des-plaines-il",
-    name: "Des Plaines",
-    note: "IL 60016 · 60018",
-    x: 220,
-    y: 90,
-    label: { dx: -26, dy: 6, anchor: "end" },
-  },
-  {
-    slug: "skokie-il",
-    name: "Skokie",
-    note: "IL 60076 · 60077",
-    x: 520,
-    y: 110,
-    label: { dx: -26, dy: 6, anchor: "end" },
-  },
+  { slug: "chicago-il", name: "Chicago", note: "Northwest side · home base", x: 600, y: 350, label: { dx: 0, dy: 50, anchor: "middle" } },
+  { slug: "norridge-il", name: "Norridge", note: "IL 60706", x: 470, y: 350, label: { dx: 16, dy: -34, anchor: "start" } },
+  { slug: "park-ridge-il", name: "Park Ridge", note: "IL 60068", x: 390, y: 270, label: { dx: -22, dy: 6, anchor: "end" } },
+  { slug: "des-plaines-il", name: "Des Plaines", note: "IL 60016 · 60018", x: 310, y: 190, label: { dx: -22, dy: 6, anchor: "end" } },
+  { slug: "mount-prospect-il", name: "Mount Prospect", note: "IL 60056", x: 230, y: 110, label: { dx: 0, dy: -40, anchor: "middle" } },
+  { slug: "arlington-heights-il", name: "Arlington Heights", note: "IL 60004 · 60005", x: 116, y: 110, label: { dx: 0, dy: 40, anchor: "middle" } },
+  { slug: "niles-il", name: "Niles", note: "IL 60714", x: 560, y: 210, label: { dx: -22, dy: 6, anchor: "end" } },
+  { slug: "glenview-il", name: "Glenview", note: "IL 60025 · 60026", x: 560, y: 110, label: { dx: -22, dy: 6, anchor: "end" } },
+  { slug: "skokie-il", name: "Skokie", note: "IL 60076 · 60077", x: 650, y: 170, label: { dx: 0, dy: -40, anchor: "middle" } },
+  { slug: "elmhurst-il", name: "Elmhurst", note: "IL 60126", x: 230, y: 400, label: { dx: -22, dy: 6, anchor: "end" } },
 ]
+
+/** The lines, as corner points from the home base outward */
+const lines: { points: [number, number][]; dashed?: boolean }[] = [
+  { points: [[600, 350], [470, 350], [230, 110], [116, 110]] },
+  { points: [[600, 350], [600, 250], [560, 210], [560, 110]] },
+  { points: [[600, 350], [650, 300], [650, 170]] },
+  { points: [[470, 350], [420, 400], [230, 400]], dashed: true },
+]
+const linePath = (pts: [number, number][]) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join(" ")
 
 /**
  * Service-area plan, drawn for night bands: fine brand routes from the home
@@ -70,9 +51,9 @@ export function AreaMap({ current }: { current?: TownSlug }) {
       {/* Desktop and tablet: schematic plan */}
       <div className="relative hidden overflow-hidden rounded-xs border border-night-line bg-night-2/60 md:block">
         <svg
-          viewBox="0 0 800 420"
+          viewBox="0 0 800 440"
           role="group"
-          aria-label="Service area map: Chicago's northwest side, Norridge, Park Ridge, Des Plaines and Skokie"
+          aria-label={`Service area map: ${stops.map((s) => s.name).join(", ")}`}
           className="block h-auto w-full"
           style={{ fontFamily: "var(--font-satoshi)" }}
         >
@@ -86,43 +67,44 @@ export function AreaMap({ current }: { current?: TownSlug }) {
               <circle cx="1" cy="1" r="1" className="fill-night-line" />
             </pattern>
           </defs>
-          <rect width="800" height="420" fill="url(#plan-grid)" />
+          <rect width="800" height="440" fill="url(#plan-grid)" />
           {/* Lake Michigan as a geographic anchor */}
           <path
-            d="M800 0 H736 C720 120 744 260 712 420 H800 Z"
+            d="M800 0 H736 C720 120 744 270 712 440 H800 Z"
             className="fill-night-line/40"
           />
           <text
+            x="700"
+            y="40"
+            textAnchor="end"
+            className="fill-on-night-2 text-[14px] font-semibold tracking-[0.18em] uppercase"
+          >
+            Schematic, not to scale
+          </text>
+          <text
             x="772"
-            y="210"
-            transform="rotate(90 772 210)"
+            y="220"
+            transform="rotate(90 772 220)"
             textAnchor="middle"
             className="fill-on-night-2 text-[11px] tracking-[0.24em] uppercase"
           >
             Lake Michigan
           </text>
 
-          <path
-            data-map-path
-            pathLength={1}
-            d="M600 330 H400 L320 250 V190 L220 90"
-            fill="none"
-            className="stroke-brand-light"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            data-map-path
-            pathLength={1}
-            d="M600 330 V190 L520 110"
-            fill="none"
-            className="stroke-brand-light"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeDasharray="0.012 0.012"
-          />
+          {lines.map((l) => (
+            <path
+              key={linePath(l.points)}
+              data-map-path
+              pathLength={1}
+              d={linePath(l.points)}
+              fill="none"
+              className="stroke-brand-light"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeDasharray={l.dashed ? "0.012 0.012" : undefined}
+            />
+          ))}
 
           {stops.map((s) => {
             const base = s.slug === "chicago-il"
@@ -157,36 +139,31 @@ export function AreaMap({ current }: { current?: TownSlug }) {
                   x={s.x + s.label.dx}
                   y={s.y + s.label.dy}
                   textAnchor={s.label.anchor}
-                  className="fill-on-night text-[22px] transition-[fill] group-hover:fill-brand-light group-focus-visible:fill-brand-light"
+                  className="fill-on-night text-[24px] transition-[fill] group-hover:fill-brand-light group-focus-visible:fill-brand-light"
                   style={{ fontFamily: "var(--font-gambetta)" }}
                 >
                   {s.name}
                 </text>
                 <text
                   x={s.x + s.label.dx}
-                  y={s.y + s.label.dy + 22}
+                  y={s.y + s.label.dy + 23}
                   textAnchor={s.label.anchor}
-                  className="fill-on-night-2 text-[13px]"
+                  className="fill-on-night-2 text-[15px]"
                 >
                   {s.note}
                 </text>
-                <rect
-                  x={s.x - 34}
-                  y={s.y - 34}
-                  width="68"
-                  height="68"
-                  rx="4"
+                <circle
+                  cx={s.x}
+                  cy={s.y}
+                  r={base ? 21 : 16}
                   fill="none"
-                  className="stroke-brand-light opacity-0 group-focus-visible:opacity-100"
-                  strokeWidth="1.5"
+                  className="stroke-brand-light opacity-0 transition-opacity group-hover:opacity-60 group-focus-visible:opacity-100"
+                  strokeWidth="2"
                 />
               </a>
             )
           })}
         </svg>
-        <p className="eyebrow absolute top-5 left-6 text-[10px] text-on-night-2">
-          Schematic, not to scale
-        </p>
       </div>
 
       {/* Mobile: strip plan */}

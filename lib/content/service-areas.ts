@@ -10,20 +10,20 @@ import cms_coverage from "./cms/coverage.json"
  */
 export const serviceAreasDefaults = {
   seo: {
-    title: "Roofing, Siding & Gutters in Chicago & Suburbs | Alderline",
+    title: "Chicago & Suburban Service Areas | Alderline",
     description:
-      "Residential and commercial roofing, siding, gutters and interior restoration across Chicago, Park Ridge, Norridge, Skokie and nearby suburbs.",
+      "Residential and commercial roofing, siding, gutters and interior restoration across Chicago and nine nearby suburbs, from Park Ridge and Skokie to Arlington Heights and Elmhurst.",
   },
   hero: {
     eyebrow: "Where we work",
-    heading: "Roofing, Siding & Gutters Across Chicago & Nearby Suburbs.",
+    heading: "Serving Chicago & the Surrounding Suburbs.",
     intro:
-      "Alderline Exteriors provides residential and commercial roofing, siding, gutters and interior restoration throughout Chicago's north and northwest side and surrounding suburbs, from roof replacements on homes to flat roofs on commercial buildings.",
+      "Alderline Exteriors provides professional roofing, siding, gutter and interior restoration services for residential and commercial properties throughout Chicago and neighboring communities.",
   },
   cities: {
     eyebrow: "Cities & communities",
     heading: "Proudly Serving Chicago & the Surrounding Communities.",
-    lead: "From Chicago neighborhoods to nearby suburban communities, Alderline Exteriors provides roofing, siding, gutter, and exterior restoration services for residential and commercial properties. Explore our primary service areas below.",
+    lead: "We proudly serve homeowners, property managers and businesses throughout Chicago and the surrounding suburbs. Explore our primary service areas below or contact our team to confirm availability for your property.",
     note: "Near one of these communities but not sure you are in our area? Call (773) 453-4770 or send a request, and we will confirm.",
   },
   services: {
@@ -33,7 +33,7 @@ export const serviceAreasDefaults = {
       {
         name: "Roofing",
         href: "/roofing",
-        text: "Residential and commercial roofing services, including roof replacement, repairs, asphalt shingles, TPO, EPDM, torch-down modified bitumen, and roof coatings.",
+        text: "Residential and commercial roofing services, including roof replacement, repairs, asphalt shingles, TPO, EPDM, torch-down modified bitumen and roof coatings.",
       },
       {
         name: "Siding",
@@ -43,7 +43,7 @@ export const serviceAreasDefaults = {
       {
         name: "Gutters",
         href: "/gutters",
-        text: "Seamless gutter installation, replacement, downspouts, and drainage solutions.",
+        text: "Seamless gutter installation, replacement, downspouts and drainage solutions.",
       },
       {
         name: "Interior Restoration",
@@ -55,15 +55,15 @@ export const serviceAreasDefaults = {
   climate: {
     eyebrow: "Local weather",
     heading: "Exterior Solutions for Chicago's Climate.",
-    lead: "Properties throughout Chicago and the surrounding suburbs experience changing weather conditions, including snow, ice, heavy rain, strong winds, and seasonal temperature fluctuations. Roofing, siding, and gutter systems all play important roles in helping buildings manage these conditions.",
+    lead: "Properties throughout Chicago and the surrounding suburbs experience changing weather conditions, including snow, ice, heavy rain, strong winds and seasonal temperature fluctuations. Roofing, siding and gutter systems all play important roles in helping buildings manage these conditions.",
     items: [
       {
         title: "Roofing & Weather Protection",
-        text: "Roofing materials, flashing, ventilation where applicable, and drainage details help protect properties against seasonal weather exposure.",
+        text: "Roofing materials, flashing, ventilation where applicable and drainage details help protect properties against seasonal weather exposure.",
       },
       {
         title: "Siding & Moisture Management",
-        text: "Proper siding installation, weather-resistant barriers, and flashing details help manage moisture and protect exterior wall assemblies.",
+        text: "Proper siding installation, weather-resistant barriers and flashing details help manage moisture and protect exterior wall assemblies.",
       },
       {
         title: "Gutters & Drainage",
@@ -73,23 +73,23 @@ export const serviceAreasDefaults = {
   },
   permits: {
     heading: "Permits & local requirements",
-    text: "Permit requirements and construction regulations can vary depending on the municipality and project scope. Before work begins, applicable requirements should be reviewed so the project can be planned appropriately. Not every project requires a permit; when one is required for our work, Alderline takes care of obtaining it. Each town page notes the local rules we have verified with the municipality.",
+    text: "Permit and contractor registration requirements vary by municipality and project scope. Applicable requirements are reviewed before work begins, and permit responsibilities are outlined in the project agreement.",
   },
   faqs: [
     {
       question: "What areas does Alderline Exteriors serve?",
       answer:
-        "Chicago's north and northwest side, including neighborhoods such as Edison Park, Norwood Park, Jefferson Park and Portage Park, and nearby suburbs including Park Ridge, Norridge, Skokie and Des Plaines.",
+        "Chicago and the surrounding suburbs, including Park Ridge, Des Plaines, Skokie, Norridge, Niles, Glenview, Mount Prospect, Arlington Heights and Elmhurst. If your property is outside our listed cities, contact us to confirm availability.",
     },
     {
-      question: "Do you provide roofing, siding, and gutter services in Park Ridge?",
+      question: "Do you provide roofing, siding and gutter services in Park Ridge?",
       answer:
         "Yes. We provide roofing, siding, gutters and interior restoration in Park Ridge for residential and commercial properties. See our {Park Ridge page}(/service-areas/park-ridge-il) for local details.",
     },
     {
       question: "Do you work on commercial properties?",
       answer:
-        "Yes. Along with homes and multi-unit residential buildings, we work on small commercial buildings, retail and office properties, mixed-use buildings and suitable commercial flat roofing projects.",
+        "Yes. We provide exterior services for residential and commercial properties, subject to project requirements and availability.",
     },
     {
       question: "Do you install TPO, EPDM and modified bitumen roofing?",
@@ -109,12 +109,12 @@ export const serviceAreasDefaults = {
     {
       question: "Do permit requirements vary by city?",
       answer:
-        "Yes. Permit requirements and construction rules vary by municipality and by the scope of the project, and not every project needs one. When a permit is required for our work, Alderline takes care of obtaining it.",
+        "Yes. Permit and contractor registration requirements vary by municipality and project scope. Applicable requirements are reviewed before work begins, and permit responsibilities are outlined in the project agreement.",
     },
   ] satisfies Faq[],
   cta: {
     title: "Have a Project in Our Service Area?",
-    text: "Whether you're planning roofing, siding, gutter work, or exterior restoration in Chicago or a nearby suburb, Alderline Exteriors is ready to discuss your project and help you understand the next steps.",
+    text: "Whether you're planning roofing, siding, gutter work or interior restoration in Chicago or a nearby suburb, Alderline Exteriors is ready to discuss your project and help you understand the next steps.",
   },
 }
 

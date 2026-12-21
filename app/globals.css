@@ -197,6 +197,11 @@
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 6rem;
     color-scheme: light;
+    /* Below lg the sticky call/estimate bar covers the bottom 68px: keep
+       focused and scrolled-to elements clear of it (WCAG 2.4.11) */
+    @media (width < 64rem) {
+      scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
   }
   body {
     @apply bg-ground text-ink antialiased;

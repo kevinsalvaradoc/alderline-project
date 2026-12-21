@@ -37,12 +37,12 @@ export function TrustBar({ className }: { className?: string }) {
         return (
           <li
             key={p.label}
-            className="flex items-center gap-3 text-[15px] leading-snug font-semibold text-ink sm:justify-center sm:px-4 md:gap-4 md:text-base"
+            className="flex items-center gap-3 text-[15px] leading-snug font-semibold text-ink sm:flex-col sm:justify-start sm:gap-2 sm:px-4 sm:text-center lg:flex-row lg:gap-4 lg:text-left lg:text-base"
           >
             <Icon
               weight="regular"
               aria-hidden
-              className="size-6 shrink-0 text-action md:size-8"
+              className="size-6 shrink-0 text-action lg:size-8"
             />
             {p.label}
           </li>

@@ -4,8 +4,9 @@ import type { TownPage } from "./types"
  * Five additional town pages (brief v2, section 10). Same shape and tone as
  * towns.ts. Each page is built on general, widely documented facts about the
  * town. No permit rules, fees or ordinances are quoted: every permits section
- * tells the owner to confirm with the municipality, and says Alderline confirms
- * what applies to the job before work is scheduled.
+ * names the municipality and then uses the client's standard permit sentence
+ * (20 Dec 2026): requirements are reviewed before work begins, and permit
+ * responsibilities are outlined in the project agreement.
  *
  * Note: the slugs below are not yet members of TownSlug in ./types.ts, so the
  * type union (and the Payload fields) must be extended before these entries
@@ -41,7 +42,7 @@ const niles: TownPage = {
   image: "gutterHome",
   name: "Niles",
   seo: {
-    title: "Roofing, Siding & Gutters in Niles, IL | Alderline Exteriors",
+    title: "Roofing, Siding & Gutters in Niles, IL | Alderline",
     description:
       "Roof repairs, siding, trim and gutter work for Niles homes and commercial buildings. Contact Alderline Exteriors for a written estimate.",
   },
@@ -82,8 +83,8 @@ const niles: TownPage = {
   permits: {
     heading: "Permits in the Village of Niles",
     body: [
-      "Permit rules for roofing, siding and gutter work are set by the Village of Niles, and they can differ between a small repair, a full replacement and a commercial building. Rules and requirements vary, so the property owner should confirm what applies with the Village.",
-      "Alderline confirms what applies to the job before work is scheduled, so the scope and timing of the project account for it.",
+      "Permit rules for roofing, siding and gutter work are set by the Village of Niles, and they can differ between a small repair, a full replacement and a commercial building.",
+      "Applicable requirements are reviewed before work begins, and permit responsibilities are outlined in the project agreement.",
     ],
   },
   serviceNotes: {
@@ -103,7 +104,7 @@ const niles: TownPage = {
     {
       question: "Do you work on commercial buildings in Niles?",
       answer:
-        "Yes. We repair and replace roofs, siding and gutters on commercial buildings, including flat and low-slope roofs on retail, office and light industrial buildings.",
+        "Yes. We provide exterior services for residential and commercial properties, subject to project requirements and availability. In Niles that includes flat and low-slope roofs on retail, office and light industrial buildings.",
     },
     {
       question: "Do you work in Niles?",
@@ -119,7 +120,7 @@ const glenview: TownPage = {
   image: "sidingVinyl",
   name: "Glenview",
   seo: {
-    title: "Roofing, Siding & Gutters in Glenview, IL | Alderline Exteriors",
+    title: "Roofing, Siding & Gutters in Glenview, IL | Alderline",
     description:
       "Roofing and siding materials explained for Glenview homes, from postwar ranches to newer builds. Request a written estimate from Alderline Exteriors.",
   },
@@ -160,8 +161,8 @@ const glenview: TownPage = {
   permits: {
     heading: "Permits in the Village of Glenview",
     body: [
-      "The Village of Glenview sets its own permit rules for roofing, siding and gutter work, and requirements can depend on the scope of the project and the property. The property owner should confirm with the Village what applies, and homes in an association may also have their own rules on materials and colors.",
-      "Alderline confirms what applies to the job before work is scheduled, so material choices and timing fit the requirements.",
+      "The Village of Glenview sets its own permit rules for roofing, siding and gutter work, and requirements can depend on the scope of the project and the property. Homes in an association may also have their own rules on materials and colors.",
+      "Applicable requirements are reviewed before work begins, and permit responsibilities are outlined in the project agreement.",
     ],
   },
   serviceNotes: {
@@ -198,7 +199,7 @@ const mountProspect: TownPage = {
   name: "Mount Prospect",
   seo: {
     title:
-      "Roofing, Siding & Gutters in Mount Prospect, IL | Alderline Exteriors",
+      "Roofing, Siding & Gutters in Mount Prospect, IL | Alderline",
     description:
       "Roof replacement, siding and gutter upgrades for Mount Prospect ranches, Cape Cods and split-levels. Request a written estimate from Alderline.",
   },
@@ -239,8 +240,8 @@ const mountProspect: TownPage = {
   permits: {
     heading: "Permits in the Village of Mount Prospect",
     body: [
-      "Roof replacement, siding and gutter work in Mount Prospect falls under the Village's permit rules, which can differ for residential and commercial properties and for different kinds of work. Rules and requirements vary, so the property owner should confirm with the Village of Mount Prospect what applies.",
-      "Alderline confirms what applies to the job before work is scheduled, so the replacement plan accounts for it.",
+      "Roof replacement, siding and gutter work in Mount Prospect falls under the Village's permit rules, which can differ for residential and commercial properties and for different kinds of work.",
+      "Applicable requirements are reviewed before work begins, and permit responsibilities are outlined in the project agreement.",
     ],
   },
   serviceNotes: {
@@ -277,7 +278,7 @@ const arlingtonHeights: TownPage = {
   name: "Arlington Heights",
   seo: {
     title:
-      "Roofing, Siding & Gutters in Arlington Heights, IL | Alderline Exteriors",
+      "Roofing, Siding & Gutters in Arlington Heights, IL | Alderline",
     description:
       "Roofing, siding and gutters for Arlington Heights homes, townhomes and commercial buildings. Request a written estimate from Alderline Exteriors.",
   },
@@ -318,8 +319,8 @@ const arlingtonHeights: TownPage = {
   permits: {
     heading: "Permits in the Village of Arlington Heights",
     body: [
-      "The Village of Arlington Heights sets permit requirements for roofing, siding and gutter work, and they can vary with the property type and the scope of work. The property owner should confirm with the Village what applies. Townhome and condominium owners should also check their association's rules.",
-      "Alderline confirms what applies to the job before work is scheduled, so the project plan reflects it.",
+      "The Village of Arlington Heights sets permit requirements for roofing, siding and gutter work, and they can vary with the property type and the scope of work. Townhome and condominium owners should also check their association's rules.",
+      "Applicable requirements are reviewed before work begins, and permit responsibilities are outlined in the project agreement.",
     ],
   },
   serviceNotes: {
@@ -355,7 +356,7 @@ const elmhurst: TownPage = {
   image: "gutters",
   name: "Elmhurst",
   seo: {
-    title: "Roofing, Siding & Gutters in Elmhurst, IL | Alderline Exteriors",
+    title: "Roofing, Siding & Gutters in Elmhurst, IL | Alderline",
     description:
       "Roofing, siding and gutters for Elmhurst homes, with a focus on moving roof water away from the house. Request a written estimate from Alderline.",
   },
@@ -396,8 +397,8 @@ const elmhurst: TownPage = {
   permits: {
     heading: "Permits in the City of Elmhurst",
     body: [
-      "Elmhurst is a city, so permit rules for roofing, siding and gutter work come from the City of Elmhurst. Requirements vary with the type and scope of work, and drainage changes can raise questions of their own, so the property owner should confirm with the City what applies.",
-      "Alderline confirms what applies to the job before work is scheduled, so the plan for the roof, gutters and downspouts fits the requirements.",
+      "Elmhurst is a city, so permit rules for roofing, siding and gutter work come from the City of Elmhurst. Requirements vary with the type and scope of work, and drainage changes can raise questions of their own.",
+      "Applicable requirements are reviewed before work begins, and permit responsibilities are outlined in the project agreement.",
     ],
   },
   serviceNotes: {

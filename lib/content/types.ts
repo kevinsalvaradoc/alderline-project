@@ -161,7 +161,7 @@ export type ServicePage = {
   /** Closing band copy, when it should differ from the default */
   cta?: { title: string; text: string }
   /** Process section heading, when it should differ from the default */
-  processHeading?: { title: string; lead: string }
+  processHeading?: { title: string; lead?: string }
   /** Storm Damage & Restoration only: the extra sections of that page */
   storm?: StormSections
   /**

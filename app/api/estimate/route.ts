@@ -44,8 +44,21 @@ export async function POST(request: NextRequest) {
       ? NextResponse.json(data, { status })
       : NextResponse.redirect(new URL(redirectTo, request.url), 303)
 
-  // Honeypot: real people never see or fill this field
-  if (typeof body.company === "string" && body.company.trim() !== "") {
+  // Without JavaScript, errors go back to the page the form was on (an ad
+  // landing page or /contact), never somewhere else
+  const from = (() => {
+    try {
+      const ref = new URL(request.headers.get("referer") ?? "")
+      if (ref.origin === new URL(request.url).origin && /^\/(contact|estimate\/[\w-]+)$/.test(ref.pathname)) return ref.pathname
+    } catch {}
+    return "/contact"
+  })()
+  const back = (error: string) => `${from}?error=${error}#estimate`
+
+  // Honeypot: real people never see or fill this field (a neutral name, so
+  // browsers don't autofill it). Logged, so a mistaken drop can be traced.
+  if (typeof body.hp_note === "string" && body.hp_note.trim() !== "") {
+    console.warn("[lead] honeypot filled; request dropped")
     return respond(200, { ok: true }, "/thank-you")
   }
 
@@ -54,32 +67,21 @@ export async function POST(request: NextRequest) {
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
     request.headers.get("x-real-ip") ??
     "unknown"
-  if (limited(ip)) {
-    return respond(
-      429,
-      { ok: false, message: "Too many requests. Please call us instead." },
-      "/contact?error=rate#estimate"
-    )
-  }
-
+  // Validation first: a person correcting a typo is not counted against the limit
   const parsed = parseLead(body)
   if (!parsed.ok) {
-    return respond(
-      400,
-      { ok: false, errors: parsed.errors },
-      "/contact?error=invalid#estimate"
-    )
+    return respond(400, { ok: false, errors: parsed.errors }, back("invalid"))
   }
 
   // Too fast to be a person (JS submissions only; no-JS posts have no timer).
   // Never a silent fake success: a person who autofilled quickly just sends
   // again (the timer has passed by then); a bot gets no success.
   if (typeof body.elapsedMs === "number" && body.elapsedMs < 2500) {
-    return respond(
-      400,
-      { ok: false, message: "Please try again." },
-      "/contact?error=send#estimate"
-    )
+    return respond(400, { ok: false, message: "Please try again." }, back("send"))
+  }
+
+  if (limited(ip)) {
+    return respond(429, { ok: false, message: "Too many requests. Please call us instead." }, back("rate"))
   }
 
   const ipHash = hashIp(ip)
@@ -87,7 +89,7 @@ export async function POST(request: NextRequest) {
     return respond(
       429,
       { ok: false, message: "Too many requests. Please call us instead." },
-      "/contact?error=rate#estimate"
+      back("rate")
     )
   }
 
@@ -96,7 +98,7 @@ export async function POST(request: NextRequest) {
     return respond(
       502,
       { ok: false, message: "We could not send your request. Please call us." },
-      "/contact?error=send#estimate"
+      back("send")
     )
   }
   return respond(200, { ok: true, id: result.id }, "/thank-you")

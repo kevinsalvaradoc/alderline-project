@@ -52,9 +52,9 @@ const chicago: TownPage = {
   image: "about",
   name: "Chicago",
   seo: {
-    title: "Roofing, Siding & Gutters, NW Side Chicago | Alderline",
+    title: "Roofing, Siding & Gutters in Chicago, IL | Alderline",
     description:
-      "Roofing, siding, gutters and storm damage repair for bungalows, two-flats and frame homes on Chicago's north and northwest side. Request an estimate.",
+      "Roofing, siding and gutters for bungalows, two-flats and frame homes on Chicago's north and northwest side. Request a free estimate from Alderline.",
   },
   heading: "Roofing, Siding & Gutters on Chicago's Northwest Side.",
   intro: [
@@ -173,7 +173,7 @@ const parkRidge: TownPage = {
   seo: {
     title: "Roofing, Siding & Gutters in Park Ridge, IL | Alderline",
     description:
-      "Roofing, siding, gutters and storm repair for Park Ridge Tudors, Georgians, Cape Cods and new builds. Estimates from our Chicago northwest side office.",
+      "Roofing, siding and gutters for Park Ridge Tudors, Georgians, Cape Cods and new builds. Request a free estimate from Alderline Exteriors.",
   },
   heading: "Roofing, Siding & Gutters in Park Ridge, IL.",
   intro: [
@@ -281,7 +281,7 @@ const desPlaines: TownPage = {
   seo: {
     title: "Roofing, Siding & Gutters in Des Plaines, IL | Alderline",
     description:
-      "Roofing, siding, gutters and storm repair for Des Plaines ranches and split-levels, built to the City's roofing rules. Request an estimate from Alderline.",
+      "Roofing, siding and gutters for Des Plaines ranches and split-levels, built to the City's roofing rules. Request a free estimate from Alderline.",
   },
   heading: "Roofing, Siding & Gutters in Des Plaines, IL.",
   intro: [
@@ -341,7 +341,7 @@ const desPlaines: TownPage = {
     {
       question: "When do I need a roofing permit in Des Plaines?",
       answer:
-        "The City's roofing guide says repairs covering 25 percent or less of the roof in a 12-month period do not need a permit. Anything at or above 25 percent, including a full replacement, does. When a permit is required for our work, Alderline takes care of obtaining it.",
+        "The City's roofing guide says repairs covering 25 percent or less of the roof in a 12-month period do not need a permit. Anything at or above 25 percent, including a full replacement, does. Applicable requirements are reviewed before work begins, and permit responsibilities are outlined in the project agreement.",
     },
     {
       question: "Can you put new shingles over my old ones?",
@@ -385,7 +385,7 @@ const skokie: TownPage = {
   seo: {
     title: "Roofing, Siding & Gutters in Skokie, IL | Alderline",
     description:
-      "Roofing, siding, gutters and storm damage repair for Skokie's postwar brick homes and older bungalows. Inspections, photos and written estimates.",
+      "Roofing, siding and gutters for Skokie's postwar brick homes and older bungalows. Request a free estimate from Alderline.",
   },
   heading: "Roofing, Siding & Gutters in Skokie, IL.",
   intro: [
@@ -488,7 +488,7 @@ const norridge: TownPage = {
   seo: {
     title: "Roofing, Siding & Gutters in Norridge, IL | Alderline",
     description:
-      "Roofing, siding, gutters and storm repair for Norridge brick ranches and Georgians, built to Village requirements. Request an estimate from Alderline.",
+      "Roofing, siding and gutters for Norridge brick ranches and Georgians, built to Village requirements. Request a free estimate from Alderline.",
   },
   heading: "Roofing, Siding & Gutters in Norridge, IL.",
   intro: [
@@ -548,7 +548,7 @@ const norridge: TownPage = {
     {
       question: "Do I need a permit for a new roof in Norridge?",
       answer:
-        "Norridge has its own Roof Permit Application for roofing work that needs one. Current requirements should be confirmed with the Village's Building Department before work starts, and when a permit is required for our work, Alderline takes care of obtaining it.",
+        "Norridge has its own Roof Permit Application for roofing work that needs one. Applicable requirements are reviewed before work begins, and permit responsibilities are outlined in the project agreement.",
     },
     {
       question: "Is Norridge part of Chicago?",

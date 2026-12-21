@@ -49,7 +49,8 @@ export default function ThankYouPage() {
           </p>
         </div>
       </section>
-      <section className="shell py-20 md:py-28">
+      <section className="shell py-20 md:py-28" aria-labelledby="next-heading">
+        <h2 id="next-heading" className="sr-only">What happens next</h2>
         <NumberedPoints items={contact.next} />
         <Link
           href="/"

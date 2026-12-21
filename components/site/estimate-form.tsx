@@ -16,6 +16,7 @@ import {
   ROOF_OPTIONS,
   SERVICE_BY_ID,
   SERVICE_OPTIONS,
+  parseLead,
   type FieldErrors,
 } from "@/lib/leads/validate"
 import { readAttribution } from "./attribution"
@@ -65,7 +66,7 @@ function Field({
   children: React.ReactNode
 }) {
   return (
-    <div className="grid gap-1.5">
+    <div className="grid content-start gap-1.5">
       <label htmlFor={id} className={labelClass}>
         <span>
           {label}
@@ -90,10 +91,10 @@ function Field({
 
 const noJsErrors: Record<string, string> = {
   invalid:
-    "Your request was not submitted. Some details were missing; please check the form and try again, or call us at",
+    "Your request was not submitted. Some details need attention; please check the form and try again, or call us at",
   rate: "Your request was not submitted because of too many attempts. Please call us at",
   // Brief v2 error copy; entered values stay in the form
-  send: "We couldn’t submit your request. Please try again or call",
+  send: "We couldn't submit your request. Please try again or call",
 }
 
 /** Large, tappable tile for a radio or checkbox */
@@ -170,6 +171,17 @@ export function EstimateForm({
   const formError = submitError === undefined ? urlError : submitError
   const [pending, setPending] = useState(false)
   const id = (name: string) => `${uid}-${name}`
+  const alertRef = useRef<HTMLDivElement>(null)
+  // A send or rate-limit error is shown at the top of the form, which on a
+  // phone is far above the submit button: bring it into view and focus it.
+  useEffect(() => {
+    if (!submitError) return
+    const el = alertRef.current
+    if (!el || el.contains(document.activeElement)) return
+    if (document.activeElement && formRef.current?.contains(document.activeElement) && document.activeElement !== formRef.current.querySelector('[type="submit"]')) return
+    el.scrollIntoView({ block: "center", behavior: "smooth" })
+    el.focus({ preventScroll: true })
+  }, [submitError])
 
   /*
    * Read the URL after mount, not during render: useSearchParams would make
@@ -197,13 +209,27 @@ export function EstimateForm({
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    setPending(true)
-    setFormError(null)
     const form = new FormData(e.currentTarget)
     const data = {
       ...Object.fromEntries(form),
       services: form.getAll("services"),
     }
+    const showErrors = (fieldErrors: FieldErrors) => {
+      setErrors(fieldErrors)
+      const first = Object.keys(fieldErrors)[0]
+      document.getElementById(id(first))?.focus()
+      setFormError(noJsErrors.invalid)
+    }
+    // Same rules as the server: show field errors at once, without a send
+    const check = parseLead(data)
+    if (!check.ok) return showErrors(check.errors)
+    setErrors({})
+    setPending(true)
+    setFormError(null)
+    // The server treats sends under 2.5 s as automated. A person who
+    // autofilled quickly just waits the remaining moment instead of failing.
+    const wait = mountedAt.current ? 2600 - (Date.now() - mountedAt.current) : 0
+    if (wait > 0) await new Promise((r) => setTimeout(r, wait))
     try {
       const res = await fetch("/api/estimate", {
         method: "POST",
@@ -235,10 +261,7 @@ export function EstimateForm({
         return
       }
       if (json.errors) {
-        setErrors(json.errors)
-        const first = Object.keys(json.errors)[0]
-        document.getElementById(id(first))?.focus()
-        setFormError(noJsErrors.invalid)
+        showErrors(json.errors)
       } else {
         setFormError(noJsErrors[res.status === 429 ? "rate" : "send"])
       }
@@ -272,8 +295,10 @@ export function EstimateForm({
     >
       {formError ? (
         <div
+          ref={alertRef}
           role="alert"
-          className="flex gap-3 rounded-xs border border-destructive/30 bg-destructive/10 p-4 text-[15px] text-destructive"
+          tabIndex={-1}
+          className="flex scroll-mt-28 gap-3 outline-none rounded-xs border border-destructive/30 bg-destructive/10 p-4 text-[15px] text-destructive"
         >
           <WarningCircle className="mt-0.5 size-5 shrink-0" aria-hidden />
           <p>
@@ -426,6 +451,7 @@ export function EstimateForm({
           id={id("message")}
           name="message"
           rows={4}
+          maxLength={2000}
           placeholder="Tell us about your project, any issues you've noticed, or the work you're considering."
           aria-describedby={describe("message")}
           className={cn(inputClass, "resize-y leading-relaxed")}
@@ -438,8 +464,8 @@ export function EstimateForm({
         className="absolute -left-[9999px] h-px w-px overflow-hidden"
       >
         <label>
-          Company
-          <input name="company" tabIndex={-1} autoComplete="off" />
+          Leave this field empty
+          <input name="hp_note" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
 

@@ -1,6 +1,7 @@
 import Image from "next/image"
 
 import { site } from "@/lib/content/site"
+import { keepShortWords } from "@/lib/utils"
 import type { ImageAsset, ServiceId } from "@/lib/content/types"
 import { Breadcrumbs, Eyebrow, type Crumb } from "./blocks"
 import { CallLink, EstimateLink } from "./cta"
@@ -63,13 +64,13 @@ export function ShowcaseHero({
           ) : null}
           {eyebrow ? <Eyebrow onNight>{eyebrow}</Eyebrow> : null}
           <h1 id={id} className="mt-5 font-display text-[2.4rem] leading-[1.04] md:text-[3.25rem] lg:text-[3.6rem]">
-            {heading}
+            {keepShortWords(heading)}
           </h1>
           {tagline ? (
             <p className="mt-3 font-display text-[1.6rem] leading-tight text-brand-light md:text-[2rem]">{tagline}</p>
           ) : null}
           <p className="mt-6 max-w-[46ch] text-[17px] leading-relaxed text-on-night-2 md:text-lg">{intro}</p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
+          <div data-hero-actions className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
             <EstimateLink position={position} size="lg" service={service}>
               Request a Free Estimate
             </EstimateLink>

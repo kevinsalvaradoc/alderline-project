@@ -2,7 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { CaretRight, Plus } from "@phosphor-icons/react/dist/ssr"
 
-import { cn } from "@/lib/utils"
+import { cn, keepShortWords } from "@/lib/utils"
 import { HeroImage } from "./hero-image"
 import { imageOf } from "@/lib/content/images"
 import type { Faq, ImageRef, Point, ServiceId } from "@/lib/content/types"
@@ -96,7 +96,9 @@ export function HeroTitle({
   let w = 0
   return (
     <h1 className={className}>
-      {lines.map((line, li) => (
+      {lines.map((raw, li) => {
+        const line = keepShortWords(raw)
+        return (
         <span key={li} className="block">
           {line.split(" ").map((word, wi) => (
             <span key={wi}>
@@ -109,7 +111,8 @@ export function HeroTitle({
             </span>
           ))}
         </span>
-      ))}
+        )
+      })}
     </h1>
   )
 }
@@ -307,7 +310,7 @@ export function PageHero({
             </div>
           ) : null}
           <h1 className={cn("font-display text-[2.3rem] leading-[1.08] text-balance md:text-[3.2rem]", eyebrow ? "mt-4" : "mt-8")}>
-            {heading}
+            {keepShortWords(heading)}
           </h1>
           <p className="mt-6 max-w-[54ch] text-lg leading-relaxed text-on-night-2">
             <Text>{intro}</Text>
@@ -318,7 +321,7 @@ export function PageHero({
             </div>
           ) : null}
           {actions ? (
-            <div className="mt-8">
+            <div data-hero-actions className="mt-8">
               <RouteCta position={`${position}_hero`} service={service} onNight />
             </div>
           ) : null}
@@ -370,7 +373,7 @@ export function SectionHeading({
           eyebrow && "mt-5"
         )}
       >
-        {title}
+        {keepShortWords(title)}
       </Tag>
       {lead ? (
         <p

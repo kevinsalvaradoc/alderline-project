@@ -1,12 +1,12 @@
 import type { Metadata } from "next"
 import Image from "next/image"
-import { notFound } from "next/navigation"
+import { notFound, redirect } from "next/navigation"
 import { Check } from "@phosphor-icons/react/dist/ssr"
 
 import { getLandingPage, landingPages } from "@/lib/content/landing"
 import { servicePages } from "@/lib/content/services"
 import { imageOf } from "@/lib/content/images"
-import { site } from "@/lib/content/site"
+import { roofingOffersLive, site } from "@/lib/content/site"
 import { pageMetadata } from "@/lib/seo"
 import { Eyebrow, FaqList } from "@/components/site/blocks"
 import { CallLink, EstimateLink } from "@/components/site/cta"
@@ -42,6 +42,8 @@ export default async function LandingPage({
   const lp = getLandingPage(slug)
   const service = servicePages.find((s) => s.path === lp?.servicePath)
   if (!lp || !service) notFound()
+  // Roofing ads stay off until the roofing license number is set (Site settings)
+  if (service.serviceId === "roofing" && !roofingOffersLive()) redirect(`/${service.path}`)
   const position = `lp_${lp.slug}`
   const photo = imageOf(lp.hero.image)
   const scope = (service.benefits ?? service.materials?.items ?? []).slice(0, 4)
@@ -81,7 +83,7 @@ export default async function LandingPage({
 
           <div
             id="estimate"
-            className="scroll-mt-24 rounded-xs bg-surface p-5 text-ink sm:p-8"
+            className="rounded-xs bg-surface p-5 text-ink sm:p-8"
           >
             <h2 className="font-display text-[1.7rem] leading-tight">{lp.form.heading}</h2>
             {lp.form.text ? (

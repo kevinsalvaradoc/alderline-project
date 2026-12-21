@@ -32,7 +32,7 @@ export function ServiceCards() {
                 {s.name}
               </span>
               <span className="mt-2 flex-1 text-[15px] leading-relaxed text-ink-2">
-                {coreServices.find((c) => c.id === s.id)?.summary}
+                {coreServices.find((c) => c.id === s.id)?.summary ?? s.summary}
               </span>
               <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-brand-ink">
                 Learn more
@@ -122,7 +122,7 @@ export function HomeServices({
                   />
                 </span>
                 <span className="mt-2 line-clamp-3 text-[15px] leading-relaxed text-ink-2">
-                  {coreServices.find((c) => c.id === s.id)?.summary}
+                  {coreServices.find((c) => c.id === s.id)?.summary ?? s.summary}
                 </span>
               </span>
             </Link>

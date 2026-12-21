@@ -1,9 +1,19 @@
 import Link from "next/link"
+import { FacebookLogo, GoogleLogo, InstagramLogo, LinkSimple } from "@phosphor-icons/react/dist/ssr"
 
 import { licenseLine, site } from "@/lib/content/site"
 import { primaryNav, serviceMenu } from "@/lib/nav"
 import { towns } from "@/lib/content/towns"
 import { Logo } from "./logo"
+
+/** Icon for a social profile link, picked from its label or address */
+function socialIcon(label: string, href: string) {
+  const key = `${label} ${href}`.toLowerCase()
+  if (key.includes("facebook")) return FacebookLogo
+  if (key.includes("instagram")) return InstagramLogo
+  if (key.includes("google") || key.includes("goo.gl")) return GoogleLogo
+  return LinkSimple
+}
 
 function Column({
   title,
@@ -34,13 +44,13 @@ function Column({
 export function SiteFooter() {
   const year = new Date().getFullYear()
   return (
-    <footer className="on-night bg-night text-on-night">
+    <footer className="on-night border-t border-night-line bg-night text-on-night">
       <div className="shell grid gap-14 pt-20 pb-14 md:pt-24 lg:grid-cols-[1.25fr_2fr]">
         <div className="max-w-sm">
           <Logo variant="reverse" className="h-16" />
           <p className="mt-7 text-[15px] leading-relaxed text-on-night-2">
-            Roofing, siding and gutters for homes and businesses in Chicago
-            and the surrounding suburbs. Service in English and Spanish.
+            Roofing, siding, gutters and interior restoration for homes and businesses
+            in Chicago and the surrounding suburbs. Service in English and Spanish.
           </p>
           <dl className="mt-8 space-y-3 text-[15px]">
             <div>
@@ -103,11 +113,16 @@ export function SiteFooter() {
             {licenseLine() ? <span className="text-on-night">{licenseLine()}</span> : null}
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            {site.social.map((l) => (
-              <a key={l.href} href={l.href} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center hover:text-on-night md:min-h-6">
-                {l.label}
-              </a>
-            ))}
+            {site.social.map((l) => {
+              const Icon = socialIcon(l.label, l.href)
+              return (
+                <a key={l.href} href={l.href} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-1.5 hover:text-on-night md:min-h-6">
+                  <Icon aria-hidden weight="fill" className="size-4" />
+                  {l.label}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              )
+            })}
             <a href={`mailto:${site.email}?subject=Website%20accessibility`} className="inline-flex min-h-11 items-center hover:text-on-night md:min-h-6">
               Accessibility
             </a>

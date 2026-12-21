@@ -6,7 +6,7 @@ import { stripPending } from "@/lib/seo"
 
 const ORG_ID = `${site.url}/#business`
 
-const townNames = ["Chicago", "Park Ridge", "Des Plaines", "Skokie", "Norridge"]
+const townNames = towns.map((t) => t.name)
 
 /**
  * RoofingContractor. Built as a service-area business without the street
@@ -108,7 +108,7 @@ export function projectSchema(p: Project) {
       : {}),
     image: photos.map((ph) => ({
       "@type": "ImageObject",
-      contentUrl: `${site.url}${ph.src}`,
+      contentUrl: /^https?:\/\//.test(ph.src) ? ph.src : `${site.url}${ph.src}`,
       caption: ph.alt,
     })),
   }

@@ -275,7 +275,10 @@ export async function deliverLead(lead: Lead, ipHash: string) {
   }
 
   if (leadId) {
-    await recordDelivery(leadId, { roofr, alert, confirmation, errors })
+    // The lead is already saved; a failure here must not show the visitor an error
+    await recordDelivery(leadId, { roofr, alert, confirmation, errors }).catch((err) =>
+      console.error("[lead] Could not record delivery:", err)
+    )
   }
 
   if (!leadId && roofr !== "sent" && alert !== "sent") {

@@ -42,7 +42,7 @@ export default function ServiceAreasPage() {
         />
         <ul
           data-reveal-stagger
-          className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5"
+          className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5"
         >
           {towns.map((t) => (
             <li key={t.slug}>

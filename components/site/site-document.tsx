@@ -99,6 +99,7 @@ export function SiteDocument({
         <div hidden dangerouslySetInnerHTML={{ __html: DIRECTION_CONTRACT }} />
         <a
           href="#main"
+          data-skip-link
           className="sr-only z-[60] rounded-xs bg-ink px-4 py-3 text-sm font-medium text-ground focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
         >
           Skip to content
@@ -128,7 +129,7 @@ export function SiteDocument({
         />
         <ThemeProvider>
           {landing ? <LandingHeader /> : <SiteHeader />}
-          <main id="main" className="flex-1">
+          <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
             {children}
           </main>
           {landing ? <LandingFooter /> : <SiteFooter />}

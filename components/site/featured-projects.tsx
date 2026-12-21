@@ -22,20 +22,22 @@ export function FeaturedProjects({
       data-reveal-stagger
       data-lenis-prevent-horizontal
       className={cn(
-        "-mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0",
+        "-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 pb-4 [scrollbar-width:none] md:mx-0 md:grid md:overflow-visible md:px-0",
+        // Two projects share the row instead of leaving a blank third column
+        projects.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3",
         className
       )}
     >
       {projects.map((p) => (
         <li key={p.slug} className="w-[82%] shrink-0 snap-start md:w-auto">
-          <Link href={`/projects/${p.slug}`} className="group block">
+          <Link href={`/projects/${p.slug}`} prefetch={false} className="group block">
             <span className="relative block aspect-[4/3] overflow-hidden rounded-xs bg-soft">
               <Image
                 src={p.cover.src}
                 alt={p.cover.alt}
                 fill
                 sizes="(min-width: 768px) 32vw, 82vw"
-                className="object-cover transition-transform duration-[1400ms] ease-[var(--ease-out-expo)] group-hover:scale-105"
+                className="object-cover transition-transform duration-[1400ms] ease-[var(--ease-out-expo)] group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
               />
             </span>
             <span className={cn("mt-4 flex items-start justify-between gap-4 border-b pb-4", onNight ? "border-night-line" : "border-line")}>

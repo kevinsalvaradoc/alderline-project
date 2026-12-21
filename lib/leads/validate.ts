@@ -75,7 +75,7 @@ export type FieldErrors = Partial<
 >
 
 const str = (v: unknown, max = 500) =>
-  typeof v === "string" ? v.trim().slice(0, max) : ""
+  typeof v === "string" ? Array.from(v.trim()).slice(0, max).join("") : ""
 
 const list = (v: unknown) =>
   (Array.isArray(v) ? v : v === undefined || v === "" ? [] : [v]).map((x) =>
@@ -124,8 +124,10 @@ export function parseLead(
   }
   const errors: FieldErrors = {}
   if (lead.name.length < 2) errors.name = "Enter your full name."
-  const digits = lead.phone.replace(/\D/g, "")
-  if (digits.length < 10 || digits.length > 11)
+  // US numbers: 10 digits, or 11 starting with the country code 1; area code
+  // and exchange can't start with 0 or 1 (rules out 0000000000, 1234567890)
+  const digits = lead.phone.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "")
+  if (!/^[2-9]\d{2}[2-9]\d{6}$/.test(digits))
     errors.phone = "Enter a 10-digit phone number, including the area code."
   // Email is optional; validate it only when entered (brief v2)
   if (lead.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email))

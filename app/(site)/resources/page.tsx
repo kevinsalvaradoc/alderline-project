@@ -22,7 +22,8 @@ export default function ResourcesPage() {
         position="resources"
         actions={false}
       />
-      <section className="shell py-20 md:py-28">
+      <section className="shell py-20 md:py-28" aria-labelledby="articles-heading">
+        <h2 id="articles-heading" className="sr-only">Articles</h2>
         <div
           data-reveal
           className="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-line pb-6"

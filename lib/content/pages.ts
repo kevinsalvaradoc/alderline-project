@@ -14,7 +14,7 @@ export const contactDefaults = {
   // Brief v2 (Dec 2026)
   heading: "Request a Free Estimate",
   intro:
-    "Tell us a little about your project. We offer free estimates and initial inspections for eligible projects throughout Chicago and the surrounding suburbs. Appointment availability depends on location, project scope and our seasonal schedule. Any applicable charge is disclosed and agreed before scheduling.",
+    "Tell us about your project. We offer free estimates for eligible roofing, siding, gutter and interior restoration projects throughout Chicago and the surrounding suburbs. Our team will contact you to discuss your needs, confirm availability and coordinate the next steps.",
   form: {
     heading: "Tell us about your project.",
     text: "We'll contact you to discuss next steps.",
@@ -23,7 +23,7 @@ export const contactDefaults = {
   thanks: {
     // Brief v2 success copy
     heading: "Thanks for reaching out to Alderline Exteriors.",
-    text: "We’ve received your request and will contact you to discuss your project.",
+    text: "We've received your request and will contact you to discuss your project.",
   },
   /** Confirmation email to the visitor (only when they gave an email address) */
   confirmationEmail: {
@@ -36,23 +36,23 @@ export const contactDefaults = {
   },
   next: [
     {
-      title: "We get in touch",
-      text: "We call you to talk through the project and set a time.",
+      title: "Initial Consultation",
+      text: "Our team contacts you to discuss your project and coordinate an appointment.",
     },
     {
-      title: "Inspection and photos",
-      text: "We inspect the home and photograph what we find.",
+      title: "Property Assessment",
+      text: "We evaluate the affected areas, document our findings and discuss available solutions.",
     },
     {
-      title: "Written estimate",
-      text: "Clear findings and a line-by-line estimate. If a repair will do, we say so.",
+      title: "Written Estimate",
+      text: "Receive clear recommendations, a detailed scope of work and transparent project pricing.",
     },
   ] satisfies Point[],
   faqs: [
     {
-      question: "How do we request an estimate?",
+      question: "Do you offer free estimates?",
       answer:
-        "Use the form on this page or call (773) 453-4770. We inspect the home, then send written findings, photos and the estimate.",
+        "Yes. We offer free estimates for eligible projects. Availability depends on location, project scope and scheduling. Any applicable inspection fees are disclosed before scheduling.",
     },
     {
       question: "What areas do you service?",
@@ -62,8 +62,10 @@ export const contactDefaults = {
     {
       question: "What payment methods do you accept?",
       answer:
-        "We accept cash, checks, Zelle, credit cards and ACH bank transfers. Any applicable payment fees are disclosed before payment.",
+        "We accept cash, checks, Zelle, credit cards and ACH payments. Any applicable payment fees are disclosed before payment.",
     },
+    { question: "Do you work on commercial properties?", answer: "Yes. We provide exterior services for residential and commercial properties, subject to project requirements and availability." },
+    { question: "Do you provide service in Spanish?", answer: "Yes. Our team provides customer service and project communication in both English and Spanish." },
   ] satisfies Faq[],
 }
 
@@ -74,26 +76,26 @@ export const aboutDefaults = {
   seo: {
     title: "About Alderline Exteriors | Chicago Exterior Contractor",
     description:
-      "Learn about Alderline Exteriors, providing residential and commercial roofing, siding, gutters, and exterior restoration services in Chicago and nearby suburbs.",
+      "Learn about Alderline Exteriors, providing residential and commercial roofing, siding, gutters and interior restoration in Chicago and nearby suburbs.",
   },
   // Brief v2 (Dec 2026)
   heading: "A Local Team. A Clear Approach.",
   intro:
-    "Alderline Exteriors provides roofing, siding and gutter solutions for residential and commercial properties throughout Chicago and the surrounding suburbs. Our installation crews include skilled tradespeople with over 20 years of hands-on industry experience.",
+    "Alderline Exteriors is a locally owned and operated exterior contracting company serving residential and commercial properties throughout Chicago and the surrounding suburbs. We combine experienced installation crews, professional project management and dependable customer service to deliver quality results.",
   story: {
     eyebrow: "Our story",
     heading: "Built Around a Better Way of Doing Business.",
     body: [
-      "We combine hands-on craftsmanship with professional project management, clear communication and dependable service. We serve customers in English and Spanish.",
-      "You should understand what is being recommended and why, know what to expect at each step, and see the finished work before anyone calls it done. In practice that means honest recommendations, a written estimate, an organized job site and a walkthrough at the end of every project.",
+      "Alderline Exteriors was built around a straightforward approach: quality work, honest recommendations and clear communication. We believe property owners should understand what is being recommended, why it matters and what to expect throughout their project.",
+      "From the initial consultation to the final walkthrough, our focus is on professional service, organized project execution and attention to detail.",
     ],
   },
   coordinated: {
     eyebrow: "Roofing, siding & gutters",
     heading: "One Exterior. A Coordinated Approach.",
     body: [
-      "Roofing, siding, and gutters are separate systems, but the way they connect plays an important role in protecting a building. From roof edges and flashing to siding transitions and drainage, the details between these systems matter.",
-      "Alderline approaches exterior projects with an understanding of how these components work together, helping property owners make informed decisions about repairs, replacements, and improvements.",
+      "Roofing, siding and gutters are separate systems, but the way they connect plays an important role in protecting a building. From roof edges and flashing to siding transitions and drainage, the details between these systems matter.",
+      "Alderline approaches exterior projects with an understanding of how these components work together, helping property owners make informed decisions about repairs, replacements and improvements.",
     ],
     /** What residential and commercial property owners come to us for */
     capabilities: [
@@ -108,12 +110,12 @@ export const aboutDefaults = {
     ],
   },
   mission:
-    "Our goal is simple: honest exterior work, explained clearly and done properly, from the first conversation to the final walkthrough.",
+    "To protect and improve properties through quality craftsmanship, honest communication and dependable service, building lasting relationships with the customers and communities we serve.",
   areas:
     "Alderline Exteriors serves residential and commercial property owners throughout Chicago and the surrounding suburbs. Outside our listed cities? Contact us to confirm availability.",
   /**
-   * Team (client, Nov 2026). Names and roles exactly as supplied; the client
-   * asked not to be described as owners. Add `bio` (the client's own words)
+   * Team. Names, roles and bios exactly as supplied (Kevin, 20 Dec 2026,
+   * including the Co-Owner titles). Add `bio` (the client's own words)
    * and `photo` once supplied and they show automatically.
    */
   team: {
@@ -123,13 +125,13 @@ export const aboutDefaults = {
     members: [
       {
         name: "Kevin A.",
-        role: "General Manager",
-        bio: "Kevin has six years of business management experience across property maintenance, landscaping and general contracting. He oversees business operations, customer relations and company development, with a focus on clear communication and a professional customer experience.",
+        role: "General Manager & Co-Owner",
+        bio: "Kevin brings six years of business management experience across property maintenance, landscaping and construction. He oversees business operations, customer relations, financial management and company development, with an emphasis on professionalism, clear communication and a positive customer experience.",
       },
       {
         name: "Jeffry V.",
-        role: "Operations Manager",
-        bio: "Jeffry brings three years of job-site leadership as a foreman, broad trade knowledge and a specialty in roofing, siding and gutters. He oversees and performs field work, coordinates crews and focuses on quality workmanship and efficient project execution.",
+        role: "Operations Manager & Co-Owner",
+        bio: "Jeffry brings hands-on construction experience and three years of job-site leadership as a foreman, specializing in roofing, siding and gutters. He oversees field operations, crew coordination, installation standards and quality control, ensuring projects are completed with care and attention to detail.",
       },
     ] as TeamMember[],
   },
@@ -138,7 +140,7 @@ export const aboutDefaults = {
     heading: "Verified, in writing.",
   },
   cta: {
-    text: "Whether you're planning roofing, siding, gutter work, or exterior restoration, Alderline Exteriors is ready to discuss your project and help you understand the next steps.",
+    text: "Whether you're planning roofing, siding, gutter work or interior restoration, Alderline Exteriors is ready to discuss your project and help you understand the next steps.",
   },
 }
 

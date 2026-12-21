@@ -34,6 +34,7 @@ export function DesktopNav() {
   const [open, setOpen] = useState(false)
   const panelId = useId()
   const wrapRef = useRef<HTMLDivElement>(null)
+  const buttonRef = useRef<HTMLButtonElement>(null)
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(null)
   /* Hover already opened the menu: the click that follows must not close it */
   const hoverOpened = useRef(false)
@@ -47,7 +48,10 @@ export function DesktopNav() {
   useEffect(() => {
     if (!open) return
     function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") setOpen(false)
+      if (e.key !== "Escape") return
+      setOpen(false)
+      // Focus was inside the panel: return it to the Services button
+      if (wrapRef.current?.contains(document.activeElement)) buttonRef.current?.focus()
     }
     function onClick(e: MouseEvent) {
       if (!wrapRef.current?.contains(e.target as Node)) setOpen(false)
@@ -84,6 +88,7 @@ export function DesktopNav() {
         }}
       >
         <button
+          ref={buttonRef}
           type="button"
           aria-expanded={open}
           aria-controls={panelId}
@@ -111,6 +116,8 @@ export function DesktopNav() {
         {/* Full-width panel under the header */}
         <div
           id={panelId}
+          // Not focusable while it fades out
+          inert={!open}
           className={cn(
             "absolute inset-x-0 top-full transition-[opacity,transform,visibility] duration-500 ease-[var(--ease-out-expo)]",
             open

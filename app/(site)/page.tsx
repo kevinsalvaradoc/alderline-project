@@ -2,17 +2,22 @@ import Image from "next/image"
 import Link from "next/link"
 import {
   ArrowRight,
+  ArrowUpRight,
+  CalendarCheck,
   CaretRight,
   ChatsCircle,
-  Handshake,
-  Plus,
+  ClipboardText,
+  FileText,
   GoogleLogo,
+  HardHat,
+  HouseLine,
+  Plus,
   SealCheck,
-  Stack,
+  ShieldCheck,
 } from "@phosphor-icons/react/dist/ssr"
 
 import { home } from "@/lib/content/home"
-import { site } from "@/lib/content/site"
+import { projectProcess, site } from "@/lib/content/site"
 import { images } from "@/lib/content/images"
 import type { ImageKey } from "@/lib/content/types"
 import { towns } from "@/lib/content/towns"
@@ -32,13 +37,15 @@ import { TrustBar } from "@/components/site/trust-bar"
 export const metadata = pageMetadata({ ...home.seo, path: "/" })
 
 const photo = (key: string | null | undefined) => (key ? images[key as ImageKey] : undefined)
-const DIFFERENCE_ICONS = [SealCheck, Stack, Handshake]
+// Kevin's sketch (20 Dec 2026): clipboard check, document, hard hat, shield check
+const DIFFERENCE_ICONS = [SealCheck, FileText, HardHat, ShieldCheck]
+const STEP_ICONS = [CalendarCheck, ClipboardText, HouseLine]
 
 /**
- * Homepage, brief v3 (10 Dec 2026): full-bleed hero → trust strip → three
- * service cards → Interior Restoration band → recent work (genuine only) →
- * customer reviews (genuine only) → the Alderline difference → service areas and FAQs
- * → final navy band.
+ * Homepage (Kevin, 20 Dec 2026): hero → trust bar → services with the
+ * Interior Restoration band → customer reviews → recent work (genuine only)
+ * → the Alderline difference → how it works → service areas → FAQs → final
+ * navy band.
  */
 export default function HomePage() {
   const fp = featuredProjects()
@@ -47,7 +54,7 @@ export default function HomePage() {
   const [headline, tagline] = home.hero.lines
   const hero = photo(home.hero.image) ?? images.hero
   const interiorPhoto = photo(home.interior.image)
-  const faqs = home.faqs.slice(0, 3)
+  const faqs = home.faqs.slice(0, 5)
 
   return (
     <>
@@ -73,7 +80,7 @@ export default function HomePage() {
                 <li key={c.href}>
                   <Link href={c.href} className="group flex h-full flex-col overflow-hidden rounded-xs border border-line bg-surface transition-colors duration-300 hover:border-action/50">
                     <span className="relative block aspect-[16/7] overflow-hidden bg-soft md:aspect-[16/10]">
-                      {img && <Image src={img.src} alt="" fill sizes="(min-width: 768px) 31vw, 100vw" className="object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]" />}
+                      {img && <Image src={img.src} alt="" fill sizes="(min-width: 768px) 31vw, 100vw" className="object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />}
                     </span>
                     <span className="flex flex-1 flex-col p-5 md:p-7">
                       <span className="font-display text-[1.75rem] leading-tight text-ink">{c.title}</span>
@@ -94,7 +101,7 @@ export default function HomePage() {
             <Link href={home.interior.href} className="group mt-4 grid overflow-hidden rounded-xs bg-night text-on-night md:mt-6 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
               {interiorPhoto && (
                 <span className="relative block aspect-[16/7] overflow-hidden md:aspect-auto md:min-h-[220px]">
-                  <Image src={interiorPhoto.src} alt="" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]" />
+                  <Image src={interiorPhoto.src} alt="" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
                 </span>
               )}
               <span className="on-night flex flex-col justify-center border-l-4 border-action p-6 md:p-10">
@@ -110,9 +117,49 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Customer reviews (brief, 17 Dec): genuine reviews only, plus the Google review links.
+          Hidden until there is a published review or a review link. No ratings or counts are invented. */}
+      {(reviews.length > 0 || site.googleReviewUrl || site.googleWriteReviewUrl) && (
+        <section aria-labelledby="reviews-heading" className="border-t border-line bg-surface py-14 md:py-24">
+          <div className="shell">
+            <div className="mx-auto max-w-[44rem] text-center">
+              <Eyebrow className="justify-center">{home.reviews.eyebrow}</Eyebrow>
+              <h2 id="reviews-heading" className="mt-3 font-display text-[2rem] leading-[1.08] text-ink md:text-[2.75rem]">
+                {home.reviews.heading}
+              </h2>
+              {home.reviews.lead ? <p className="mt-4 text-lg leading-relaxed text-balance text-ink-2">{home.reviews.lead}</p> : null}
+            </div>
+            <Testimonials reviews={reviews} className="mt-10" links={false} />
+            {site.googleReviewUrl || site.googleWriteReviewUrl ? (
+              <div className={`mx-auto flex max-w-[44rem] flex-col items-center gap-5 ${reviews.length > 0 ? "mt-10 border-t border-line pt-8" : "mt-8"}`}>
+                <p className="inline-flex items-center gap-2 text-lg font-semibold text-ink">
+                  <GoogleLogo aria-hidden weight="bold" className="size-5 text-action" />
+                  Google Reviews
+                </p>
+                <div className="flex flex-wrap justify-center gap-3">
+                  {site.googleReviewUrl ? (
+                    <a href={site.googleReviewUrl} target="_blank" rel="noopener" className={actionStyles({ tone: "action", size: "lg" })}>
+                      Read Google Reviews
+                      <ArrowUpRight aria-hidden className="size-5" />
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  ) : null}
+                  {site.googleWriteReviewUrl ? (
+                    <a href={site.googleWriteReviewUrl} target="_blank" rel="noopener" className={actionStyles({ tone: "outline", size: "lg" })}>
+                      Leave a Review
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  ) : null}
+                </div>
+              </div>
+            ) : null}
+          </div>
+        </section>
+      )}
+
       {/* Recent work: genuine Alderline projects only; hidden when there are none */}
       {featured.length > 0 && (
-        <section aria-labelledby="projects-heading" className="border-t border-line bg-surface py-14 md:py-24">
+        <section aria-labelledby="projects-heading" className="border-t border-line bg-ground py-14 md:py-24">
           <div className="shell">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
@@ -123,7 +170,7 @@ export default function HomePage() {
                 {home.projects.lead && <p className="mt-3 text-lg text-ink-2">{home.projects.lead}</p>}
               </div>
               <Link href="/projects" className="group inline-flex min-h-11 items-center gap-1.5 font-semibold text-action">
-                View all projects
+                View All Projects
                 <CaretRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
             </div>
@@ -132,45 +179,8 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* Customer reviews (brief, 17 Dec): genuine reviews only, plus the Google review links.
-          Hidden until there is a published review or a review link. No ratings or counts are invented. */}
-      {(reviews.length > 0 || site.googleReviewUrl || site.googleWriteReviewUrl) && (
-        <section aria-labelledby="reviews-heading" className="border-t border-line bg-ground py-14 md:py-24">
-          <div className="shell">
-            <div className="mx-auto max-w-[44rem] text-center">
-              <Eyebrow className="justify-center">{home.reviews.eyebrow}</Eyebrow>
-              <h2 id="reviews-heading" className="mt-3 font-display text-[2rem] leading-[1.08] text-ink md:text-[2.75rem]">
-                {home.reviews.heading}
-              </h2>
-              {home.reviews.lead ? <p className="mt-4 text-lg leading-relaxed text-ink-2">{home.reviews.lead}</p> : null}
-            </div>
-            <Testimonials reviews={reviews} className="mt-10" links={false} />
-            {site.googleReviewUrl || site.googleWriteReviewUrl ? (
-              <div className="mx-auto mt-10 flex max-w-[44rem] flex-col items-center gap-5 border-t border-line pt-8">
-                <p className="inline-flex items-center gap-2 text-lg font-semibold text-ink">
-                  <GoogleLogo aria-hidden weight="bold" className="size-5 text-action" />
-                  Google Reviews
-                </p>
-                <div className="flex flex-wrap justify-center gap-3">
-                  {site.googleReviewUrl ? (
-                    <a href={site.googleReviewUrl} target="_blank" rel="noopener" className={actionStyles({ tone: "outline", size: "md" })}>
-                      Read Google Reviews
-                    </a>
-                  ) : null}
-                  {site.googleWriteReviewUrl ? (
-                    <a href={site.googleWriteReviewUrl} target="_blank" rel="noopener" className={actionStyles({ tone: "outline", size: "md" })}>
-                      Leave a Review
-                    </a>
-                  ) : null}
-                </div>
-              </div>
-            ) : null}
-          </div>
-        </section>
-      )}
-
       {/* The Alderline difference */}
-      <section aria-labelledby="why-heading" className="border-t border-line bg-ground py-14 md:py-24">
+      <section aria-labelledby="why-heading" className="border-t border-line bg-surface py-14 md:py-24">
         <div className="shell">
           <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
             <div>
@@ -182,14 +192,14 @@ export default function HomePage() {
             <p className="max-w-[54ch] text-lg leading-relaxed text-ink-2">{home.standard.lead}</p>
           </div>
           {home.standard.points.length > 0 && (
-            <ul className="mt-10 grid gap-px overflow-hidden rounded-xs border border-line bg-line sm:grid-cols-3 md:mt-12">
+            <ul className="mt-10 grid gap-px overflow-hidden rounded-xs border border-line bg-line sm:grid-cols-2 md:mt-12">
               {home.standard.points.map((p, i) => {
                 const Icon = DIFFERENCE_ICONS[i % DIFFERENCE_ICONS.length]
                 return (
-                  <li key={p.title} className="flex flex-col gap-3 bg-surface p-6 md:p-8">
+                  <li key={p.title} className="flex flex-col gap-3 bg-ground p-6 md:p-8">
                     <Icon aria-hidden weight="regular" className="size-8 text-action" />
                     <h3 className="font-display text-[1.5rem] leading-tight text-ink">{p.title}</h3>
-                    <p className="text-[15px] leading-relaxed text-ink-2">{p.text}</p>
+                    <p className="text-[15px] leading-relaxed text-pretty text-ink-2">{p.text}</p>
                   </li>
                 )
               })}
@@ -198,57 +208,100 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Service areas and FAQs */}
+      {/* How it works (Kevin, 20 Dec 2026) */}
+      {projectProcess.length > 0 && (
+        <section aria-labelledby="process-heading" className="border-t border-line bg-ground py-14 md:py-24">
+          <div className="shell">
+            <div className="mx-auto max-w-[44rem] text-center">
+              <Eyebrow className="justify-center">{home.process.eyebrow}</Eyebrow>
+              <h2 id="process-heading" className="mt-3 font-display text-[2rem] leading-[1.08] text-ink md:text-[2.75rem]">
+                {home.process.heading}
+              </h2>
+              {home.process.lead ? <p className="mt-4 text-lg leading-relaxed text-balance text-ink-2">{home.process.lead}</p> : null}
+            </div>
+            <ol className="mt-10 grid gap-4 md:mt-12 md:grid-cols-3 lg:gap-6">
+              {projectProcess.map((step, i) => {
+                const Icon = STEP_ICONS[i % STEP_ICONS.length]
+                return (
+                  <li key={step.title} className="flex flex-col gap-4 rounded-xs border border-line bg-surface p-6 md:p-8">
+                    <span className="flex items-center justify-between gap-4">
+                      <span className="eyebrow text-brand-ink">{`Step ${String(i + 1).padStart(2, "0")}`}</span>
+                      <Icon aria-hidden weight="regular" className="size-8 text-action" />
+                    </span>
+                    <h3 className="font-display text-[1.5rem] leading-tight text-ink">{step.title}</h3>
+                    <p className="text-[15px] leading-relaxed text-pretty text-ink-2">{step.text}</p>
+                  </li>
+                )
+              })}
+            </ol>
+            <div className="mt-10 flex justify-center">
+              <EstimateLink position="home_process" size="lg">
+                Request a Free Estimate
+              </EstimateLink>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Service areas */}
       <section aria-labelledby="areas-heading" className="border-t border-line bg-surface py-14 md:py-24">
-        <div className="shell grid gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="shell grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
           <div>
             <Eyebrow>{home.areas.eyebrow}</Eyebrow>
             <h2 id="areas-heading" className="mt-3 font-display text-[1.9rem] leading-[1.1] text-ink md:text-[2.4rem]">
               {home.areas.heading}
             </h2>
             {home.areas.lead && <p className="mt-4 max-w-[48ch] text-lg leading-relaxed text-ink-2">{home.areas.lead}</p>}
-            <ul className="mt-7 flex flex-wrap gap-2">
+            {home.areas.languages && (
+              <p className="mt-6 inline-flex items-center gap-2 text-[15px] font-medium text-ink">
+                <ChatsCircle aria-hidden className="size-5 text-action" />
+                {home.areas.languages}
+              </p>
+            )}
+          </div>
+          <div>
+            <ul className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
               {towns.map((t) => (
                 <li key={t.slug}>
-                  <Link href={`/service-areas/${t.slug}`} className="inline-flex min-h-11 items-center rounded-xs border border-line bg-ground px-4 text-[15px] font-medium text-ink transition-colors hover:border-action hover:text-action">
+                  <Link href={`/service-areas/${t.slug}`} className="flex min-h-11 items-center justify-center rounded-xs border border-line bg-ground px-4 text-[15px] font-medium text-ink transition-colors hover:border-action hover:text-action">
                     {t.name}
                   </Link>
                 </li>
               ))}
             </ul>
-            <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3">
-              <Link href="/service-areas" className="group inline-flex min-h-11 items-center gap-1.5 font-semibold text-action">
-                View Service Areas
-                <CaretRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
-              </Link>
-              {home.areas.languages && (
-                <p className="inline-flex items-center gap-2 text-[15px] font-medium text-ink">
-                  <ChatsCircle aria-hidden className="size-5 text-action" />
-                  {home.areas.languages}
-                </p>
-              )}
-            </div>
+            <Link href="/service-areas" className="group mt-6 inline-flex min-h-11 items-center gap-1.5 font-semibold text-action">
+              View Service Areas
+              <CaretRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
           </div>
-
-          {faqs.length > 0 && (
-            <div>
-              <h2 className="eyebrow text-brand-ink">Common questions</h2>
-              <div className="mt-4 divide-y divide-line border-y border-line">
-                {faqs.map((f) => (
-                  <details key={f.question} className="group">
-                    <summary className="flex min-h-16 items-center justify-between gap-6 py-5 text-left text-[17px] font-semibold text-ink marker:content-none [&::-webkit-details-marker]:hidden">
-                      {f.question}
-                      <Plus aria-hidden className="size-4 shrink-0 text-action transition-transform duration-300 group-open:rotate-45" />
-                    </summary>
-                    <p className="max-w-[60ch] pr-10 pb-6 leading-relaxed text-ink-2">{f.answer}</p>
-                  </details>
-                ))}
-              </div>
-              <JsonLd data={faqSchema(faqs)} />
-            </div>
-          )}
         </div>
       </section>
+
+      {/* Frequently asked questions, using the standard answers */}
+      {faqs.length > 0 && (
+        <section aria-labelledby="faq-heading" className="border-t border-line bg-ground py-14 md:py-24">
+          <div className="shell grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+            <div>
+              <Eyebrow>FAQ</Eyebrow>
+              <h2 id="faq-heading" className="mt-3 font-display text-[1.9rem] leading-[1.1] text-ink md:text-[2.4rem]">
+                Frequently Asked Questions.
+              </h2>
+            </div>
+            <div className="divide-y divide-line border-y border-line">
+              {faqs.map((f) => (
+                <details key={f.question} className="group">
+                  <summary className="flex min-h-16 cursor-pointer items-center justify-between gap-6 py-5 text-left text-[17px] font-semibold text-pretty text-ink marker:content-none focus-visible:outline-offset-4 [&::-webkit-details-marker]:hidden">
+                    {f.question}
+                    <Plus aria-hidden className="size-4 shrink-0 text-action transition-transform duration-300 group-open:rotate-45 motion-reduce:transition-none" />
+                  </summary>
+                  <p className="max-w-[60ch] pr-10 pb-6 leading-relaxed text-pretty text-ink-2">{f.answer}</p>
+                </details>
+              ))}
+            </div>
+            <JsonLd data={faqSchema(faqs)} />
+          </div>
+        </section>
+      )}
 
       {/* Final call to action */}
       <section aria-labelledby="final-heading" className="on-night bg-night text-on-night">

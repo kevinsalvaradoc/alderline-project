@@ -34,7 +34,7 @@ export const servicePagesDefaults: ServicePage[] = [
     hero: {
       heading: "Roofing Built to Last.",
       intro:
-        "Professional roofing solutions for residential and commercial properties throughout Chicago and the surrounding suburbs. From a leaking roof to a full replacement, we help you choose the right solution.",
+        "Residential and commercial roofing solutions designed to protect your property. From targeted repairs to complete roof replacements, we provide experienced workmanship, quality materials and clear recommendations tailored to your building.",
       image: "roofing",
     },
     stops: [],
@@ -44,12 +44,12 @@ export const servicePagesDefaults: ServicePage[] = [
         roofType: "Roof Replacement",
         heading: "Shingle Roofing",
         body: [
-          "Protect your property with a roof replacement planned around your needs. We offer architectural, 3-tab and designer/luxury shingles. We evaluate the existing roof and provide a written proposal covering removal, installation, flashing and cleanup as applicable.",
+          "Protect your property with quality asphalt shingle roofing. We offer architectural, three-tab and designer shingles, with solutions tailored to your home's appearance, performance needs and budget.",
         ],
         points: [
           { title: "Architectural shingles", text: "Layered, dimensional shingles and the most common choice for pitched roofs in the Chicago area." },
-          { title: "3-tab shingles", text: "Flat, single-layer shingles with a uniform look." },
-          { title: "Designer and luxury shingles", text: "Heavier profiles with the look of slate or wood shake." },
+          { title: "Three-tab shingles", text: "Flat, single-layer shingles with a uniform look." },
+          { title: "Designer shingles", text: "Heavier profiles with the look of slate or wood shake." },
         ],
         image: "evening",
       },
@@ -58,7 +58,7 @@ export const servicePagesDefaults: ServicePage[] = [
         roofType: "Flat Roofing",
         heading: "Flat & Low-Slope Roofing",
         body: [
-          "Flat roofs require careful attention to drainage, seams and flashing. We offer modified bitumen (torch-down), TPO, EPDM and PVC systems, plus suitable roof coatings. We evaluate existing conditions and recommend a repair, coating or replacement suited to the property.",
+          "Dependable flat roofing solutions for residential and commercial properties. We install and repair modified bitumen, TPO, EPDM and PVC roofing systems, with careful attention to drainage, seams and flashing.",
         ],
         points: [
           { title: "Modified bitumen (torch-down)", text: "A layered, asphalt-based membrane, common on two-flats, garages and commercial roofs." },
@@ -74,7 +74,7 @@ export const servicePagesDefaults: ServicePage[] = [
         roofType: "Roof Repair",
         heading: "Roof Repairs",
         body: [
-          "Missing shingles, damaged flashing or interior water stains? We assess visible roof conditions and recommend targeted repairs when practical. If replacement is the better option, we explain why.",
+          "Address roof leaks, damaged shingles, deteriorated flashing and other roofing concerns before they lead to more extensive property damage. We evaluate the condition of your roof and recommend the appropriate repair or replacement solution.",
           "Emergency roof repairs are available subject to crew availability; call (773) 453-4770 for urgent assistance.",
         ],
         points: [
@@ -90,7 +90,12 @@ export const servicePagesDefaults: ServicePage[] = [
     faqs: [
       {
         question: "Do I need a repair or replacement?",
-        answer: "We assess the roof before recommending a scope.",
+        answer: "We evaluate the condition of your roof first. If a targeted repair will solve the problem, we recommend the repair; if the roof is near the end of its life, we explain why a replacement makes more sense.",
+      },
+      {
+        question: "What affects the price of a roofing project?",
+        answer:
+          "The size and pitch of the roof, the roofing system you choose, how many existing layers need to be removed, the condition of the decking and details such as flashing and ventilation. Your written estimate shows what is included before work begins.",
       },
       {
         question: "Do you handle storm damage?",
@@ -100,12 +105,12 @@ export const servicePagesDefaults: ServicePage[] = [
       {
         question: "What roofing systems do you install?",
         answer:
-          "Architectural, 3-tab and designer shingles for pitched roofs, and modified bitumen (torch-down), TPO, EPDM and PVC for flat and low-slope roofs, plus roof coatings where suitable.",
+          "Architectural, three-tab and designer shingles for pitched roofs, and modified bitumen (torch-down), TPO, EPDM and PVC for flat and low-slope roofs, plus roof coatings where suitable.",
       },
       {
         question: "Do you offer a warranty?",
         answer:
-          "We stand behind our workmanship. Qualifying installations are backed by a written workmanship warranty. Warranty duration, coverage, exclusions and any applicable manufacturer warranties are outlined in the project agreement.",
+          "Qualifying installations are backed by a written workmanship warranty. Warranty duration, coverage, exclusions and applicable manufacturer warranties are outlined in your project agreement.",
       },
     ],
     cta: {
@@ -121,14 +126,14 @@ export const servicePagesDefaults: ServicePage[] = [
     serviceId: "siding",
     name: "Siding",
     seo: {
-      title: "Siding Installation, Replacement & Repair in Chicago | Alderline",
+      title: "Siding Installation & Repair in Chicago | Alderline",
       description:
         "Vinyl, fiber cement, engineered wood and aluminum siding, siding repairs, and soffit, fascia and trim for Chicago-area homes and businesses.",
     },
     hero: {
       heading: "Siding Built for Lasting Curb Appeal.",
       intro:
-        "Refresh your exterior and protect your property with siding repair or replacement. We review the existing siding, discuss suitable materials and finishes, and outline the work in a written estimate.",
+        "Enhance your property's appearance, protection and long-term performance with professional siding installation, replacement and repair. We help you select materials and finishes that complement your property and withstand Chicago's changing seasons.",
       image: "sidingHero",
     },
     stops: [],
@@ -137,7 +142,7 @@ export const servicePagesDefaults: ServicePage[] = [
         anchor: "siding-installation",
         heading: "Siding Installation & Replacement",
         body: [
-          "Choose from vinyl, fiber cement, engineered wood and aluminum siding, as appropriate for the property.",
+          "Transform your property's exterior with quality vinyl, fiber cement, engineered wood or aluminum siding. Our installations focus on durability, moisture protection and a clean, finished appearance.",
         ],
         points: [
           { title: "Vinyl siding", text: "Low maintenance, in a wide range of styles and colors." },
@@ -151,7 +156,7 @@ export const servicePagesDefaults: ServicePage[] = [
         anchor: "siding-repairs",
         heading: "Siding Repairs",
         body: [
-          "Address localized damage when repair is practical and matching materials are available.",
+          "Restore damaged, loose or missing siding panels to help protect your property and maintain its appearance. We evaluate the affected areas and recommend practical repair solutions.",
         ],
         points: [
           { title: "Damaged or missing panels", text: "Replaced where matching material is available." },
@@ -163,7 +168,7 @@ export const servicePagesDefaults: ServicePage[] = [
         anchor: "soffit-fascia-trim",
         heading: "Soffit, Fascia & Trim",
         body: [
-          "Repair or replace these components as needed; review related flashing and exterior details as part of the scope.",
+          "Complete and protect your roofline with professionally installed soffit, fascia and exterior trim. These components support ventilation, moisture protection and a finished exterior appearance.",
         ],
         points: [
           { title: "Soffit", text: "Repair or replacement under the roof overhang." },
@@ -186,7 +191,7 @@ export const servicePagesDefaults: ServicePage[] = [
       {
         question: "Do you offer a warranty?",
         answer:
-          "We stand behind our workmanship. Qualifying installations are backed by a written workmanship warranty. Warranty duration, coverage, exclusions and any applicable manufacturer warranties are outlined in the project agreement.",
+          "Qualifying installations are backed by a written workmanship warranty. Warranty duration, coverage, exclusions and applicable manufacturer warranties are outlined in your project agreement.",
       },
     ],
     cta: {
@@ -201,14 +206,14 @@ export const servicePagesDefaults: ServicePage[] = [
     serviceId: "gutters",
     name: "Gutters",
     seo: {
-      title: "Seamless Gutters & Downspouts in Chicago | Alderline Exteriors",
+      title: "Seamless Gutter Installation in Chicago | Alderline",
       description:
         "5-inch and 6-inch seamless gutters, downspouts, gutter repairs and gutter guards for homes and businesses in Chicago and nearby suburbs.",
     },
     hero: {
       heading: "Gutters Built for Lasting Protection.",
       intro:
-        "Protect your roofline and foundation with gutters and downspouts designed to direct rainwater away from your property. We evaluate existing drainage and recommend the right layout for your building.",
+        "Protect your roofline, siding and foundation with professionally installed gutter and downspout systems. Our solutions help manage rainwater, improve drainage and reduce the risk of water-related property damage.",
       image: "guttersHero",
     },
     stops: [],
@@ -216,7 +221,7 @@ export const servicePagesDefaults: ServicePage[] = [
       {
         anchor: "seamless-gutters",
         heading: "Gutter Installation & Replacement",
-        body: ["5-inch and 6-inch seamless gutters, sized for the property."],
+        body: ["Custom-fit 5-inch and 6-inch seamless aluminum gutter systems designed to complement your property and efficiently manage roof runoff."],
         points: [
           { title: "5-inch and 6-inch options", text: "Sized for the roof area and how much water it sheds." },
           { title: "Seamless runs", text: "Formed to length, with fewer joints along the roof edge." },
@@ -226,7 +231,7 @@ export const servicePagesDefaults: ServicePage[] = [
       {
         anchor: "repairs-downspouts",
         heading: "Gutter Repairs & Downspouts",
-        body: ["Repair suitable existing systems and improve water discharge."],
+        body: ["Restore proper drainage by addressing leaking, loose or damaged gutters and deteriorated downspouts. We evaluate your existing system and recommend practical improvements."],
         points: [
           { title: "Gutter repairs", text: "Leaks, loose sections and sagging runs." },
           { title: "Downspouts", text: "Replaced or re-routed as part of an agreed drainage scope." },
@@ -236,19 +241,34 @@ export const servicePagesDefaults: ServicePage[] = [
       {
         anchor: "gutter-guards",
         heading: "Gutter Guards",
-        body: ["Help reduce debris buildup; maintenance may still be needed."],
+        body: ["Help reduce leaves and debris inside your gutters with professionally installed gutter protection systems. Gutter guards can reduce maintenance needs and help maintain proper water flow."],
         points: [{ title: "Less debris in the gutters", text: "Fewer clogs from leaves and seed pods." }],
         image: "gutterGuard",
       },
       {
         anchor: "fascia",
         heading: "Fascia",
-        body: ["Discuss damaged wood repairs if identified."],
+        body: ["Protect and restore the boards supporting your gutter system. We assess damaged or deteriorated fascia and provide repair or replacement solutions to help maintain a secure, finished roofline."],
         image: "fascia",
       },
     ],
     faqTitle: "Gutter Questions",
     faqs: [
+      {
+        question: "Why are my gutters overflowing?",
+        answer:
+          "Usually because of clogs from leaves and debris, sagging sections, too few downspouts or gutters that are too small for the roof area they drain. We evaluate your existing system and recommend practical improvements.",
+      },
+      {
+        question: "Do I need 5-inch or 6-inch gutters?",
+        answer:
+          "It depends on the roof area, its pitch and how much water it sheds. 5-inch gutters suit many homes; larger or steeper roofs often need 6-inch gutters. We recommend a size after assessing your property.",
+      },
+      {
+        question: "Are gutter guards worth it?",
+        answer:
+          "Gutter guards help reduce leaves and debris inside your gutters, which can reduce maintenance and help maintain proper water flow. They don't remove the need for maintenance entirely, so we'll tell you whether they make sense for your property.",
+      },
       {
         question: "Can gutters be replaced without replacing the roof?",
         answer: "Often, yes; we assess the roof edge and fascia first.",
@@ -260,7 +280,7 @@ export const servicePagesDefaults: ServicePage[] = [
       {
         question: "Do you offer a warranty?",
         answer:
-          "We stand behind our workmanship. Qualifying installations are backed by a written workmanship warranty. Warranty duration, coverage, exclusions and any applicable manufacturer warranties are outlined in the project agreement.",
+          "Qualifying installations are backed by a written workmanship warranty. Warranty duration, coverage, exclusions and applicable manufacturer warranties are outlined in your project agreement.",
       },
     ],
     cta: {
@@ -277,7 +297,7 @@ export const servicePagesDefaults: ServicePage[] = [
     serviceId: "interior-restoration",
     name: "Interior Restoration",
     seo: {
-      title: "Interior Restoration After Roof Leaks in Chicago | Alderline Exteriors",
+      title: "Interior Water Damage Repairs in Chicago | Alderline",
       description:
         "Repairs to ceilings, walls, insulation and finishes damaged by roof or exterior leaks in Chicago and nearby suburbs, once the source is resolved.",
     },
@@ -285,7 +305,7 @@ export const servicePagesDefaults: ServicePage[] = [
     hero: {
       heading: "Restore Your Interior.",
       intro:
-        "When water enters through a roof or exterior, ceilings, walls and interior finishes can be damaged. Alderline Exteriors helps restore affected areas once the source is resolved and the property is ready for repairs.",
+        "Water intrusion can damage ceilings, walls, insulation, flooring and interior finishes. Once the source of the damage has been addressed and the affected areas are ready for reconstruction, Alderline Exteriors helps restore the interior of your property.",
       image: "interiorRoom",
     },
     stops: [],
@@ -293,7 +313,7 @@ export const servicePagesDefaults: ServicePage[] = [
       {
         anchor: "drywall-ceilings",
         heading: "Drywall & Ceilings",
-        body: ["Restore affected drywall and ceilings as defined in the written scope."],
+        body: ["Repair or replace affected drywall and ceiling materials, restoring surfaces and preparing them for a clean, finished appearance."],
         points: [
           { title: "Water-damaged drywall", text: "Removed and replaced where needed." },
           { title: "Ceilings", text: "Repaired and finished ready for paint." },
@@ -303,7 +323,7 @@ export const servicePagesDefaults: ServicePage[] = [
       {
         anchor: "painting-insulation",
         heading: "Painting & Insulation",
-        body: ["Damaged insulation replacement and painting of the restored areas."],
+        body: ["Replace damaged insulation and restore interior wall and ceiling finishes with professional preparation and painting."],
         points: [
           { title: "Insulation", text: "Replaced in the affected areas." },
           { title: "Painting", text: "Walls and ceilings finished to match." },
@@ -313,7 +333,7 @@ export const servicePagesDefaults: ServicePage[] = [
       {
         anchor: "flooring",
         heading: "Flooring",
-        body: ["Repair or replace flooring damaged by water intrusion, as defined in the written scope."],
+        body: ["Restore affected flooring to bring your property back to a functional and finished condition."],
         points: [
           { title: "Damaged flooring", text: "Repaired or replaced to suit the room." },
           { title: "Transitions", text: "Finished cleanly where new flooring meets existing floors." },
@@ -323,20 +343,19 @@ export const servicePagesDefaults: ServicePage[] = [
       {
         anchor: "trim-carpentry",
         heading: "Trim & Finish Carpentry",
-        body: ["Restore interior trim, baseboards and other finish carpentry for a clean, finished look."],
+        body: ["Restore affected baseboards, casings and interior trim to bring your property back to a functional and finished condition."],
         points: [
           { title: "Baseboards and trim", text: "Repaired or replaced where water damaged them." },
           { title: "Door and window casings", text: "Restored to match the surrounding trim." },
         ],
         image: "trimCarpentry",
       },
-      {
-        anchor: "our-approach",
-        heading: "Our Approach",
-        body: [
-          "Identify and address the source of water intrusion, assess the affected interior and confirm it is ready for reconstruction, then provide a clear scope for restoring damaged materials and finishes.",
-        ],
-      },
+    ],
+    processHeading: { title: "Our Restoration Process." },
+    process: [
+      { title: "Assess", text: "Evaluate the affected areas and identify the source of water intrusion." },
+      { title: "Plan", text: "Confirm readiness for reconstruction and prepare a clear scope of work." },
+      { title: "Restore", text: "Repair affected materials and restore interior finishes." },
     ],
     faqTitle: "Interior Restoration Questions",
     faqs: [
@@ -353,7 +372,7 @@ export const servicePagesDefaults: ServicePage[] = [
       {
         question: "Do you offer a warranty?",
         answer:
-          "We stand behind our workmanship. Qualifying installations are backed by a written workmanship warranty. Warranty duration, coverage, exclusions and any applicable manufacturer warranties are outlined in the project agreement.",
+          "Qualifying installations are backed by a written workmanship warranty. Warranty duration, coverage, exclusions and applicable manufacturer warranties are outlined in your project agreement.",
       },
     ],
     cta: {

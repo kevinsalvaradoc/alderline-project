@@ -11,7 +11,7 @@ import { ServiceCards } from "@/components/site/service-cards"
 
 /** Kept out of search until the first real project is published */
 export const metadata = pageMetadata({
-  title: "Our Work | Roofing & Siding Projects | Alderline Exteriors",
+  title: "Roofing, Siding & Gutter Projects | Alderline",
   description:
     "Real roofing and siding projects by Alderline Exteriors in Chicago and nearby suburbs: before and after photos and job-site photos, no stock images.",
   path: "/projects",
