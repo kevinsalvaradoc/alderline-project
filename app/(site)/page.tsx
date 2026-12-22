@@ -43,7 +43,8 @@ const STEP_ICONS = [CalendarCheck, ClipboardText, HouseLine]
 
 /**
  * Homepage (Kevin, 20 Dec 2026): hero → trust bar → services with the
- * Interior Restoration band → customer reviews → recent work (genuine only)
+ * Interior Restoration band → customer reviews (moved above services once a
+ * genuine review is published; Kevin, 22 Dec) → recent work (genuine only)
  * → the Alderline difference → how it works → service areas → FAQs → final
  * navy band.
  */
@@ -55,6 +56,46 @@ export default function HomePage() {
   const hero = photo(home.hero.image) ?? images.hero
   const interiorPhoto = photo(home.interior.image)
   const faqs = home.faqs.slice(0, 5)
+  // Reviews: hidden until there is a published review or a review link. No ratings or counts are invented.
+  const showReviews = reviews.length > 0 || Boolean(site.googleReviewUrl || site.googleWriteReviewUrl)
+  const reviewsFirst = reviews.length > 0
+  const reviewsSection = (
+    <section aria-labelledby="reviews-heading" className={`py-14 md:py-24 ${reviewsFirst ? "bg-ground" : "border-t border-line bg-surface"}`}>
+      <div className="shell">
+        <div className="mx-auto max-w-[44rem] text-center">
+          <Eyebrow className="justify-center">{home.reviews.eyebrow}</Eyebrow>
+          <h2 id="reviews-heading" className="mt-3 font-display text-[2rem] leading-[1.08] text-ink md:text-[2.75rem]">
+            {home.reviews.heading}
+          </h2>
+          {home.reviews.lead ? <p className="mt-4 text-lg leading-relaxed text-balance text-ink-2">{home.reviews.lead}</p> : null}
+        </div>
+        <Testimonials reviews={reviews} className="mt-10" links={false} />
+        {site.googleReviewUrl || site.googleWriteReviewUrl ? (
+          <div className={`mx-auto flex max-w-[44rem] flex-col items-center gap-5 ${reviews.length > 0 ? "mt-10 border-t border-line pt-8" : "mt-8"}`}>
+            <p className="inline-flex items-center gap-2 text-lg font-semibold text-ink">
+              <GoogleLogo aria-hidden weight="bold" className="size-5 text-action" />
+              Google Reviews
+            </p>
+            <div className="flex flex-wrap justify-center gap-3">
+              {site.googleReviewUrl ? (
+                <a href={site.googleReviewUrl} target="_blank" rel="noopener" className={actionStyles({ tone: "action", size: "lg" })}>
+                  Read Google Reviews
+                  <ArrowUpRight aria-hidden className="size-5" />
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              ) : null}
+              {site.googleWriteReviewUrl ? (
+                <a href={site.googleWriteReviewUrl} target="_blank" rel="noopener" className={actionStyles({ tone: "outline", size: "lg" })}>
+                  Leave a Review
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              ) : null}
+            </div>
+          </div>
+        ) : null}
+      </div>
+    </section>
+  )
 
   return (
     <>
@@ -65,8 +106,10 @@ export default function HomePage() {
         <TrustBar className="shell py-5 md:py-7" />
       </section>
 
+      {reviewsFirst && reviewsSection}
+
       {/* Services */}
-      <section aria-labelledby="services-heading" className="bg-ground py-14 md:py-24">
+      <section aria-labelledby="services-heading" className={`bg-ground py-14 md:py-24 ${reviewsFirst ? "border-t border-line" : ""}`}>
         <div className="shell">
           <Eyebrow>{home.services.eyebrow}</Eyebrow>
           <h2 id="services-heading" className="mt-3 font-display text-[2rem] leading-[1.08] text-ink md:text-[2.75rem]">
@@ -117,45 +160,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Customer reviews (brief, 17 Dec): genuine reviews only, plus the Google review links.
-          Hidden until there is a published review or a review link. No ratings or counts are invented. */}
-      {(reviews.length > 0 || site.googleReviewUrl || site.googleWriteReviewUrl) && (
-        <section aria-labelledby="reviews-heading" className="border-t border-line bg-surface py-14 md:py-24">
-          <div className="shell">
-            <div className="mx-auto max-w-[44rem] text-center">
-              <Eyebrow className="justify-center">{home.reviews.eyebrow}</Eyebrow>
-              <h2 id="reviews-heading" className="mt-3 font-display text-[2rem] leading-[1.08] text-ink md:text-[2.75rem]">
-                {home.reviews.heading}
-              </h2>
-              {home.reviews.lead ? <p className="mt-4 text-lg leading-relaxed text-balance text-ink-2">{home.reviews.lead}</p> : null}
-            </div>
-            <Testimonials reviews={reviews} className="mt-10" links={false} />
-            {site.googleReviewUrl || site.googleWriteReviewUrl ? (
-              <div className={`mx-auto flex max-w-[44rem] flex-col items-center gap-5 ${reviews.length > 0 ? "mt-10 border-t border-line pt-8" : "mt-8"}`}>
-                <p className="inline-flex items-center gap-2 text-lg font-semibold text-ink">
-                  <GoogleLogo aria-hidden weight="bold" className="size-5 text-action" />
-                  Google Reviews
-                </p>
-                <div className="flex flex-wrap justify-center gap-3">
-                  {site.googleReviewUrl ? (
-                    <a href={site.googleReviewUrl} target="_blank" rel="noopener" className={actionStyles({ tone: "action", size: "lg" })}>
-                      Read Google Reviews
-                      <ArrowUpRight aria-hidden className="size-5" />
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  ) : null}
-                  {site.googleWriteReviewUrl ? (
-                    <a href={site.googleWriteReviewUrl} target="_blank" rel="noopener" className={actionStyles({ tone: "outline", size: "lg" })}>
-                      Leave a Review
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  ) : null}
-                </div>
-              </div>
-            ) : null}
-          </div>
-        </section>
-      )}
+      {/* Customer reviews (brief, 17 Dec; Kevin, 22 Dec): genuine reviews only, plus the Google review links.
+          Once a genuine review is published the section moves up, straight after the trust strip. */}
+      {showReviews && !reviewsFirst && reviewsSection}
 
       {/* Recent work: genuine Alderline projects only; hidden when there are none */}
       {featured.length > 0 && (

@@ -19,7 +19,7 @@ export function LandingHeader() {
             position="lp_header"
             tone="quiet"
             size="sm"
-            className="px-3 group-data-[solid=false]/header:text-on-night/85 group-data-[solid=false]/header:hover:text-on-night"
+            className="min-h-11 min-w-11 px-3 group-data-[solid=false]/header:text-on-night/85 group-data-[solid=false]/header:hover:text-on-night"
           >
             <span className="sr-only">Call </span>
             <span className="hidden tabular sm:inline">{site.phone.display}</span>
